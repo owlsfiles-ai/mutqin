@@ -11,9 +11,13 @@
 
 ## ⬇️ التحميل
 
-**[صفحة التحميل: النسخ والمنصات وطريقة تثبيت كل نسخة](https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html)**
+**[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.4)**
 
-مدونة مُتقِن والوافي: https://mutqin-wafi.blogspot.com
+- [حزمة المنصات كلها (ZIP)](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mutqin-platforms-2026-12-28.zip)
+- [مثبت ويندوز x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-x64.exe)
+- [لينكس AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-x86_64.AppImage) · [لينكس deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-amd64.deb)
+- [كتاب الوافي Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mubarat-education-book.docx) · [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/SHA256SUMS.txt)
+- [كل الإصدارات](https://github.com/owlsfiles-ai/mutqin/releases)
 
 ## صور من التطبيق المحدّث
 
