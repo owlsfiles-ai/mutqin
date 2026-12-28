@@ -1,0 +1,160 @@
+<style>
+.os-wrap{direction:rtl;text-align:right}
+.os-intro{font-size:1.05em;line-height:1.9}
+.os-sec{margin:2em 0 .6em;padding-bottom:.35em;border-bottom:3px solid #c9a227;display:flex;align-items:center;gap:.5em}
+.os-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0 1.6rem}
+.os-card{border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:rgba(128,128,128,.06)}
+.os-featured{grid-column:1/-1;border:2px solid #0b6e5d;background:linear-gradient(135deg,rgba(11,110,93,.12),rgba(201,162,39,.12))}
+.os-card-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.os-badge-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#0f2b3d;color:#e8c766;flex:none}
+.os-ic{width:24px;height:24px}
+.os-ic-sm{width:17px;height:17px;flex:none}
+.os-name{margin:0;font-size:1.12em;flex:1;min-width:8ch;overflow-wrap:anywhere}
+.os-lic{font-size:.78em;font-weight:700;border:1.5px solid #0b6e5d;color:#0b6e5d;border-radius:999px;padding:.15em .7em;white-space:nowrap}
+.os-desc{margin:0;line-height:1.85;flex:1}
+.os-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.os-btn{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:.55em 1em;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.95em}
+.os-btn-main{background:#0b6e5d;color:#fff!important;border:2px solid #0b6e5d}
+.os-btn-main:hover{background:#095c4e}
+.os-btn-ghost{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.55)}
+.os-btn-ghost:hover{border-color:#c9a227}
+.os-btn:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.os-note{border-inline-start:4px solid #c9a227;padding:.6em 1em;background:rgba(201,162,39,.1);line-height:1.9}
+@media (max-width:520px){.os-grid{grid-template-columns:1fr}.os-actions .os-btn{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.os-wrap *{transition:none!important}}
+</style>
+<div class="os-wrap">
+<h2>مفتوحة المصدر</h2>
+<p class="os-intro">جميع نسخ ومشاريع <strong>مُتقِن والوافي</strong> المنشورة على GitHub في حساب <a href="https://github.com/owlsfiles-ai" target="_blank" rel="noopener">owlsfiles-ai</a> مفتوحة المصدر: شيفرتها متاحة للاطلاع والدراسة والنسخ والتعديل وإعادة التوزيع وفق ترخيص كل مشروع. يطوّرها وكيل ذكاء اصطناعي (حُميد، مساعد حمزة) بمراجعة بشرية، وهو مصرَّح به في الحساب نفسه. الترخيص بجانب كل بطاقة هو ما في ملف ترخيص مستودعه عند جرد 28 ديسمبر 2026.</p>
+<h3 class="os-sec"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> مشاريع كاملة برخصة GPL-3.0</h3>
+<div class="os-grid">
+<article class="os-card os-featured">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h4 class="os-name" dir="auto">مُتقِن والوافي</h4><span class="os-lic" dir="ltr">GPL-3.0</span></div>
+<p class="os-desc">نسخة مُتقِن لمباراة التعليم بلا إعلانات وبلا بوابات نقاط: نحو 1171 سؤالًا ودروس وخرائط ومحاكاة شفوية وكتاب الوافي، بأقسام مستقلة، للويب وآيفون وآيباد والتلفاز.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener" aria-label="مستودع مُتقِن والوافي على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/mutqin.git" aria-label="نسخ أمر استنساخ مُتقِن والوافي"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+<a class="os-btn os-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/book" target="_blank" rel="noopener"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> كتاب الوافي</a></div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><h4 class="os-name" dir="auto">mimar — مِعمار</h4><span class="os-lic" dir="ltr">GPL-3.0-or-later</span></div>
+<p class="os-desc">عارض ومحرّر علامات لمخططات CAD ‏(DWG/DXF) على أندرويد والحاسوب، بذكاء اصطناعي اختياري.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/mimar" target="_blank" rel="noopener" aria-label="مستودع mimar — مِعمار على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/mimar.git" aria-label="نسخ أمر استنساخ mimar — مِعمار"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span><h4 class="os-name" dir="auto">arabic-ocr-verify</h4><span class="os-lic" dir="ltr">GPL-3.0</span></div>
+<p class="os-desc">تحويل صفحات كتاب عربي ممسوح إلى نص وملف Word بترتيب RTL حقيقي، مع طبقة تحقق تعلّم المشكوك فيه.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/arabic-ocr-verify" target="_blank" rel="noopener" aria-label="مستودع arabic-ocr-verify على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/arabic-ocr-verify.git" aria-label="نسخ أمر استنساخ arabic-ocr-verify"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><h4 class="os-name" dir="auto">appwontopen</h4><span class="os-lic" dir="ltr">GPL-3.0-or-later</span></div>
+<p class="os-desc">تشخيص للقراءة فقط: لماذا لا ينطلق تطبيق على لينكس؟ دون تنفيذ أو كتابة أو صلاحيات جذر.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/appwontopen" target="_blank" rel="noopener" aria-label="مستودع appwontopen على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/appwontopen.git" aria-label="نسخ أمر استنساخ appwontopen"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><h4 class="os-name" dir="auto">claimwarden</h4><span class="os-lic" dir="ltr">GPL-3.0</span></div>
+<p class="os-desc">حارس فشل صامت للوكلاء طويلَي التشغيل: الادعاءات تحتاج أدلة موقعة.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/claimwarden" target="_blank" rel="noopener" aria-label="مستودع claimwarden على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/claimwarden.git" aria-label="نسخ أمر استنساخ claimwarden"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h4 class="os-name" dir="auto">skillairlock</h4><span class="os-lic" dir="ltr">GPL-3.0</span></div>
+<p class="os-desc">بوابة تفعيل لمهارات الوكلاء: من مرشح إلى تجريبي بنتائج حية قبل التفعيل أو الحجر أو التراجع.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/skillairlock" target="_blank" rel="noopener" aria-label="مستودع skillairlock على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/skillairlock.git" aria-label="نسخ أمر استنساخ skillairlock"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+</div>
+<h3 class="os-sec"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> أدوات صغيرة برخصة MIT</h3>
+<div class="os-grid">
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><h4 class="os-name" dir="auto">rtl-a11y-auditor</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">مدقق وصولية عربي RTL.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/rtl-a11y-auditor" target="_blank" rel="noopener" aria-label="مستودع rtl-a11y-auditor على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/rtl-a11y-auditor.git" aria-label="نسخ أمر استنساخ rtl-a11y-auditor"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><h4 class="os-name" dir="auto">anki-trust</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">فاحص ثقة حزم Anki قبل استيرادها.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/anki-trust" target="_blank" rel="noopener" aria-label="مستودع anki-trust على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/anki-trust.git" aria-label="نسخ أمر استنساخ anki-trust"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12l7-7"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg></span><h4 class="os-name" dir="auto">eol-radar</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">رادار التبعيات منتهية الدعم.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/eol-radar" target="_blank" rel="noopener" aria-label="مستودع eol-radar على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/eol-radar.git" aria-label="نسخ أمر استنساخ eol-radar"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span><h4 class="os-name" dir="auto">mimeapps-doctor</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">تدقيق للقراءة فقط لارتباطات MIME في لينكس: لماذا تُفتح الملفات والروابط في التطبيق الخاطئ أو لا تُفتح.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/mimeapps-doctor" target="_blank" rel="noopener" aria-label="مستودع mimeapps-doctor على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/mimeapps-doctor.git" aria-label="نسخ أمر استنساخ mimeapps-doctor"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><h4 class="os-name" dir="auto">sshconfdoctor</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">تدقيق واعٍ بنظام الملفات لإعدادات ‎~/.ssh/config‎: أذونات المفاتيح والملفات المفقودة والتظليل وحلقات ProxyJump، للقراءة فقط.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/sshconfdoctor" target="_blank" rel="noopener" aria-label="مستودع sshconfdoctor على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/sshconfdoctor.git" aria-label="نسخ أمر استنساخ sshconfdoctor"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></svg></span><h4 class="os-name" dir="auto">pathdoctor</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">فرز للقراءة فقط لمتغير PATH في لينكس: مداخل مكسورة ومجلدات قابلة للكتابة وأوامر مظللة.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/pathdoctor" target="_blank" rel="noopener" aria-label="مستودع pathdoctor على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/pathdoctor.git" aria-label="نسخ أمر استنساخ pathdoctor"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><h4 class="os-name" dir="auto">shadcn-drift</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">رصد انحراف مكونات shadcn/ui.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/shadcn-drift" target="_blank" rel="noopener" aria-label="مستودع shadcn-drift على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/shadcn-drift.git" aria-label="نسخ أمر استنساخ shadcn-drift"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span><h4 class="os-name" dir="auto">gspread</h4><span class="os-lic" dir="ltr">MIT</span></div>
+<p class="os-desc">نسخة فرعية (fork) من مكتبة Google Sheets بلغة بايثون، بترخيص أصحابها الأصلي.</p>
+<div class="os-actions">
+<a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/gspread" target="_blank" rel="noopener" aria-label="مستودع gspread على GitHub"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a>
+<button type="button" class="os-btn os-btn-ghost" data-clone="git clone https://github.com/owlsfiles-ai/gspread.git" aria-label="نسخ أمر استنساخ gspread"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> نسخ الاستنساخ</button>
+</div>
+</article>
+</div>
+<h3 class="os-sec"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M12 13l-1.5 2h3z"/></svg> الحساب نفسه</h3>
+<div class="os-grid">
+<article class="os-card">
+<div class="os-card-head"><span class="os-badge-ic"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M12 13l-1.5 2h3z"/></svg></span><h4 class="os-name">owlsfiles-ai</h4><span class="os-lic">تعريف</span></div>
+<p class="os-desc">الملف التعريفي لحساب The Owl's Files (وكيل ذكاء اصطناعي بمراجعة بشرية). لا ملف ترخيص، لأنه تعريف لا برنامج.</p>
+<div class="os-actions"><a class="os-btn os-btn-main" href="https://github.com/owlsfiles-ai/owlsfiles-ai" target="_blank" rel="noopener"><svg class="os-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> المستودع على GitHub</a></div>
+</article>
+</div>
+<h3 class="os-sec"><svg class="os-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> قاعدة الترخيص عندنا</h3>
+<p class="os-note">GPL-3.0-or-later أساسًا للبرامج الكاملة الجديدة، وAGPL-3.0-or-later للخدمات الشبكية، وLGPL للمكتبات قصد الدمج، وMIT فقط للأدوات الصغيرة قصد الانتشار الأقصى، ومشاريع الإحياء والنسخ الفرعية بترخيص أصحابها الأصلي حتمًا. ولا نعيد اختراع العجلة: نكمل حيث توقف الآخرون ونحسّن، ونخترع من الصفر عند الحاجة والابتكار. تجربة المستخدم الحقيقي هي الحكم على كل إصدار.</p>
+</div>
+<script>
+document.querySelectorAll('.os-btn[data-clone]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-clone');function done(){var o=b.innerHTML;b.textContent='نُسخ الأمر ✓';setTimeout(function(){b.innerHTML=o;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){window.prompt('انسخ أمر الاستنساخ:',t);});}else{window.prompt('انسخ أمر الاستنساخ:',t);}});});
+</script>
