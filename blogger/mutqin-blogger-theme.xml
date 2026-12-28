@@ -5,22 +5,22 @@
 <meta charset='utf-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228c' rel='shortcut icon' type='image/x-icon'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228c' rel='icon' sizes='32x32' type='image/png'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228c' rel='apple-touch-icon' sizes='180x180'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228d' rel='shortcut icon' type='image/x-icon'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228d' rel='icon' sizes='32x32' type='image/png'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228d' rel='apple-touch-icon' sizes='180x180'/>
 <b:if cond='data:blog.url == data:blog.homepageUrl'><title>مُتقِن والوافي | مباراة التعليم تخصص الاجتماعيات</title><b:elseif cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'/><title><data:blog.pageName/> | <data:blog.title/></title><b:else/><title><data:blog.pageTitle/></title></b:if>
 <b:if cond='data:blog.pageType == &quot;index&quot;'>
 <meta content='مُتقِن لمباراة التعليم وكتاب الوافي: التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا، دروس وأسئلة وخرائط ومحاكاة شفوية.' name='description'/>
 </b:if>
 <meta content='#0f2b3d' name='theme-color'/>
-<meta content='ar_MA' property='og:locale'/>
+<meta content='ar_MA' property='og:locale'/><meta expr:content='data:blog.pageTitle' property='og:title'/><meta expr:content='data:blog.url' property='og:url'/>
 <b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
 <meta expr:content='data:blog.title' property='og:site_name'/>
 <b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' property='og:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/></b:if><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
 <meta expr:content='data:blog.pageTitle' name='twitter:title'/><b:if cond='data:blog.pageType == &quot;index&quot;'><meta content='مُتقِن لمباراة التعليم وكتاب الوافي: أقسام مستقلة، دروس وأسئلة وخرائط ومحاكاة شفوية، ونسخ لكل المنصات.' name='twitter:description'/></b:if>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
-<link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap' rel='stylesheet'/>
+<link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
 <b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mutqin-wafi.blogspot.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></b:if>
 <b:skin><![CDATA[
 :root{
@@ -302,6 +302,31 @@ main:focus{outline:none}
 @media(forced-colors:active){nav.mainnav,.labels a,.share a,.share button,.pager a,.readmore,.searchbox button,.searchbox input[type=search],.download-box a.btn{border:1px solid ButtonText}}
 @media(max-width:700px){header.hero.compact .tagline{display:none}}
 @media(prefers-color-scheme:dark){.scard:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}}
+
+/* ===== زخرفة أندلسية مغربية 2026-12-28: نجمة ثمانية (خاتم) خفيفة، بلا شبه صليب ===== */
+:root{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-image:var(--star);background-size:72px}
+header.hero{background-image:var(--star),linear-gradient(135deg,var(--navy) 0%,#143a4d 55%,var(--teal-dark) 100%);background-size:72px,cover;border-bottom:5px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--gold),var(--teal)) 1}
+footer{background-image:var(--star);background-size:72px;border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--gold),var(--teal)) 1}
+.seal{position:relative}
+.seal::after{content:'';position:absolute;inset:-9px;border:2px dashed rgba(201,162,39,.55);border-radius:50%;animation:sealturn 60s linear infinite;pointer-events:none}
+@keyframes sealturn{to{transform:rotate(360deg)}}
+nav.mainnav a{position:relative}
+nav.mainnav a::after{content:'';position:absolute;inset-inline:14px;bottom:6px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+nav.mainnav a:hover::after,nav.mainnav a:focus-visible::after{transform:scaleX(1)}
+.scard{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.scard::before{content:'';position:absolute;top:-18px;inset-inline-end:-18px;width:56px;height:56px;background:var(--star);background-size:56px;opacity:.5;pointer-events:none}
+.scard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,43,61,.16),0 0 0 1px rgba(201,162,39,.45)}
+.post-body h2{padding-bottom:8px;background:linear-gradient(90deg,var(--gold),transparent) bottom right/120px 3px no-repeat}
+.post-body hr{border:0;height:28px;margin:28px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent) center/70% 1px no-repeat,var(--star) center/28px no-repeat}
+aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),transparent 90px)}
+.download-box{background-image:var(--star),linear-gradient(135deg,var(--navy),var(--teal-dark));background-size:72px,cover}
+.btn,.download-box a.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover,.download-box a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,162,39,.35)}
+@media(prefers-color-scheme:dark){body{background-image:var(--star)}aside .widget{background-image:linear-gradient(180deg,rgba(201,162,39,.10),transparent 90px)}}
+@media(prefers-reduced-motion:reduce){.seal::after{animation:none}nav.mainnav a::after{transition:none}.scard,.btn,.download-box a.btn{transition:none}.scard:hover,.btn:hover,.download-box a.btn:hover{transform:none}}
+@media(forced-colors:active){body,header.hero,footer,.download-box,aside .widget{background-image:none}.seal::after,.scard::before{display:none}}
+@media print{body,header.hero,footer,.download-box{background-image:none!important}.seal::after,.scard::before{display:none}}
 ]]></b:skin>
 </head>
 <body>
@@ -338,7 +363,7 @@ main:focus{outline:none}
       <span class='badge'>محاكاة للمقابلة الشفوية</span>
       <span class='badge'>نسخة ويب بلا إعلانات وبلا بوابات نقاط</span>
     </div>
-    <div class='hero-cta'><a href='/2026/12/platforms-download.html'>حمّل مُتقِن مجانًا</a><a class='alt' href='#main-content'>تصفح الأقسام والدروس</a></div>
+    <div class='hero-cta'><a href='/2026/12/platforms-download.html'>ابدأ: النسخ وطريقة التثبيت</a><a class='alt' href='#sections'>تصفح الأقسام والدروس</a></div>
   </div>
 </header>
 
@@ -362,7 +387,7 @@ main:focus{outline:none}
 </nav>
 
 <b:if cond='data:blog.url == data:blog.homepageUrl'>
-<section aria-label='أقسام المدونة' class='sections'>
+<section aria-label='أقسام المدونة' class='sections' id='sections'>
   <div class='wrap'>
     <h2>أقسام مستقلة تمامًا</h2>
     <p class='lead'>كل قسم له دروسه وأسئلته ومساره، دون خلط بين التخصص وديداكتيكه وعلوم التربية والمقابلة.</p>
@@ -440,7 +465,7 @@ main:focus{outline:none}
                   <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' alt='' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
                 </b:if>
                 <div class='post-body'><p><data:post.snippet/></p></div>
-                <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل قراءة الدرس</a>
+                <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل القراءة</a>
               </b:if>
               <b:if cond='data:post.labels'>
                 <div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
