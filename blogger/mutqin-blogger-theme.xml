@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar-MA' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' dir='rtl' lang='ar-MA' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta charset='utf-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
@@ -26,7 +26,7 @@
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
 <b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mutqin-wafi.blogspot.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></b:if>
-<b:if cond='data:blog.pageType == "item"'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","headline":"<data:blog.pageName/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"حمزة"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script></b:if>
+<b:if cond='data:blog.pageType == "item"'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","headline":"<data:view.title.escaped/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"حمزة"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script></b:if>
 <b:skin><![CDATA[
 :root{
   --ink:#14232e; --muted:#5b6b76; --navy:#0f2b3d; --teal:#0e7c6b; --teal-dark:#095c50;
@@ -475,16 +475,16 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
             <b:if cond='data:navMessage'>
               <div class='status-msg' role='status'><data:navMessage/></div>
             </b:if>
-            <b:if cond='data:posts.empty and !data:view.isError'><div class='post'><h2 class='post-title'>لا دروس منشورة هنا بعد</h2><p>هذا القسم يُبنى الآن. ابدأ من <a href='/2026/12/mutqin-wafi-intro.html'>التعريف بمُتقِن وكتاب الوافي</a> أو <a href='/2026/12/platforms-download.html'>حمّل النسخة المناسبة لجهازك</a>، وستظهر الدروس هنا فور نشرها.</p></div></b:if>
+            <b:if cond='data:posts.empty'><div class='post'><h2 class='post-title'>لا دروس منشورة هنا بعد</h2><p>هذا القسم يُبنى الآن. ابدأ من <a href='/2026/12/mutqin-wafi-intro.html'>التعريف بمُتقِن وكتاب الوافي</a> أو <a href='/2026/12/platforms-download.html'>حمّل النسخة المناسبة لجهازك</a>، وستظهر الدروس هنا فور نشرها.</p></div></b:if>
             <b:loop values='data:posts' var='post'>
               <article class='post'>
-                <b:if cond='data:blog.pageType == "item"'>
+                <b:if cond='data:view.isPost'>
                   <nav aria-label='مسار التنقل' class='crumbs'>
                     <a expr:href='data:blog.homepageUrl'>الرئيسية</a><span aria-hidden='true'>&#8249;</span>
                     <span aria-current='page'><data:post.title/></span>
                   </nav>
                 </b:if>
-                <b:if cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'>
+                <b:if cond='data:view.isSingleItem'>
                   <h1 class='post-title'><data:post.title/></h1>
                 <b:else/>
                   <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
@@ -492,7 +492,7 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
                 <div class='post-meta'>
                   <time expr:datetime='data:post.date.iso8601'><data:post.date/></time> · <data:post.author.name/>
                 </div>
-                <b:if cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'>
+                <b:if cond='data:view.isSingleItem'>
                   <div class='post-body'><data:post.body/></div>
                 <b:else/>
                   <b:if cond='data:post.thumbnailUrl'>
@@ -504,16 +504,15 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
                 <b:if cond='data:post.labels'>
                   <div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
                 </b:if>
-                <b:if cond='data:blog.pageType == "item"'>
+                <b:if cond='data:view.isPost'>
                   <div class='share'>
                     <b>شارك:</b>
                     <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener noreferrer' target='_blank'>واتساب<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
                     <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url' rel='noopener noreferrer' target='_blank'>تيليجرام<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
                     <a expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url' rel='noopener noreferrer' target='_blank'>فيسبوك<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
                     <a expr:href='"https://x.com/intent/post?url=" + data:post.url + "&amp;text=" + data:post.title' rel='noopener noreferrer' target='_blank'>إكس<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
-                    <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' expr:data-url='data:post.url' type='button'>انسخ الرابط</button>
+                    <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' type='button'><b:attr expr:value='data:post.url' name='data-url'/>انسخ الرابط</button>
                   </div>
-                  <nav aria-label='التنقل بين التدوينات' class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8594; التدوينة الأحدث</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>التدوينة الأقدم &#8592;</a></b:if></nav>
                   <section aria-label='تدوينات ذات صلة' class='related' hidden='hidden' id='related-posts'>
                     <h2>تدوينات ذات صلة</h2>
                     <ul id='related-list'></ul>
