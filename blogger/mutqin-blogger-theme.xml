@@ -5,18 +5,22 @@
 <meta charset='utf-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228d' rel='shortcut icon' type='image/x-icon'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228d' rel='icon' sizes='32x32' type='image/png'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228d' rel='apple-touch-icon' sizes='180x180'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228e' rel='shortcut icon' type='image/x-icon'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228e' rel='icon' sizes='32x32' type='image/png'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228e' rel='apple-touch-icon' sizes='180x180'/>
 <b:if cond='data:blog.url == data:blog.homepageUrl'><title>مُتقِن والوافي | مباراة التعليم تخصص الاجتماعيات</title><b:elseif cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'/><title><data:blog.pageName/> | <data:blog.title/></title><b:else/><title><data:blog.pageTitle/></title></b:if>
 <b:if cond='data:blog.pageType == &quot;index&quot;'>
 <meta content='مُتقِن لمباراة التعليم وكتاب الوافي: التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا، دروس وأسئلة وخرائط ومحاكاة شفوية.' name='description'/>
 </b:if>
+<!-- all-head-content يولّد canonical وdescription وog:title/url/description/image؛ لا تكرّرها هنا فيتعدد الوسم ويضيع المعتمد -->
+<meta content='#0c1a24' media='(prefers-color-scheme: dark)' name='theme-color'/>
 <meta content='#0f2b3d' name='theme-color'/>
-<meta content='ar_MA' property='og:locale'/><meta expr:content='data:blog.pageTitle' property='og:title'/><meta expr:content='data:blog.url' property='og:url'/>
+<b:if cond='data:blog.searchQuery or data:blog.pageType == &quot;archive&quot;'><meta content='noindex,follow' name='robots'/></b:if>
+<meta content='ar_MA' property='og:locale'/>
 <b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
 <meta expr:content='data:blog.title' property='og:site_name'/>
-<b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' property='og:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/></b:if><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
+<b:if cond='!data:blog.postImageUrl'><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='image/png' property='og:image:type'/><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/></b:if>
+<meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' name='twitter:image:alt'/></b:if>
 <meta expr:content='data:blog.pageTitle' name='twitter:title'/><b:if cond='data:blog.pageType == &quot;index&quot;'><meta content='مُتقِن لمباراة التعليم وكتاب الوافي: أقسام مستقلة، دروس وأسئلة وخرائط ومحاكاة شفوية، ونسخ لكل المنصات.' name='twitter:description'/></b:if>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
@@ -327,6 +331,26 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
 @media(prefers-reduced-motion:reduce){.seal::after{animation:none}nav.mainnav a::after{transition:none}.scard,.btn,.download-box a.btn{transition:none}.scard:hover,.btn:hover,.download-box a.btn:hover{transform:none}}
 @media(forced-colors:active){body,header.hero,footer,.download-box,aside .widget{background-image:none}.seal::after,.scard::before{display:none}}
 @media print{body,header.hero,footer,.download-box{background-image:none!important}.seal::after,.scard::before{display:none}}
+
+/* ===== تدقيق دولي 2026-12-28 (2): تركيز الأسطح الداكنة، لمس، طباعة من الليلي ===== */
+/* حلقة التركيز الخضراء الداكنة على الكحلي 1.85:1 فقط؛ الذهبية الفاتحة 11.66:1 وظل كحلي حول الأزرار الذهبية */
+header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.download-box :focus-visible,#toTop:focus-visible{outline:3px solid #f3e5b8;outline-offset:2px;box-shadow:0 0 0 6px #0f2b3d}
+.crumbs{align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+@media(prefers-color-scheme:dark){.searchbox button{border:1.5px solid #9fd8cb}nav.mainnav a.cta,.readmore{border:1px solid #9fd8cb}}
+@media print{
+  :root{color-scheme:light;--ink:#000;--muted:#333;--bg:#fff;--card:#fff;--line:#999;--navy:#000;--teal-dark:#000}
+  body{background:#fff!important;color:#000}
+  .post,.scard,aside .widget{background:#fff!important;color:#000}
+  h1,h2,h3,.post h1.post-title a,.post h2.post-title a,.sections h2,.scard h3,.page-title{color:#000!important}
+  a{color:#000}
+  .grid{grid-template-columns:1fr 1fr}
+  article{break-inside:auto}
+  .scard,.related li{break-inside:avoid}
+  .post-body table{font-size:.85em}
+  .post-body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#000;border:1px solid #999}
+  .post-body>p,.post-body>ul,.post-body>ol,.post-body>blockquote{max-width:none}
+}
 ]]></b:skin>
 </head>
 <body>
@@ -344,12 +368,12 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
   </div>
 </div>
 
-<header expr:class='data:blog.pageType == &quot;index&quot; ? &quot;hero&quot; : &quot;hero compact&quot;' role='banner'>
+<header expr:class='data:blog.pageType == &quot;index&quot; ? &quot;hero&quot; : &quot;hero compact&quot;'>
   <div class='wrap'>
     <div class='brand'>
       <div aria-hidden='true' class='seal'>م</div>
       <div>
-        <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:if cond='data:blog.pageType == &quot;index&quot; and !data:blog.searchLabel and !data:blog.searchQuery'>
           <h1><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
         <b:else/>
           <p class='brand-title'><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></p>
@@ -380,7 +404,7 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
     <a class='cta' href='/2026/12/platforms-download.html'>تحميل المنصات</a>
     <form action='/search' class='searchbox' method='get' role='search'>
       <label class='sr-only' for='q'>ابحث في المدونة</label>
-      <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' inputmode='search' autocomplete='off' type='search'/>
+      <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' inputmode='search' type='search'/>
       <button type='submit'>بحث</button>
     </form>
   </div>
@@ -420,7 +444,7 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
 <div class='wrap'>
   <div class='layout'>
     <main id='main-content' tabindex='-1'>
-      <b:if cond='data:blog.pageType == "archive" or data:blog.pageType == "error_page" or (data:blog.pageType == "index" and data:blog.url != data:blog.homepageUrl)'>
+      <b:if cond='data:blog.pageType == "archive" or data:blog.pageType == "error_page" or data:blog.searchLabel or data:blog.searchQuery'>
         <h1 class='page-title'><data:blog.pageName/></h1>
       </b:if>
       <b:if cond='data:blog.pageType == "error_page"'>
@@ -563,7 +587,7 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
   </div>
 </div>
 
-<footer role='contentinfo'>
+<footer>
   <div class='wrap'>
     <div class='foot-grid'>
       <div>
@@ -634,14 +658,16 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
         entries.forEach(function(e){
           if(n>=4)return;
           var link='';(e.link||[]).forEach(function(l){if(l.rel==='alternate')link=l.href;});
-          if(!link||link.split('?')[0]===here)return;
+          if(!link||link.indexOf('http')!==0||link.split('?')[0]===here)return;
           var li=document.createElement('li'),a=document.createElement('a');
           a.href=link;a.textContent=e.title.$t;li.appendChild(a);list.appendChild(li);n++;
         });
         if(n>0)box.hidden=false;
+        delete window[cb];
       };
       var sc=document.createElement('script');
       sc.src='/feeds/posts/default/-/'+encodeURIComponent(label)+'?alt=json-in-script&max-results=8&callback='+cb;
+      sc.onerror=function(){sc.remove();delete window[cb];};
       document.body.appendChild(sc);
     }
   }
