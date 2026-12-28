@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:js='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='data:blog.url == data:blog.homepageUrl'><title>مُتقِن والوافي | مباراة التعليم تخصص الاجتماعيات</title><b:elseif cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'/><title><data:blog.pageName/> | <data:blog.title/></title><b:else/><title><data:blog.pageTitle/></title></b:if>
+<b:if cond='data:blog.pageType == &quot;index&quot;'>
+<meta content='مُتقِن لمباراة التعليم وكتاب الوافي: التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا، دروس وأسئلة وخرائط ومحاكاة شفوية.' name='description'/>
+</b:if>
+<meta content='#0f2b3d' name='theme-color'/>
+<meta content='ar_MA' property='og:locale'/>
+<b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
+<meta expr:content='data:blog.title' property='og:site_name'/>
+<b:if cond='!data:blog.postImageUrl'><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/></b:if><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
+<meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap' rel='stylesheet'/>
+<b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]}}</script></b:if>
+<b:skin><![CDATA[
+:root{
+  --ink:#14232e; --muted:#5b6b76; --navy:#0f2b3d; --teal:#0e7c6b; --teal-dark:#095c50;
+  --gold:#c9a227; --gold-soft:#f3e5b8; --bg:#f7f4ec; --card:#ffffff; --line:#e3ddcf;
+  --radius:18px; --shadow:0 10px 30px rgba(15,43,61,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+a{color:var(--teal-dark);text-decoration:none}
+a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;inset-inline-start:16px;top:-60px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:200;font-weight:700;transition:top .15s}
+.skip-link:focus{top:0;color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:var(--gold-soft);color:var(--navy)}
+#progress{position:fixed;top:0;inset-inline-start:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;z-index:300}
+.searchbox{display:flex;gap:8px;margin-inline-start:auto}
+.searchbox input[type=search]{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:.95rem;min-height:44px;background:#fff;color:var(--ink);width:170px}
+.searchbox button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.searchbox button:hover{background:var(--teal-dark)}
+.crumbs{font-size:.9rem;color:var(--muted);margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs [aria-current]{color:var(--navy);font-weight:600}
+.share{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.share b{color:var(--navy)}
+.share a,.share button{border:1px solid #cfe4dc;background:#eef5f2;color:var(--teal-dark);border-radius:999px;padding:7px 16px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:40px}
+.share a:hover,.share button:hover{background:var(--gold-soft);text-decoration:none}
+.related{margin-top:26px;min-height:120px}
+.related h2{font-family:'Amiri',serif;color:var(--navy);font-size:1.4rem;margin:0 0 12px}
+.related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.related li{background:#fbf7ea;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.post-thumb{display:block;margin:0 0 14px}
+.post-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+#toTop{position:fixed;bottom:20px;inset-inline-end:20px;background:var(--navy);color:#fff;border:2px solid var(--gold);width:48px;height:48px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none;z-index:250}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* ===== الترويسة ===== */
+.topbar{background:var(--navy);color:#e9e2cf;font-size:.86rem;padding:6px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar a{color:var(--gold-soft)}
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,#143a4d 55%,var(--teal-dark) 100%);color:#fff;padding:44px 0 34px;border-bottom:5px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.seal{width:74px;height:74px;border:3px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:2rem;font-weight:700;color:var(--gold-soft);background:rgba(255,255,255,.06);flex:0 0 auto}
+.hero h1,.hero .brand-title{font-family:'Amiri',serif;font-size:2.6rem;line-height:1.3;margin:0}
+.hero h1 a,.hero .brand-title a{color:#fff}.hero h1 a:hover,.hero .brand-title a:hover{text-decoration:none;color:var(--gold-soft)}
+.hero .tagline{margin:4px 0 0;color:#d8e6e1;font-size:1.05rem}
+.hero .badges{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 14px;font-size:.86rem;color:#fff;background:rgba(255,255,255,.08)}
+.badge b{color:var(--gold-soft)}
+/* ===== التنقل ===== */
+nav.mainnav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(15,43,61,.06)}
+nav.mainnav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+nav.mainnav a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;color:var(--navy);font-weight:600;font-size:.96rem}
+nav.mainnav a:hover{background:var(--gold-soft);text-decoration:none}
+nav.mainnav a.cta{background:var(--teal);color:#fff}
+nav.mainnav a.cta:hover{background:var(--teal-dark)}
+/* ===== بطاقات الأقسام ===== */
+.sections{padding:34px 0 6px}
+.sections h2,.block-title{font-family:'Amiri',serif;font-size:1.7rem;color:var(--navy);margin:0 0 6px}
+.sections p.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:transform .15s ease}
+.scard:hover{transform:translateY(-3px);text-decoration:none}
+.scard .ico{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold);line-height:1}
+.scard h3{margin:8px 0 4px;color:var(--navy);font-size:1.15rem}
+.scard p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.8}
+.scard.c2{border-top-color:var(--gold)} .scard.c3{border-top-color:#2e6da4}
+.scard.c4{border-top-color:#7a4a9e} .scard.c5{border-top-color:#b3541e}
+/* ===== التخطيط ===== */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding:30px 0 50px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.hero h1,.hero .brand-title{font-size:2rem}}
+/* ===== التدوينات ===== */
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin-bottom:24px}
+.post h2.post-title,.post h1.post-title{font-family:'Amiri',serif;font-size:1.85rem;line-height:1.5;margin:0 0 8px}
+.post h2.post-title a,.post h1.post-title a{color:var(--navy)}
+.post-meta{color:var(--muted);font-size:.88rem;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+.post-body{font-size:1.03rem;overflow-wrap:break-word}
+.post-body a{text-decoration:underline;text-underline-offset:3px}
+.post-body iframe,.post-body video,.post-body embed,.post-body object{max-width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:12px}
+.post-body pre{overflow-x:auto;background:#0f2b3d;color:#e9e2cf;padding:14px 18px;border-radius:12px;direction:ltr;text-align:left}
+.post-body code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+header.hero.compact{padding:20px 0 16px}header.hero.compact .badges{display:none}header.hero.compact .seal{width:52px;height:52px;font-size:1.4rem}header.hero.compact .brand-title{font-size:1.7rem}
+@media(forced-colors:active){.scard,.post,aside .widget,.badge{border:1px solid CanvasText}header.hero,.topbar,footer,.download-box{background:Canvas;color:CanvasText}header.hero a,.topbar a,footer a,.download-box a{color:LinkText}}
+.post-body img{max-width:100%;height:auto;border-radius:12px}
+.post-body h2,.post-body h3{color:var(--navy);font-family:'Amiri',serif}
+.post-body table{width:100%;border-collapse:collapse;margin:14px 0}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+.post-body th{background:#f1ebdb}
+.post-body blockquote{border-right:4px solid var(--gold);margin:16px 0;padding:6px 16px;background:#fbf7ea;color:#3d4a54}
+.labels{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.labels a{background:#eef5f2;border:1px solid #cfe4dc;color:var(--teal-dark);border-radius:999px;padding:1px 12px;font-size:.85rem}
+.readmore{display:inline-block;margin-top:14px;background:var(--teal);color:#fff;padding:7px 20px;border-radius:999px;font-weight:600}
+.readmore:hover{background:var(--teal-dark);color:#fff;text-decoration:none}
+.status-msg{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:12px 18px;margin-bottom:20px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin:6px 0 20px}
+.pager a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 20px;font-weight:600}
+/* ===== الشريط الجانبي ===== */
+aside .widget{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+aside .widget h2{font-family:'Amiri',serif;color:var(--navy);font-size:1.25rem;margin:0 0 12px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+aside ul{list-style:none;margin:0;padding:0}
+aside li{padding:5px 0;border-bottom:1px dashed #eee5d2}
+aside li:last-child{border-bottom:none}
+.download-box{background:linear-gradient(160deg,var(--navy),var(--teal-dark));color:#fff;border-radius:var(--radius);padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.download-box h2{font-family:'Amiri',serif;margin:0 0 8px;color:var(--gold-soft)}
+.download-box p{margin:0 0 14px;font-size:.95rem;color:#e3efec}
+.download-box a.btn{display:block;text-align:center;background:var(--gold);color:#231a02;font-weight:700;border-radius:999px;padding:9px 16px;margin-top:10px}
+.download-box a.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+/* ===== التذييل ===== */
+footer{background:var(--navy);color:#cfdbe2;padding:36px 0 26px;border-top:5px solid var(--gold);font-size:.94rem}
+footer h3{font-family:'Amiri',serif;color:var(--gold-soft);margin:0 0 10px}
+footer a{color:#fff}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.disclaimer{border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 18px;margin-top:24px;background:rgba(255,255,255,.05)}
+.copy{text-align:center;color:#93a7b3;margin-top:22px;font-size:.86rem}
+
+.scard{position:relative;overflow:hidden}
+.scard .ico{color:var(--teal-dark);background:#eef5f2;border:1px solid #cfe4dc;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.scard.c2 .ico{color:#7a5c00;background:#fbf3d9;border-color:#e8d48a}.scard.c3 .ico{color:#1d4e79;background:#e8f0f8;border-color:#bcd2e8}
+.scard.c4 .ico{color:#5b2d82;background:#f2eaf9;border-color:#d8c2ec}.scard.c5 .ico{color:#8a3c10;background:#fbeee4;border-color:#f0c9a8}
+.scard::after{content:'ادخل القسم ←';display:block;margin-top:12px;font-weight:700;font-size:.88rem;color:var(--teal-dark)}
+.scard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.post-body{max-width:72ch}
+.post-body p{margin:0 0 1em}
+.labels a,.share a,.share button{min-height:44px;display:inline-flex;align-items:center}
+.pager a{min-height:44px;display:inline-flex;align-items:center}
+aside li a{display:inline-block;padding:6px 0;min-height:32px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.scard{padding:16px}.hero .tagline{font-size:1rem}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+
+:focus-visible{outline:3px solid #095c50;outline-offset:2px;box-shadow:0 0 0 6px #f3e5b8}
+.searchbox input[type=search]{border:1.5px solid #5b6b76}
+.topbar a,footer a,aside li a{text-decoration:underline;text-underline-offset:3px}
+aside li a{padding-block:10px;min-height:44px;display:inline-flex;align-items:center}
+body{font-size:1.0625rem}
+.post h2.post-title,.post h1.post-title{font-size:clamp(1.5rem,4vw,1.85rem);overflow-wrap:anywhere}
+.hero h1,.hero .brand-title{font-size:clamp(2rem,6vw,2.6rem)}
+.post-meta,.labels,.share,.crumbs{max-width:72ch}
+.post-body iframe{height:min(70vh,560px);aspect-ratio:auto}
+.post-body iframe[src*='youtube'],.post-body video{aspect-ratio:16/9;height:auto}
+.table-wrap{overflow-x:auto}
+nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-cta a{background:var(--gold);color:#231a02;font-weight:700;border-radius:999px;padding:10px 24px;min-height:44px;display:inline-flex;align-items:center}
+.hero-cta a.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.hero-cta a:hover{text-decoration:none;filter:brightness(1.07)}
+.page-title{font-family:'Amiri',serif;color:var(--navy);font-size:2rem;margin:0 0 18px}
+#toTop{bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.topbar .wrap span:last-child{display:none}.badge:nth-child(n+3){display:none}.grid{grid-template-columns:1fr 1fr}.scard:last-child{grid-column:span 2}}
+@media(prefers-color-scheme:dark){a{color:#9fd8cb}.crumbs [aria-current]{color:#f3e5b8}.status-msg{background:#17303f;border-color:#c9a227;color:#e8eef2}.scard::after{color:#9fd8cb}.searchbox input[type=search]{border-color:#a9bcc7}.page-title{color:#f3e5b8}:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}.scard .ico{background:#17303f;border-color:#27404f;color:#9fd8cb}nav.mainnav a.active{background:#17303f;color:#f3e5b8}}
+@media print{.topbar,.hero .badges,.hero-cta{display:none!important}@page{margin:18mm}.post-body h2,.post-body h3{break-after:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.scard:hover{transform:none}}
+@media(max-width:700px){body{font-size:16px}.wrap{padding:0 14px}header.hero{padding:30px 0 24px}.seal{width:56px;height:56px;font-size:1.5rem}.post{padding:20px 16px}nav.mainnav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.mainnav a{white-space:nowrap}.searchbox{margin-inline-start:0}.searchbox input[type=search]{width:120px}.post-body table{display:block;overflow-x:auto}}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eef2;--muted:#a9bcc7;--bg:#0c1a24;--card:#122733;--line:#27404f}nav.mainnav{background:#122733}nav.mainnav a{color:#e8eef2}.post h2.post-title a,.post h1.post-title a,.sections h2,.block-title,.scard h3,aside .widget h2,.post-body h2,.post-body h3,.share b,.related h2{color:#f3e5b8}.scard p,.sections p.lead,.post-meta{color:var(--muted)}.labels a,.share a,.share button{background:#17303f;border-color:#27404f;color:#9fd8cb}.related li{background:#17303f}.pager a{background:#122733}.searchbox input[type=search]{background:#0c1a24;color:var(--ink)}.post-body th{background:#17303f}.post-body blockquote{background:#17303f;color:#d7e4ea}}
+@media print{nav.mainnav,aside,footer .foot-grid,#toTop,#progress,.share,.related{display:none!important}body{background:#fff}.layout{grid-template-columns:1fr}.post{box-shadow:none;border:0}}
+]]></b:skin>
+</head>
+<body>
+<div id='progress' aria-hidden='true'></div>
+<a class='skip-link' href='#main-content'>تخطَّ إلى المحتوى</a>
+
+<div class='topbar'>
+  <div class='wrap'>
+    <span>مُتقِن لمباراة التعليم — تخصص الاجتماعيات بالمغرب</span>
+    <span>
+      <a href='https://www.men.gov.ma' rel='noopener' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a> ·
+      <a href='https://wolouj.men.gov.ma' rel='noopener' target='_blank'>بوابة الولوج</a> ·
+      <a href='https://www.emploi-public.ma' rel='noopener' target='_blank'>التشغيل العمومي</a>
+    </span>
+  </div>
+</div>
+
+<header expr:class='data:blog.pageType == &quot;index&quot; ? &quot;hero&quot; : &quot;hero compact&quot;' role='banner'>
+  <div class='wrap'>
+    <div class='brand'>
+      <div aria-hidden='true' class='seal'>م</div>
+      <div>
+        <b:if cond='data:blog.pageType == &quot;index&quot;'>
+          <h1><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
+        <b:else/>
+          <p class='brand-title'><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></p>
+        </b:if>
+        <p class='tagline'>تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم — التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا.</p>
+      </div>
+    </div>
+    <div class='badges'>
+      <span class='badge'><b>1171</b> سؤالًا تقريبًا</span>
+      <span class='badge'>دروس معمقة وخرائط تفاعلية</span>
+      <span class='badge'>محاكاة للمقابلة الشفوية</span>
+      <span class='badge'>نسخة ويب بلا إعلانات وبلا بوابات نقاط</span>
+    </div>
+    <div class='hero-cta'><a href='/p/downloads.html'>حمّل مُتقِن مجانًا</a><a class='alt' href='#main-content'>تصفح الأقسام والدروس</a></div>
+  </div>
+</header>
+
+<nav aria-label='التنقل الرئيسي' class='mainnav'>
+  <div class='wrap'>
+    <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+    <a href='/p/history.html'>التاريخ</a>
+    <a href='/p/citizenship.html'>المواطنة</a>
+    <a href='/p/geography.html'>الجغرافيا وديداكتيكها</a>
+    <a href='/p/education-sciences.html'>علوم التربية</a>
+    <a href='/p/interview.html'>المقابلة</a>
+    <a href='/p/alwafi.html'>كتاب الوافي</a>
+    <a href='/2026/12/open-source.html'>مفتوحة المصدر</a>
+    <a class='cta' href='/p/downloads.html'>تحميل المنصات</a>
+    <form action='/search' class='searchbox' method='get' role='search'>
+      <label class='sr-only' for='q'>ابحث في المدونة</label>
+      <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' type='search'/>
+      <button type='submit'>بحث</button>
+    </form>
+  </div>
+</nav>
+
+<b:if cond='data:blog.url == data:blog.homepageUrl'>
+<section aria-label='أقسام المدونة' class='sections'>
+  <div class='wrap'>
+    <h2>أقسام مستقلة تمامًا</h2>
+    <p class='lead'>كل قسم له دروسه وأسئلته ومساره، دون خلط بين التخصص وديداكتيكه وعلوم التربية والمقابلة.</p>
+    <div class='grid'>
+      <a class='scard' href='/p/history.html'>
+        <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M4 19V5a1 1 0 0 1 1-1h13v16H5a1 1 0 0 0-1 1zm0 0a1 1 0 0 0 1 1h13'/><path d='M8 8h6M8 12h6'/></svg></div><h3>التاريخ</h3>
+        <p>دروس وأسئلة التاريخ وديداكتيكه، من المحاور الرسمية إلى وضعيات التدريب.</p>
+      </a>
+      <a class='scard c2' href='/p/citizenship.html'>
+        <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'/><path d='M9 12l2 2 4-4'/></svg></div><h3>المواطنة</h3>
+        <p>التربية على المواطنة وقيمها ومؤسساتها وديداكتيك تدريسها.</p>
+      </a>
+      <a class='scard c3' href='/p/geography.html'>
+        <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/></svg></div><h3>الجغرافيا وديداكتيكها</h3>
+        <p>الجغرافيا وخرائطها التفاعلية وديداكتيكها في قسم واحد مستقل.</p>
+      </a>
+      <a class='scard c4' href='/p/education-sciences.html'>
+        <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M12 4L2 9l10 5 10-5z'/><path d='M6 11v5c0 2 12 2 12 0v-5M22 9v6'/></svg></div><h3>علوم التربية</h3>
+        <p>علم النفس والسوسيولوجيا والمقاربات والمناهج ودينامية الجماعة.</p>
+      </a>
+      <a class='scard c5' href='/p/interview.html'>
+        <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/><path d='M8.5 11h.01M12 11h.01M15.5 11h.01' stroke-width='2.6'/></svg></div><h3>المقابلة</h3>
+        <p>وضعيات شفوية وجذاذات مقاطع دروس ومحاكاة للمقابلة.</p>
+      </a>
+    </div>
+  </div>
+</section>
+</b:if>
+
+<div class='wrap'>
+  <div class='layout'>
+    <main id='main-content' tabindex='-1'>
+      <b:if cond='data:blog.pageType == "archive" or data:blog.pageType == "error_page" or (data:blog.pageType == "index" and data:blog.url != data:blog.homepageUrl)'>
+        <h1 class='page-title'><data:blog.pageName/></h1>
+      </b:if>
+      <b:if cond='data:blog.pageType == "error_page"'>
+        <div class='post'><p>عذرًا، الصفحة المطلوبة غير موجودة. ابحث في المدونة أو ادخل أحد الأقسام:</p>
+        <p><a href='/p/history.html'>التاريخ</a> · <a href='/p/citizenship.html'>المواطنة</a> · <a href='/p/geography.html'>الجغرافيا وديداكتيكها</a> · <a href='/p/education-sciences.html'>علوم التربية</a> · <a href='/p/interview.html'>المقابلة</a></p></div>
+      </b:if>
+      <b:section id='main' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='1'>
+          <b:includable id='main' var='top'>
+            <b:include name='status-message'/>
+            <b:loop values='data:posts' var='post'>
+              <b:include data='post' name='post'/>
+            </b:loop>
+            <b:include name='nextprev'/>
+          </b:includable>
+
+          <b:includable id='post' var='post'>
+            <article class='post'>
+              <b:if cond='data:blog.pageType == "item"'>
+              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.jsonEscaped/>"},"headline":"<data:post.title.jsonEscaped/>","description":"<data:post.snippet.jsonEscaped/>","image":["https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png"],"datePublished":"<data:post.timestampISO8601/>","dateModified":"<data:post.lastUpdatedISO8601/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"<data:post.author.jsonEscaped/>"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script>
+              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mutqin-wafi.blogspot.com/"},{"@type":"ListItem","position":2,"name":"<data:post.title.jsonEscaped/>","item":"<data:post.url.jsonEscaped/>"}]}</script>
+              </b:if>
+              <b:if cond='data:blog.pageType == &quot;item&quot;'>
+                <nav aria-label='مسار التنقل' class='crumbs'>
+                  <a expr:href='data:blog.homepageUrl'>الرئيسية</a><span aria-hidden='true'>&#8249;</span>
+                  <span aria-current='page'><data:post.title/></span>
+                </nav>
+              </b:if>
+              <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+                <h1 class='post-title'><data:post.title/></h1>
+              <b:else/>
+                <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+              </b:if>
+              <div class='post-meta'>
+                <time expr:datetime='data:post.timestampISO8601'><data:post.dateHeader/></time> · <data:post.author/>
+              </div>
+              <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+                <div class='post-body'><data:post.body/></div>
+              <b:else/>
+                <b:if cond='data:post.thumbnailUrl'>
+                  <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
+                </b:if>
+                <div class='post-body'><p><data:post.snippet/></p></div>
+                <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل قراءة الدرس</a>
+              </b:if>
+              <b:if cond='data:blog.pageType == &quot;item&quot;'>
+                <div class='share'>
+                  <b>شارك:</b>
+                  <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener' target='_blank'>واتساب</a>
+                  <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url' rel='noopener' target='_blank'>تيليجرام</a>
+                  <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>فيسبوك</a>
+                  <a expr:href='&quot;https://x.com/intent/post?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener' target='_blank'>إكس</a>
+                  <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' expr:data-url='data:post.url' type='button'>انسخ الرابط</button>
+                </div>
+                <nav aria-label='التنقل بين التدوينات' class='pager'><b:if cond='data:newerPostUrl'><a expr:href='data:newerPostUrl'>&#8594; التدوينة الأحدث</a></b:if><b:if cond='data:olderPostUrl'><a expr:href='data:olderPostUrl'>التدوينة الأقدم &#8592;</a></b:if></nav>
+                <section aria-label='تدوينات ذات صلة' class='related' hidden='hidden' id='related-posts'>
+                  <h2>تدوينات ذات صلة</h2>
+                  <ul id='related-list'></ul>
+                </section>
+              </b:if>
+            </article>
+          </b:includable>
+
+          <b:includable id='status-message'>
+            <b:if cond='data:navMessage'>
+              <div class='status-msg' role='status'><data:navMessage/></div>
+            </b:if>
+          </b:includable>
+
+          <b:includable id='nextprev'>
+            <div class='pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a expr:href='data:newerPageUrl'>&#8594; الأحدث</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a expr:href='data:olderPageUrl'>الأقدم &#8592;</a>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <aside aria-label='الشريط الجانبي'>
+      <div class='download-box'>
+        <h2>حمّل مُتقِن</h2>
+        <p>نسخ للهاتف والحاسوب والتابلت والتلفاز، ونسخة ويب بلا إعلانات تعمل دون إنترنت ولا تُقفل التعلم عند نفاد النقاط.</p>
+        <a class='btn' href='/p/downloads.html'>كل المنصات والتحميل</a>
+        <a class='btn alt' href='/p/alwafi.html'>كتاب الوافي المرافق</a>
+      </div>
+
+      <b:section id='sidebar' showaddelement='yes'>
+        <b:widget id='Label1' locked='false' title='الأقسام والأوسمة' type='Label' version='1'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h2><data:title/></h2>
+              <ul>
+                <b:loop values='data:labels' var='label'>
+                  <li><a expr:href='data:label.url'><data:label.name/></a> (<data:label.count/>)</li>
+                </b:loop>
+              </ul>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='PopularPosts1' locked='false' title='الأكثر قراءة' type='PopularPosts' version='1'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h2><data:title/></h2>
+              <ul>
+                <b:loop values='data:posts' var='post'>
+                  <li><a expr:href='data:post.href'><data:post.title/></a></li>
+                </b:loop>
+              </ul>
+            </div>
+          </b:includable>
+        </b:widget>
+
+        <b:widget id='BlogArchive1' locked='false' title='الأرشيف' type='BlogArchive' version='1'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h2><data:title/></h2>
+              <b:include name='interval'/>
+            </div>
+          </b:includable>
+          <b:includable id='interval'>
+            <ul>
+              <b:loop values='data:data' var='i'>
+                <li><a expr:href='data:i.url'><data:i.name/></a> (<data:i.post-count/>)</li>
+              </b:loop>
+            </ul>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+</div>
+
+<footer role='contentinfo'>
+  <div class='wrap'>
+    <div class='foot-grid'>
+      <div>
+        <h3>مُتقِن والوافي</h3>
+        <p>تطبيق وكتاب للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا: التاريخ، المواطنة، الجغرافيا وديداكتيكها، علوم التربية، المقابلة.</p>
+      </div>
+      <div>
+        <h3>صفحات المدونة</h3>
+        <p>
+          <a href='/p/downloads.html'>تحميل المنصات</a><br/>
+          <a href='/p/alwafi.html'>كتاب الوافي</a><br/>
+          <a href='/2026/12/open-source.html'>مفتوحة المصدر</a><br/>
+          <a href='/p/official-sources.html'>المصادر الرسمية</a><br/>
+          <a href='/p/privacy.html'>سياسة الخصوصية</a>
+        </p>
+      </div>
+      <div>
+        <h3>المصادر الرسمية</h3>
+        <p>
+          <a href='https://www.men.gov.ma' rel='noopener' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a><br/>
+          <a href='https://wolouj.men.gov.ma' rel='noopener' target='_blank'>بوابة الولوج إلى المباراة</a><br/>
+          <a href='https://www.emploi-public.ma' rel='noopener' target='_blank'>بوابة التشغيل العمومي</a>
+        </p>
+      </div>
+    </div>
+    <div class='disclaimer'>
+      <b>إخلاء مسؤولية:</b> مُتقِن تطبيق مستقل، لا يمثل أي جهة حكومية ولا ينتسب إلى وزارة التربية الوطنية ولا الأكاديميات الجهوية ولا المراكز الجهوية لمهن التربية والتكوين، ولا يقدم خدمة حكومية ولا يعالج طلبات الترشيح. للمباراة وشروطها ومواعيدها ارجع دائمًا إلى المصادر الرسمية أعلاه.
+    </div>
+    <div class='copy'><data:blog.title/> — جميع الحقوق محفوظة لصاحب المدونة.</div>
+  </div>
+</footer>
+
+<button aria-label='العودة إلى الأعلى' id='toTop' type='button'>&#8593;</button>
+<script>
+//<![CDATA[
+(function(){
+  var bar=document.getElementById('progress'),top=document.getElementById('toTop');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    top.style.display=h.scrollTop>600?'block':'none';
+  }
+  var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){onScroll();tick=false;});}},{passive:true});onScroll();
+  top.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});document.getElementById('main-content').focus({preventScroll:true});});
+  document.querySelectorAll('[data-share]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var t=document.title,u=location.href.split('?')[0],k=a.getAttribute('data-share');
+      if(k==='whatsapp')a.href='https://wa.me/?text='+encodeURIComponent(t+' '+u);
+      if(k==='telegram')a.href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);
+    });
+  });
+  document.querySelectorAll('.copy-link').forEach(function(b){
+    b.addEventListener('click',function(){
+      var url=b.getAttribute('data-url');
+      var st=document.getElementById('copy-status');function done(ok){b.textContent=ok?'نُسخ الرابط':'تعذّر النسخ';if(st)st.textContent=ok?'نُسخ رابط التدوينة':'تعذّر نسخ الرابط';setTimeout(function(){b.textContent='انسخ الرابط';},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(false);});}
+      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done(true);}
+    });
+  });
+  var box=document.getElementById('related-posts');
+  if(box){
+    var first=document.querySelector('.labels a');
+    if(first){
+      var label=first.textContent.trim(),here=location.href.split('?')[0];
+      var cb='mutqinRelated';
+      window[cb]=function(feed){
+        var entries=(feed.feed&&feed.feed.entry)||[],list=document.getElementById('related-list'),n=0;
+        entries.forEach(function(e){
+          if(n>=4)return;
+          var link='';(e.link||[]).forEach(function(l){if(l.rel==='alternate')link=l.href;});
+          if(!link||link.split('?')[0]===here)return;
+          var li=document.createElement('li'),a=document.createElement('a');
+          a.href=link;a.textContent=e.title.$t;li.appendChild(a);list.appendChild(li);n++;
+        });
+        if(n>0)box.hidden=false;
+      };
+      var sc=document.createElement('script');
+      sc.src='/feeds/posts/default/-/'+encodeURIComponent(label)+'?alt=json-in-script&max-results=8&callback='+cb;
+      document.body.appendChild(sc);
+    }
+  }
+document.querySelectorAll('nav.mainnav a').forEach(function(a){if(a.pathname===location.pathname){a.classList.add('active');a.setAttribute('aria-current','page');}});
+  document.querySelectorAll('.post-body table').forEach(function(t){var w=document.createElement('div');w.className='table-wrap';w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','جدول قابل للتمرير أفقيًا');t.parentNode.insertBefore(w,t);w.appendChild(t);});
+  document.querySelectorAll('.post-thumb img').forEach(function(i){i.src=i.src.replace(/\/s\d+(-c)?\//,'/s800/');});
+})();
+//]]>
+</script>
+</body>
+</html>
