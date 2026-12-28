@@ -1,14 +1,5 @@
 # مُتقِن لمباراة التعليم — بلا إعلانات
 
-<!-- downloads:start -->
-## ⬇️ التحميل | Download
-
-- [mutqin-v0.1.0.zip](https://github.com/owlsfiles-ai/mutqin/releases/download/v0.1.0/mutqin-v0.1.0.zip)
-- [SHA256SUMS.txt](https://github.com/owlsfiles-ai/mutqin/releases/download/v0.1.0/SHA256SUMS.txt)
-- [صفحة الإصدارات | All releases](https://github.com/owlsfiles-ai/mutqin/releases)
-<!-- downloads:end -->
-
-
 ## ⬇️ التحميل
 
 **[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.4)**
