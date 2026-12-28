@@ -200,6 +200,49 @@ img,svg,video,iframe{max-width:100%}
   .badge{display:inline-block}
   .topbar .wrap{justify-content:center;text-align:center}
 }
+
+/* ===== إصلاح فيض الهاتف 2026-12-28: زر بحث مقصوص وأمثاله ===== */
+/* السبب: عناصر flex حدّها الأدنى التلقائي min-width:auto يمنع انكماشها
+   دون حجم محتواها، فدفع حقل البحث زرَّه خارج الشاشة يسارًا في RTL */
+.searchbox{min-width:0;max-width:100%}
+.searchbox input[type=search]{min-width:0}
+.searchbox button{flex:0 0 auto;white-space:nowrap}
+nav.mainnav .wrap{min-width:0}
+nav.mainnav a{max-width:100%}
+.brand>*{min-width:0}
+.hero h1,.hero .brand-title,.hero .tagline{overflow-wrap:break-word}
+.topbar .wrap>*{min-width:0;overflow-wrap:break-word}
+.badges .badge{max-width:100%;overflow-wrap:break-word}
+.hero-cta a{min-width:0;overflow-wrap:break-word}
+.crumbs>*{min-width:0;overflow-wrap:anywhere}
+.share a,.share button,.labels a{max-width:100%;overflow-wrap:anywhere}
+.pager a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.post,.post-body,aside .widget,.scard,.related li{min-width:0}
+.grid>*,.foot-grid>*,.related ul>*{min-width:0}
+.post-body a,.post-body code{overflow-wrap:anywhere}
+.post-body table{max-width:100%}
+.post-body th,.post-body td{overflow-wrap:break-word}
+.post-body pre{max-width:100%}
+.download-box a.btn{overflow-wrap:break-word}
+aside li a{max-width:100%;overflow-wrap:anywhere}
+footer a{overflow-wrap:anywhere}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .searchbox{flex:1 1 100%;width:100%}
+  .searchbox input[type=search]{flex:1 1 0;width:0}
+  .searchbox button{padding:8px 16px}
+  .post-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .hero-cta a{flex:1 1 140px}
+  .pager{gap:10px}
+  .pager a{flex:1 1 auto;justify-content:center;text-align:center}
+  /* بطاقات مفتوحة المصدر داخل التدوينة: خصوصية أعلى من نمطها المضمّن */
+  .post-body .os-grid{grid-template-columns:minmax(0,1fr)}
+  .post-body .os-card,.post-body .os-desc{min-width:0}
+  .post-body .os-actions .os-btn{flex:1 1 140px;min-width:0;justify-content:center;text-align:center;overflow-wrap:break-word}
+  .post-body .os-lic{white-space:normal;text-align:center}
+  .post-body .os-name{min-width:0}
+}
 ]]></b:skin>
 </head>
 <body>
