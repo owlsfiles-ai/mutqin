@@ -16,12 +16,12 @@
 <meta content='ar_MA' property='og:locale'/>
 <b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
 <meta expr:content='data:blog.title' property='og:site_name'/>
-<b:if cond='!data:blog.postImageUrl'><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/></b:if><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
-<meta expr:content='data:blog.pageTitle' name='twitter:title'/><meta content='مُتقِن لمباراة التعليم وكتاب الوافي: أقسام مستقلة، دروس وأسئلة وخرائط ومحاكاة شفوية، ونسخ لكل المنصات.' name='twitter:description'/>
+<b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' property='og:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/></b:if><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
+<meta expr:content='data:blog.pageTitle' name='twitter:title'/><b:if cond='data:blog.pageType == &quot;index&quot;'><meta content='مُتقِن لمباراة التعليم وكتاب الوافي: أقسام مستقلة، دروس وأسئلة وخرائط ومحاكاة شفوية، ونسخ لكل المنصات.' name='twitter:description'/></b:if>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap' rel='stylesheet'/>
-<b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]}}</script></b:if>
+<b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mutqin-wafi.blogspot.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></b:if>
 <b:skin><![CDATA[
 :root{
   --ink:#14232e; --muted:#5b6b76; --navy:#0f2b3d; --teal:#0e7c6b; --teal-dark:#095c50;
@@ -49,7 +49,7 @@ a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .share b{color:var(--navy)}
 .share a,.share button{border:1px solid #cfe4dc;background:#eef5f2;color:var(--teal-dark);border-radius:999px;padding:7px 16px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;min-height:40px}
 .share a:hover,.share button:hover{background:var(--gold-soft);text-decoration:none}
-.related{margin-top:26px;min-height:120px}
+.related{margin-top:26px}
 .related h2{font-family:'Amiri',serif;color:var(--navy);font-size:1.4rem;margin:0 0 12px}
 .related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .related li{background:#fbf7ea;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -141,7 +141,7 @@ footer a{color:#fff}
 .scard.c2 .ico{color:#7a5c00;background:#fbf3d9;border-color:#e8d48a}.scard.c3 .ico{color:#1d4e79;background:#e8f0f8;border-color:#bcd2e8}
 .scard.c4 .ico{color:#5b2d82;background:#f2eaf9;border-color:#d8c2ec}.scard.c5 .ico{color:#8a3c10;background:#fbeee4;border-color:#f0c9a8}
 .scard::after{content:'ادخل القسم ←';display:block;margin-top:12px;font-weight:700;font-size:.88rem;color:var(--teal-dark)}
-.scard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scard:focus-visible{outline:3px solid #095c50;outline-offset:3px;box-shadow:0 0 0 6px #f3e5b8}
 .post-body{max-width:72ch}
 .post-body p{margin:0 0 1em}
 .labels a,.share a,.share button{min-height:44px;display:inline-flex;align-items:center}
@@ -258,7 +258,7 @@ header.hero.compact .hero-cta{display:none}
   .post-meta,.labels,.share,.crumbs{max-width:none}
   .table-wrap{overflow-x:auto;max-width:100%}
   .post-body th,.post-body td{min-width:88px}
-  aside{position:sticky;top:84px}
+  aside{position:static} /* لا لاصق: أطول من الشاشة فيحبس ودجتاته السفلى */
   .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
   .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .related ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -297,6 +297,11 @@ main:focus{outline:none}
   h1,h2,h3{break-after:avoid}article,li{break-inside:avoid}
   @page{margin:18mm}
 }
+/* ===== فحص شامل 2026-12-28 ===== */
+@media print{header.hero{background:#fff!important;color:#000;border-bottom:2px solid #000;padding:12px 0}header.hero a,header.hero .tagline{color:#000}.seal{border-color:#000;color:#000;background:#fff}.scard{break-inside:avoid;box-shadow:none}}
+@media(forced-colors:active){nav.mainnav,.labels a,.share a,.share button,.pager a,.readmore,.searchbox button,.searchbox input[type=search],.download-box a.btn{border:1px solid ButtonText}}
+@media(max-width:700px){header.hero.compact .tagline{display:none}}
+@media(prefers-color-scheme:dark){.scard:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}}
 ]]></b:skin>
 </head>
 <body>
@@ -308,8 +313,8 @@ main:focus{outline:none}
     <span>مُتقِن لمباراة التعليم — تخصص الاجتماعيات بالمغرب</span>
     <span>
       <a href='https://www.men.gov.ma' rel='noopener noreferrer' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a> ·
-      <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج</a> ·
-      <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>التشغيل العمومي</a>
+      <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج<span class='sr-only'> (يفتح في نافذة جديدة)</span></a> ·
+      <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>التشغيل العمومي<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
     </span>
   </div>
 </div>
@@ -401,6 +406,7 @@ main:focus{outline:none}
         <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='1'>
           <b:includable id='main' var='top'>
             <b:include name='status-message'/>
+            <b:if cond='!data:posts and data:blog.pageType != &quot;error_page&quot;'><div class='post'><h2 class='post-title'>لا دروس منشورة هنا بعد</h2><p>هذا القسم يُبنى الآن. ابدأ من <a href='/2026/12/mutqin-wafi-intro.html'>التعريف بمُتقِن وكتاب الوافي</a> أو <a href='/2026/12/platforms-download.html'>حمّل النسخة المناسبة لجهازك</a>، وستظهر الدروس هنا فور نشرها.</p></div></b:if>
             <b:loop values='data:posts' var='post'>
               <b:include data='post' name='post'/>
             </b:loop>
@@ -425,7 +431,7 @@ main:focus{outline:none}
                 <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
               </b:if>
               <div class='post-meta'>
-                <time expr:datetime='data:post.timestampISO8601'><data:post.dateHeader/></time> · <data:post.author/>
+                <time expr:datetime='data:post.timestampISO8601'><data:post.timestamp/></time> · <data:post.author/>
               </div>
               <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
                 <div class='post-body'><data:post.body/></div>
@@ -553,8 +559,8 @@ main:focus{outline:none}
         <h3>المصادر الرسمية</h3>
         <p>
           <a href='https://www.men.gov.ma' rel='noopener noreferrer' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a><br/>
-          <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج إلى المباراة</a><br/>
-          <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>بوابة التشغيل العمومي</a>
+          <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج إلى المباراة<span class='sr-only'> (يفتح في نافذة جديدة)</span></a><br/>
+          <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>بوابة التشغيل العمومي<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
         </p>
       </div>
     </div>
@@ -589,7 +595,7 @@ main:focus{outline:none}
       var url=b.getAttribute('data-url');
       var st=document.getElementById('copy-status');function done(ok){b.textContent=ok?'نُسخ الرابط':'تعذّر النسخ';if(st)st.textContent=ok?'نُسخ رابط التدوينة':'تعذّر نسخ الرابط';setTimeout(function(){b.textContent='انسخ الرابط';},2000);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(false);});}
-      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();done(true);}
+      else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();done(ok);}
     });
   });
   var box=document.getElementById('related-posts');
@@ -615,8 +621,7 @@ main:focus{outline:none}
     }
   }
 document.querySelectorAll('nav.mainnav a').forEach(function(a){if(a.pathname===location.pathname){a.classList.add('active');a.setAttribute('aria-current','page');}});
-  document.querySelectorAll('.post-body table').forEach(function(t){var w=document.createElement('div');w.className='table-wrap';w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','جدول قابل للتمرير أفقيًا');t.parentNode.insertBefore(w,t);w.appendChild(t);});
-  document.querySelectorAll('.post-thumb img').forEach(function(i){i.src=i.src.replace(/\/s\d+(-c)?\//,'/s800/');});
+  document.querySelectorAll('.post-body table').forEach(function(t){if(t.scrollWidth<=t.clientWidth+1)return;var w=document.createElement('div');w.className='table-wrap';w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','جدول قابل للتمرير أفقيًا');t.parentNode.insertBefore(w,t);w.appendChild(t);});
 })();
 //]]>
 </script>
