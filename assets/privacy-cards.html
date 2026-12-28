@@ -1,0 +1,203 @@
+<style>
+.pv-wrap{direction:rtl;text-align:right;color:#14232e}
+.pv-wrap *{box-sizing:border-box}
+.pv-hero{background:#0f2b3d;color:#ffffff;border:2px solid #c9a227;border-radius:16px;padding:1.3rem 1.2rem;margin:0 0 1.4rem;line-height:1.9}
+.pv-hero h2{margin:.1rem 0 .5rem;font-size:1.55em;line-height:1.5;color:#f3e5b8}
+.pv-hero p{margin:.4rem 0;color:#ffffff}
+.pv-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0;list-style:none;padding:0}
+.pv-stats li{background:#ffffff;color:#14232e;border-radius:999px;padding:.35em .9em;font-weight:700;line-height:1.6}
+.pv-stats b{color:#084f43}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:1rem;margin:1rem 0 1.7rem}
+.pv-card{background:#ffffff;color:#14232e;border:1px solid #9db4c0;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .18s ease,box-shadow .18s ease}
+.pv-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,43,61,.22)}
+.pv-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pv-ic-wrap{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#0f2b3d;color:#e8c766;flex:none}
+.pv-ic{width:26px;height:26px}
+.pv-name{margin:0;font-size:1.14em;line-height:1.6;flex:1;min-width:8ch;overflow-wrap:anywhere;color:#14232e}
+.pv-badge{font-size:.85rem;line-height:1.6;font-weight:700;background:#e6f2ef;border:1.5px solid #0b6e5d;color:#084f43;border-radius:999px;padding:.2em .7em;overflow-wrap:anywhere}
+.pv-desc{margin:0;line-height:1.9;flex:1;color:#14232e}
+.pv-muted{color:#3d5566}
+.pv-steps{margin:0;line-height:1.9;padding-inline-start:1.35em;color:#14232e}
+.pv-url{margin:0;font-size:.92em;overflow-wrap:anywhere;color:#3d5566}
+.pv-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.pv-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;min-width:44px;padding:.55em 1em;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.95em;line-height:1.6}
+.pv-btn-main{background:#0b6e5d;color:#ffffff!important;border:2px solid #0b6e5d}
+.pv-btn-gold{background:#f3e5b8;color:#14232e!important;border:2px solid #f3e5b8}
+.pv-btn-ghost{background:#ffffff;color:#084f43;border:2px solid #0b6e5d}
+.pv-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline:3px solid #084f43;outline-offset:2px;box-shadow:0 0 0 6px #f3e5b8}
+.pv-h2{line-height:1.6;margin:1.6rem 0 .4rem;color:inherit}
+.pv-note{border-inline-start:4px solid #c9a227;padding:.7em 1em;background:#fdf6dd;color:#14232e;line-height:1.9;border-radius:8px}
+.pv-details{border-top:1px solid #9db4c0;padding-top:.5rem}
+.pv-details summary{cursor:pointer;font-weight:700;color:#084f43;min-height:44px;display:flex;align-items:center;line-height:1.7}
+.pv-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme:dark){
+.pv-wrap{color:#eef6f8}
+.pv-card{background:#12232f;color:#eef6f8;border-color:#5b7684}
+.pv-name,.pv-desc,.pv-steps{color:#eef6f8}
+.pv-muted,.pv-url{color:#c3d6de}
+.pv-badge{background:#0f2b3d;border-color:#9fd8cb;color:#9fd8cb}
+.pv-btn-main{background:#0a5c4f;border-color:#9fd8cb}
+.pv-btn-ghost{background:#12232f;color:#9fd8cb;border-color:#9fd8cb}
+.pv-details summary{color:#9fd8cb}
+.pv-note{background:#12232f;color:#eef6f8}
+.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}
+}
+@media (forced-colors:active){
+.pv-card,.pv-btn,.pv-badge,.pv-hero,.pv-note,.pv-stats li{border:1px solid CanvasText;forced-color-adjust:auto}
+.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline:3px solid Highlight;box-shadow:none}
+.pv-ic-wrap{border:1px solid CanvasText}
+}
+@media print{
+.pv-hero{background:#ffffff;color:#14232e}
+.pv-hero h2,.pv-hero p{color:#14232e}
+.pv-card{break-inside:avoid;box-shadow:none;background:#ffffff;color:#14232e}
+.pv-grid{grid-template-columns:1fr 1fr}
+.pv-actions{display:none}
+.pv-card:hover{transform:none}
+}
+@media (max-width:520px){.pv-grid{grid-template-columns:1fr}.pv-actions .pv-btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.pv-wrap *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.pv-card:hover{transform:none}}
+</style>
+<div class="pv-wrap">
+<section class="pv-hero" aria-labelledby="pv-title">
+<h2 id="pv-title">سياسة الخصوصية — مُتقِن وكتاب الوافي</h2>
+<p>الخلاصة أولًا: يعمل التطبيق دون حساب، وتقدمك محفوظ على جهازك لا على خادم، ونسخة الويب وGitHub بلا إعلانات وبلا تتبع. نسخة أندرويد من المتجر تعرض إعلانات Google AdMob اختيارية بمكافأة، وتفاصيلها في بطاقتها أدناه بصراحة كاملة.</p>
+<ul class="pv-stats">
+<li>آخر تحديث: <b>28 ديسمبر 2026</b></li>
+<li><b>بلا حساب</b></li>
+<li>التقدم <b>على جهازك</b></li>
+<li>الويب <b>بلا إعلانات وبلا تتبع</b></li>
+</ul>
+<div class="pv-actions">
+<a class="pv-btn pv-btn-gold" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">تحقق من الشيفرة المفتوحة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a>
+<button type="button" class="pv-btn pv-btn-gold" data-share="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">شارك السياسة</button>
+<button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">نسخ رابط السياسة</button>
+</div>
+</section>
+
+<h2 class="pv-h2">ما الذي يحدث لبياناتك فعلًا؟</h2>
+<p class="pv-muted">كل بطاقة: ممارسة واحدة بصراحة، وخطوات التحقق أو التحكم، وزر يوصلك إليها.</p>
+<div class="pv-grid">
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg></span><h3 class="pv-name">دون حساب ودون تسجيل</h3><span class="pv-badge">لا بريد ولا كلمة مرور</span></div>
+<p class="pv-desc">يعمل مُتقِن دون إنشاء حساب: لا اسم ولا بريد إلكتروني ولا كلمة مرور ولا رقم هاتف. تفتح التطبيق وتتعلم مباشرة، ولا توجد هوية لك عندنا أصلًا.</p>
+<ol class="pv-steps"><li>افتح التطبيق أو نسخة الويب.</li><li>ابدأ التعلم فورًا.</li><li>لا شيء تُدخله عن نفسك.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p><details class="pv-details"><summary>لماذا يهمّك هذا؟</summary><p class="pv-desc">بلا حساب لا توجد بيانات هوية تُسرَّب أو تُباع أو تُربط بتقدمك؛ تقدمك يبقى على جهازك وحده كما في البطاقة التالية.</p></details>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح نسخة الويب<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3 class="pv-name">تقدمك على جهازك فقط</h3><span class="pv-badge">تخزين محلي</span></div>
+<p class="pv-desc">نقاطك وإجاباتك وأخطاؤك ودروسك المنجزة تُحفظ في التخزين المحلي لجهازك (localStorage في نسخة الويب) ولا تُرسل إلى خادم التطبيق، فلا خادم يجمع تقدم المتعلمين.</p>
+<ol class="pv-steps"><li>تدرّب كالمعتاد؛ يُحفظ تقدمك تلقائيًا.</li><li>صدّره من الإعدادات إن بدّلت الجهاز.</li><li>استورده في الجهاز الجديد.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p><details class="pv-details"><summary>كيف تتحقق بنفسك؟</summary><p class="pv-desc">المشروع مفتوح المصدر برخصة GPL-3.0: افتح المستودع واطّلع على شيفرة الحفظ المحلي بنفسك، أو اطلب من مختص يثق به أن يراجعها.</p></details>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">تحقق من الشيفرة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></svg></span><h3 class="pv-name">نسخة الويب وGitHub: بلا إعلانات وبلا تتبع</h3><span class="pv-badge">النسخة المفتوحة</span></div>
+<p class="pv-desc">نسخة GitHub ونسخة الويب منها بلا إعلانات وبلا بوابات نقاط وبلا تحليلات تتبع من عندنا: لا نعرف من أنت ولا ماذا درست ولا متى.</p>
+<ol class="pv-steps"><li>حمّل النسخة من المستودع.</li><li>افتح web/index.html في متصفحك.</li><li>تعلم دون إعلان أو تتبع.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">حمّل النسخة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><h3 class="pv-name">نسخة أندرويد من المتجر: إعلانات AdMob</h3><span class="pv-badge">اختيارية بمكافأة</span></div>
+<p class="pv-desc">نسخة المتجر المجانية تعرض إعلانات Google AdMob: إعلان مكافأة لا يُطلب إلا بضغطك «مشاهدة الإعلان» ويمنح +30 نقطة عند إكماله (حد 5 يوميًا وفاصل 5 دقائق، ولا إعلانات أثناء الاختبار)، وإعلان فتح تطبيق أحيانًا بحد مرة كل 4 ساعات و3 مرات يوميًا، لا يظهر في أول فتح ولا فوق درس أو اختبار. رفض المشاهدة لا يخصم نقاطًا ولا يقفل أي محتوى.</p>
+<ol class="pv-steps"><li>اكسب النقاط من التعلم دون إعلان إن شئت.</li><li>أو شاهد إعلان المكافأة باختيارك.</li><li>أوقف تخصيص الإعلانات من إعدادات جهازك.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p><details class="pv-details"><summary>ما الذي قد تجمعه Google عند طلب الإعلان؟</summary><p class="pv-desc">عند طلب الإعلان قد تجمع Google وشركاؤها وتشارك عنوان IP وموقعًا تقريبيًا مستنتجًا منه ومعرّفات الجهاز والإعلان وتفاعلاتك مع التطبيق والإعلان وسجلات أعطال ومعلومات تشخيص، مشفرة أثناء النقل، لعرض الإعلان وقياسه ومنع الاحتيال، وفق سياسة خصوصية Google. تقدمك وأخطاؤك وإجاباتك لا تُرسل إلى خادم التطبيق.</p></details>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">قارن النسخ<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
+</article>
+</div>
+
+<h2 class="pv-h2">تحكمك الكامل في بياناتك</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h4"/><path d="M12 12h8"/><circle cx="10" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg></span><h3 class="pv-name">تصدير تقدمك واستيراده</h3><span class="pv-badge">بياناتك بيدك</span></div>
+<p class="pv-desc">من إعدادات التطبيق تصدّر تقدمك نصًا تحتفظ به، وتستورده في جهاز آخر. أنت من ينقل بياناتك، لا خادم عندنا يفعل ذلك عنك.</p>
+<ol class="pv-steps"><li>افتح الإعدادات: «النقاط والتقدم والخصوصية».</li><li>اضغط «تصدير التقدم» واحفظ النص.</li><li>في الجهاز الجديد: «استيراد التقدم» والصقه.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح التطبيق<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h3 class="pv-name">إعادة تعيين التقدم وحذفه</h3><span class="pv-badge">حذف كامل</span></div>
+<p class="pv-desc">زر «إعادة تعيين التقدم» في الإعدادات يمسح تقدمك من جهازك. ولحذف بيانات نسخة الويب من المتصفح امسح بيانات الموقع من إعدادات متصفحك. ما حُذف محليًا لا نسخة منه عندنا لاسترجاعه.</p>
+<ol class="pv-steps"><li>صدّر تقدمك أولًا إن أردت الاحتفاظ به.</li><li>الإعدادات ثم «إعادة تعيين التقدم…».</li><li>أكّد الحذف.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح الإعدادات في التطبيق<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 class="pv-name">معرّف الإعلان وتخصيصها</h3><span class="pv-badge">نسخة المتجر</span></div>
+<p class="pv-desc">في نسخة أندرويد من المتجر يمكنك حذف معرّف الإعلان أو إيقاف تخصيص الإعلانات من إعدادات جهازك، وخيارات خصوصية الإعلانات داخل التطبيق حيث تظهر. التعلم كامل دون أي إعلان.</p>
+<ol class="pv-steps"><li>افتح إعدادات جهازك: الخصوصية ثم الإعلانات.</li><li>احذف معرّف الإعلان أو أوقف التخصيص.</li><li>تابع التعلم كاملًا دون إعلان.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">نسخ بلا إعلانات<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span><h3 class="pv-name">ما لا نجمعه أصلًا</h3><span class="pv-badge">قائمة صريحة</span></div>
+<p class="pv-desc">لا حسابات، لا أسماء، لا بريد، لا موقع دقيق، لا جهات اتصال، لا صور، لا تسجيلات صوتية من محاكاة الشفوي، ولا تحليلات تتبع في نسخة الويب. إن لم نجمعه لم نستطع بيعه أو تسريبه.</p>
+<ol class="pv-steps"><li>قارن هذه القائمة بأذونات التطبيق على جهازك.</li><li>راجع الشيفرة المفتوحة إن شئت.</li><li>أخبرنا إن وجدت ما يناقضها.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/open-source.html</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/open-source.html" target="_blank" rel="noopener noreferrer">صفحة مفتوحة المصدر<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/open-source.html">نسخ الرابط</button></div>
+</article>
+</div>
+
+<h2 class="pv-h2">المدونة والتغييرات والتواصل</h2>
+<div class="pv-grid">
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6 5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6"/><path d="M12 6h7l2.5 6a3.5 3.5 0 0 1-5 0L19 6"/></svg></span><h3 class="pv-name">هذه المدونة على Blogger</h3><span class="pv-badge">تنبيه صادق</span></div>
+<p class="pv-desc">هذه الصفحة مستضافة على منصة Blogger التابعة لـGoogle، وقد تعالج Google بيانات زيارة المدونة (كملفات تعريف الارتباط) وفق سياساتها هي، لا سياستنا. هذا يخص تصفح المدونة، لا تقدمك داخل التطبيق المحفوظ على جهازك.</p>
+<ol class="pv-steps"><li>تصفح المدونة للتعريف والروابط.</li><li>تدرّب داخل التطبيق أو نسخة الويب.</li><li>تقدمك لا يمر بالمدونة أصلًا.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com" target="_blank" rel="noopener noreferrer">الصفحة الرئيسية للمدونة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com">نسخ الرابط</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h3 class="pv-name">تغيّر هذه السياسة</h3><span class="pv-badge">إصدار مؤرخ</span></div>
+<p class="pv-desc">إن تغيرت ممارسات البيانات في نسخة جديدة حدّثنا هذه الصفحة وغيّرنا تاريخها في أعلاها، وذكرنا ما تغير بصراحة. لا تغيير صامتًا في ما يُجمع عنك.</p>
+<ol class="pv-steps"><li>لاحظ تاريخ «آخر تحديث» أعلى الصفحة.</li><li>قارنه بتاريخ نسختك.</li><li>اسألنا إن بدا شيء غامضًا.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/privacy.html</p>
+<div class="pv-actions"><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">انسخ رابط السياسة</button><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/mutqin-wafi-intro.html" target="_blank" rel="noopener noreferrer">صفحة التعريف<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><h3 class="pv-name">سؤال أو طلب حذف بيانات إعلانات؟</h3><span class="pv-badge">تواصل علني آمن</span></div>
+<p class="pv-desc">لا بريد منشورًا هنا عمدًا حتى لا يُخترع عنوان لا يصل؛ تواصل عبر مستودع المشروع على GitHub: افتح قضية (Issue) من تبويب Issues داخل المستودع. لا تنشر في القضية العلنية أي بيانات شخصية؛ يكفي وصف طلبك ونوع جهازك ونسختك. لطلب حذف بيانات جمعها SDK الإعلانات اذكر ذلك صراحة في عنوان القضية.</p>
+<ol class="pv-steps"><li>افتح مستودع المشروع.</li><li>ادخل تبويب Issues ثم قضية جديدة.</li><li>صِف طلبك دون بيانات شخصية.</li></ol>
+<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">افتح المستودع<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button></div>
+</article>
+<article class="pv-card">
+<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><h3 class="pv-name">استقلالية التطبيق</h3><span class="pv-badge">ليس جهة حكومية</span></div>
+<p class="pv-desc">مُتقِن والوافي عمل مستقل للتحضير والمراجعة، لا يمثل أي جهة حكومية ولا يعالج طلبات الترشيح، فلا تُدخل فيه أي وثيقة ترشيح أو معطى رسمي؛ الترشيح في البوابات الرسمية وحدها.</p>
+<ol class="pv-steps"><li>حضّر وراجع هنا.</li><li>رشّح في البوابة الرسمية فقط.</li><li>تحقق من الآجال في المصادر الرسمية.</li></ol>
+<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html</p>
+<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html" target="_blank" rel="noopener noreferrer">تنبيه الاستقلالية والمصادر<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html">نسخ الرابط</button></div>
+</article>
+</div>
+
+<p class="pv-note"><strong>باختصار:</strong> تعلّمك لك وحدك. لا حساب يربطك، ولا خادم يجمع تقدمك، ونسخة بلا إعلانات متاحة دائمًا على GitHub لمن لا يريد إعلانًا أصلًا. إن وجدت في أي نسخة ما يناقض هذه الصفحة فأخبرنا عبر المستودع لنصححه أو نصحح الصفحة.</p>
+<div class="pv-actions">
+<button type="button" class="pv-btn pv-btn-ghost" data-print="1">اطبع السياسة</button>
+<button type="button" class="pv-btn pv-btn-ghost" data-share="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">شاركها</button>
+<button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">نسخ رابط السياسة</button>
+</div>
+<span class="pv-sr-only" role="status" aria-live="polite" id="pv-live"></span>
+</div>
+<script>
+(function(){var live=document.getElementById('pv-live');
+function say(t){if(live){live.textContent='';setTimeout(function(){live.textContent=t},30)}}
+document.querySelectorAll('.pv-wrap [data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var t=b.getAttribute('data-copy');
+function ok(){var o=b.textContent;b.textContent='تم النسخ ✓';say('نُسخ الرابط: '+t);setTimeout(function(){b.textContent=o},2200)}
+function fail(){say('تعذر النسخ التلقائي، انسخ الرابط يدويًا: '+t)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail)}
+else{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy')?ok():fail()}catch(e){fail()}ta.remove()}
+})});
+var sh=document.querySelector('.pv-wrap [data-share]');
+if(sh){sh.addEventListener('click',function(){var u=sh.getAttribute('data-share');
+if(navigator.share){navigator.share({title:document.title,url:u}).then(function(){say('فُتحت قائمة المشاركة')}).catch(function(){})}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('نُسخ رابط الصفحة للمشاركة: '+u)},function(){say('انسخ رابط الصفحة يدويًا: '+u)})}
+else{say('انسخ رابط الصفحة يدويًا: '+u)}})}
+var pr=document.querySelector('.pv-wrap [data-print]');
+if(pr){pr.addEventListener('click',function(){window.print()})}
+})();
+</script>

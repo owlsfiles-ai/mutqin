@@ -1,0 +1,259 @@
+<style>
+.mw-wrap{direction:rtl;text-align:right;color:#14232e}
+.mw-wrap *{box-sizing:border-box}
+.mw-hero{background:#0f2b3d;color:#ffffff;border:2px solid #c9a227;border-radius:16px;padding:1.3rem 1.2rem;margin:0 0 1.4rem;line-height:1.9}
+.mw-hero h2{margin:.1rem 0 .5rem;font-size:1.55em;line-height:1.5;color:#f3e5b8}
+.mw-hero p{margin:.4rem 0;color:#ffffff}
+.mw-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0;list-style:none;padding:0}
+.mw-stats li{background:#ffffff;color:#14232e;border-radius:999px;padding:.35em .9em;font-weight:700;line-height:1.6}
+.mw-stats b{color:#084f43}
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:1rem;margin:1rem 0 1.7rem}
+.mw-card{background:#ffffff;color:#14232e;border:1px solid #9db4c0;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .18s ease,box-shadow .18s ease}
+.mw-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,43,61,.22)}
+.mw-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.mw-ic-wrap{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#0f2b3d;color:#e8c766;flex:none}
+.mw-ic{width:26px;height:26px}
+.mw-name{margin:0;font-size:1.14em;line-height:1.6;flex:1;min-width:8ch;overflow-wrap:anywhere;color:#14232e}
+.mw-badge{font-size:.85rem;line-height:1.6;font-weight:700;background:#e6f2ef;border:1.5px solid #0b6e5d;color:#084f43;border-radius:999px;padding:.2em .7em;overflow-wrap:anywhere}
+.mw-desc{margin:0;line-height:1.9;flex:1;color:#14232e}
+.mw-muted{color:#3d5566}
+.mw-steps{margin:0;line-height:1.9;padding-inline-start:1.35em;color:#14232e}
+.mw-url{margin:0;font-size:.92em;overflow-wrap:anywhere;color:#3d5566}
+.mw-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.mw-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;min-width:44px;padding:.55em 1em;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.95em;line-height:1.6}
+.mw-btn-main{background:#0b6e5d;color:#ffffff!important;border:2px solid #0b6e5d}
+.mw-btn-gold{background:#f3e5b8;color:#14232e!important;border:2px solid #f3e5b8}
+.mw-btn-ghost{background:#ffffff;color:#084f43;border:2px solid #0b6e5d}
+.mw-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.mw-btn:focus-visible,.mw-wrap summary:focus-visible{outline:3px solid #084f43;outline-offset:2px;box-shadow:0 0 0 6px #f3e5b8}
+.mw-h2{line-height:1.6;margin:1.6rem 0 .4rem;color:inherit}
+.mw-note{border-inline-start:4px solid #c9a227;padding:.7em 1em;background:#fdf6dd;color:#14232e;line-height:1.9;border-radius:8px}
+.mw-details{border-top:1px solid #9db4c0;padding-top:.5rem}
+.mw-details summary{cursor:pointer;font-weight:700;color:#084f43;min-height:44px;display:flex;align-items:center;line-height:1.7}
+.mw-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-color-scheme:dark){
+.mw-wrap{color:#eef6f8}
+.mw-card{background:#12232f;color:#eef6f8;border-color:#5b7684}
+.mw-name,.mw-desc,.mw-steps{color:#eef6f8}
+.mw-muted,.mw-url{color:#c3d6de}
+.mw-badge{background:#0f2b3d;border-color:#9fd8cb;color:#9fd8cb}
+.mw-btn-main{background:#0a5c4f;border-color:#9fd8cb}
+.mw-btn-ghost{background:#12232f;color:#9fd8cb;border-color:#9fd8cb}
+.mw-details summary{color:#9fd8cb}
+.mw-note{background:#12232f;color:#eef6f8}
+.mw-btn:focus-visible,.mw-wrap summary:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}
+}
+@media (forced-colors:active){
+.mw-card,.mw-btn,.mw-badge,.mw-hero,.mw-note,.mw-stats li{border:1px solid CanvasText;forced-color-adjust:auto}
+.mw-btn:focus-visible,.mw-wrap summary:focus-visible{outline:3px solid Highlight;box-shadow:none}
+.mw-ic-wrap{border:1px solid CanvasText}
+}
+@media print{
+.mw-hero{background:#ffffff;color:#14232e}
+.mw-hero h2,.mw-hero p{color:#14232e}
+.mw-card{break-inside:avoid;box-shadow:none;background:#ffffff;color:#14232e}
+.mw-grid{grid-template-columns:1fr 1fr}
+.mw-actions{display:none}
+.mw-card:hover{transform:none}
+}
+@media (max-width:520px){.mw-grid{grid-template-columns:1fr}.mw-actions .mw-btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.mw-wrap *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.mw-card:hover{transform:none}}
+</style>
+<div class="mw-wrap">
+<section class="mw-hero" aria-labelledby="mw-title">
+<h2 id="mw-title">مُتقِن لمباراة التعليم — التطبيق وكتاب الوافي</h2>
+<p>تطبيق مجاني للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات: التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا، مع دروس معمقة وخرائط تفاعلية ومحاكاة للشفوي، وكتاب «الوافي» المرافق في وورد عربي من اليمين لليسار.</p>
+<ul class="mw-stats">
+<li><b>نحو 1171</b> سؤالًا</li>
+<li><b>5</b> أقسام مستقلة</li>
+<li><b>161446</b> كلمة في الوافي</li>
+<li>نسخة GitHub <b>بلا إعلانات</b></li>
+<li>رخصة <b>GPL-3.0</b></li>
+</ul>
+<div class="mw-actions">
+<a class="mw-btn mw-btn-gold" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">حمّل من GitHub مجانًا<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a>
+<a class="mw-btn mw-btn-gold" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">اختر نسخة جهازك<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a>
+<button type="button" class="mw-btn mw-btn-gold" data-share="https://mutqin-wafi.blogspot.com/2026/12/mutqin-wafi-intro.html">شارك الصفحة</button>
+<button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button>
+</div>
+</section>
+
+<h2 class="mw-h2">لماذا يفيدك مُتقِن والوافي؟</h2>
+<p class="mw-muted">كل بطاقة: فائدة عملية وخطوات تطبيقها فورًا وزر يوصلك إليها.</p>
+<div class="mw-grid">
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><h3 class="mw-name">أقسام مستقلة تمامًا</h3><span class="mw-badge">لا خلط بين المواد</span></div>
+<p class="mw-desc">التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة: كل قسم بذاته بدروسه وأسئلته، فتذاكر مادة واحدة بتركيز دون تشتيت، وتعرف بالضبط أين تقف في كل مادة.</p>
+<ol class="mw-steps"><li>اختر قسمًا واحدًا لجلستك.</li><li>أنهِ درسًا ثم اختبر نفسك فيه.</li><li>انتقل لقسم آخر في جلسة مستقلة.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح نسخة الويب<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><h3 class="mw-name">نحو 1171 سؤالًا</h3><span class="mw-badge">تدريب بمنهجية المباراة</span></div>
+<p class="mw-desc">أسئلة تدريبية بخمسة بدائل مع شرح ومصدر، لتتدرب على صيغة المباراة وتفهم سبب كل جواب بدل حفظه، وتكتشف أخطاءك المتكررة وتراجعها.</p>
+<ol class="mw-steps"><li>أجب دون النظر للشرح أولًا.</li><li>اقرأ الشرح والمصدر بعد كل سؤال.</li><li>راجع أخطاءك قبل الجلسة التالية.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">ابدأ من المستودع<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h3 class="mw-name">دروس معمقة وكتاب الوافي</h3><span class="mw-badge">161446 كلمة</span></div>
+<p class="mw-desc">دروس معمقة داخل التطبيق، وكتاب «الوافي» المرافق في وورد عربي من اليمين لليسار بنحو 161446 كلمة، تقرؤه وتطبع منه ما تحتاجه للمراجعة الورقية.</p>
+<ol class="mw-steps"><li>اقرأ الدرس داخل التطبيق.</li><li>افتح فصل الكتاب المقابل.</li><li>لخّص بيدك ما فهمته.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/book</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/book" target="_blank" rel="noopener noreferrer">مجلد الكتاب<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/book">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></span><h3 class="mw-name">خرائط تفاعلية</h3><span class="mw-badge">تُقرأ ولا تُحفظ صمّاء</span></div>
+<p class="mw-desc">خرائط معاد رسمها للجغرافيا والتاريخ تُكبَّر وتُستكشف، لتتدرب على قراءة الوثيقة الخرائطية وتحليلها كما تُطلب في المباراة، لا على تسميع أسماء.</p>
+<ol class="mw-steps"><li>افتح الخريطة وكبّرها.</li><li>حدّد العنوان والمقياس والاتجاه.</li><li>اربط كل رمز بمعناه.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">جرّب الخرائط<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><h3 class="mw-name">محاكاة المقابلة الشفوية</h3><span class="mw-badge">استعداد للشفوي</span></div>
+<p class="mw-desc">وضعيات مهنية وأسئلة محتملة وبناء للإجابة وعرض مقطع درس، لتتمرن على التقديم أمام اللجنة بثقة وهيكلة واضحة قبل يوم المقابلة.</p>
+<ol class="mw-steps"><li>اختر وضعية مهنية.</li><li>هيكل إجابتك: فهم ثم عرض ثم مثال.</li><li>تدرّب بصوت مرتفع موقوتًا.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">حاكِ المقابلة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></svg></span><h3 class="mw-name">بلا إعلانات وبلا بوابات نقاط</h3><span class="mw-badge">نسخة GitHub</span></div>
+<p class="mw-desc">النسخة مفتوحة المصدر على GitHub بلا إعلانات وبلا بوابات نقاط: لا ينفد رصيد فيُقفل التعلم، والنقاط تحفيز فقط. الشيفرة متاحة للاطلاع والدراسة برخصة GPL-3.0.</p>
+<ol class="mw-steps"><li>افتح المستودع.</li><li>حمّل ZIP من زر Code أو انسخ أمر الاستنساخ.</li><li>افتح web/index.html في متصفحك.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">المستودع<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button></div>
+</article>
+</div>
+
+<h2 class="mw-h2">الأقسام الخمسة — كل قسم مستقل تمامًا</h2>
+<p class="mw-muted">ادرس قسمًا واحدًا في كل جلسة؛ لا يختلط عليك تاريخ بجغرافيا ولا علوم تربية بمقابلة.</p>
+<div class="mw-grid">
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><h3 class="mw-name">التاريخ</h3><span class="mw-badge">وثائق وخرائط زمنية</span></div>
+<p class="mw-desc">محاور التوصيف الرسمي من المغرب والغرب الإسلامي إلى التاريخ المعاصر، مع تدريب على قراءة الوثائق والخطوط الزمنية وديداكتيك تدريس التاريخ.</p>
+<ol class="mw-steps"><li>افتح قسم «التاريخ» وحده في التطبيق.</li><li>ابدأ بدرس ثم أسئلته مباشرة.</li><li>دوّن أخطاءك وراجعها لاحقًا.</li></ol>
+
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب في التاريخ<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><h3 class="mw-name">المواطنة</h3><span class="mw-badge">قيم ومؤسسات</span></div>
+<p class="mw-desc">قيم المواطنة وحقوق الإنسان والمؤسسات الدستورية والحياة المدرسية، مع وضعيات قيمية وديداكتيك تدريس المواطنة.</p>
+<ol class="mw-steps"><li>افتح قسم «المواطنة» وحده في التطبيق.</li><li>ابدأ بدرس ثم أسئلته مباشرة.</li><li>دوّن أخطاءك وراجعها لاحقًا.</li></ol>
+
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب في المواطنة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><h3 class="mw-name">الجغرافيا وديداكتيكها</h3><span class="mw-badge">خرائط ومبيانات</span></div>
+<p class="mw-desc">جغرافية المغرب والعالم بالخرائط التفاعلية وقراءة الرسوم والمبيانات والوثائق، وديداكتيك تدريس الجغرافيا بجذاذات ووضعيات انطلاق.</p>
+<ol class="mw-steps"><li>افتح قسم «الجغرافيا وديداكتيكها» وحده في التطبيق.</li><li>ابدأ بدرس ثم أسئلته مباشرة.</li><li>دوّن أخطاءك وراجعها لاحقًا.</li></ol>
+
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب في الجغرافيا وديداكتيكها<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 4 10 5-10 5L2 9l10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><h3 class="mw-name">علوم التربية</h3><span class="mw-badge">بأوزانها الرسمية</span></div>
+<p class="mw-desc">سيكولوجيا التربية وسوسيولوجيتها والمقاربات والمناهج البيداغوجية ودينامية الجماعات وتدبير الفصل، بأوزانها في المباراة.</p>
+<ol class="mw-steps"><li>افتح قسم «علوم التربية» وحده في التطبيق.</li><li>ابدأ بدرس ثم أسئلته مباشرة.</li><li>دوّن أخطاءك وراجعها لاحقًا.</li></ol>
+
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب في علوم التربية<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><h3 class="mw-name">المقابلة الشفوية</h3><span class="mw-badge">عرض ووضعيات</span></div>
+<p class="mw-desc">وضعيات مهنية وأسئلة محتملة ومنهجية بناء الإجابة وعرض مقطع درس في عشرين دقيقة بمحاكاة متدرجة وتغذية راجعة.</p>
+<ol class="mw-steps"><li>افتح قسم «المقابلة الشفوية» وحده في التطبيق.</li><li>ابدأ بدرس ثم أسئلته مباشرة.</li><li>دوّن أخطاءك وراجعها لاحقًا.</li></ol>
+
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب في المقابلة الشفوية<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+</div>
+
+<h2 class="mw-h2">ابدأ في أربع خطوات</h2>
+<div class="mw-grid">
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span><h3 class="mw-name">1 — اختر نسختك</h3><span class="mw-badge">دقيقة واحدة</span></div>
+<p class="mw-desc">من صفحة النسخ والمنصات اختر بطاقة جهازك: هاتفًا أو حاسوبًا أو تابلت أو تلفازًا، وحالة كل نسخة مكتوبة بصدق بجانبها.</p>
+<ol class="mw-steps"><li>افتح صفحة النسخ والمنصات.</li><li>اختر بطاقة جهازك.</li><li>اتبع خطواتها الثلاث.</li></ol>
+<p class="mw-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">صفحة النسخ والمنصات<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><h3 class="mw-name">2 — اختر قسمًا واحدًا</h3><span class="mw-badge">تركيز</span></div>
+<p class="mw-desc">ابدأ بالمادة الأضعف عندك أو الأقرب لأجل المباراة، واجعل جلستك لقسم واحد فقط حتى ترى تقدمك فيه بوضوح.</p>
+<ol class="mw-steps"><li>قيّم نفسك بأسئلة القسم.</li><li>حدّد أضعف محاورك.</li><li>ابدأ دروسها أولًا.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح التطبيق<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><h3 class="mw-name">3 — درس ثم أسئلة</h3><span class="mw-badge">تثبيت فوري</span></div>
+<p class="mw-desc">بعد كل درس أجب عن أسئلته مباشرة واقرأ الشرح والمصدر، فالخطأ الذي تفهم سببه اليوم لا يتكرر يوم المباراة.</p>
+<ol class="mw-steps"><li>اقرأ الدرس بتركيز.</li><li>أجب دون مساعدة.</li><li>راجع الشرح والأخطاء.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">تدرّب الآن<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><h3 class="mw-name">4 — حاكِ الشفوي أسبوعيًا</h3><span class="mw-badge">ثقة</span></div>
+<p class="mw-desc">مرة في الأسبوع على الأقل: وضعية مهنية أو مقطع درس بصوت مرتفع وموقوت، حتى يصير العرض أمام اللجنة عادة لا مفاجأة.</p>
+<ol class="mw-steps"><li>اختر وضعية من المحاكاة.</li><li>تحدث موقوتًا بصوت مرتفع.</li><li>سجّل ملاحظاتك وكرر.</li></ol>
+<p class="mw-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">ابدأ المحاكاة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
+</article>
+</div>
+
+<h2 class="mw-h2">صفحات تهمّك في هذه المدونة</h2>
+<div class="mw-grid">
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span><h3 class="mw-name">النسخ والمنصات</h3><span class="mw-badge">كل جهاز</span></div>
+<p class="mw-desc">أندرويد وويندوز ولينكس وماك وiOS وتابلت وتلفاز وويب: حالة كل نسخة صادقة كما هي وخطوات تثبيتها بطاقة بطاقة.</p>
+<ol class="mw-steps"><li>افتح الصفحة.</li><li>اتبع بطاقاتها خطوة خطوة.</li><li>انسخ رابطها لزميل يستعد معك.</li></ol>
+<p class="mw-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">افتح الصفحة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><h3 class="mw-name">مفتوحة المصدر</h3><span class="mw-badge">GPL-3.0</span></div>
+<p class="mw-desc">جميع نسخنا ومشاريعنا على GitHub في حساب owlsfiles-ai مفتوحة المصدر، والترخيص بجانب كل مشروع كما في مستودعه.</p>
+<ol class="mw-steps"><li>افتح الصفحة.</li><li>اتبع بطاقاتها خطوة خطوة.</li><li>انسخ رابطها لزميل يستعد معك.</li></ol>
+<p class="mw-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/open-source.html</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/open-source.html" target="_blank" rel="noopener noreferrer">افتح الصفحة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/open-source.html">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span><h3 class="mw-name">سياسة الخصوصية</h3><span class="mw-badge">بلا حساب</span></div>
+<p class="mw-desc">يعمل التطبيق دون حساب، وتقدمك محفوظ على جهازك، ونسخة الويب بلا إعلانات وبلا تتبع. التفاصيل بطاقة بطاقة.</p>
+<ol class="mw-steps"><li>افتح الصفحة.</li><li>اتبع بطاقاتها خطوة خطوة.</li><li>انسخ رابطها لزميل يستعد معك.</li></ol>
+<p class="mw-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/privacy.html</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/privacy.html" target="_blank" rel="noopener noreferrer">افتح الصفحة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">نسخ الرابط</button></div>
+</article>
+<article class="mw-card">
+<div class="mw-head"><span class="mw-ic-wrap"><svg class="mw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><h3 class="mw-name">تنبيه الاستقلالية</h3><span class="mw-badge">مصادر رسمية</span></div>
+<p class="mw-desc">مُتقِن تطبيق مستقل لا يمثل أي جهة حكومية ولا يعالج طلبات الترشيح؛ الإعلانات والآجال والنتائج من المصادر الرسمية وحدها.</p>
+<ol class="mw-steps"><li>افتح الصفحة.</li><li>اتبع بطاقاتها خطوة خطوة.</li><li>انسخ رابطها لزميل يستعد معك.</li></ol>
+<p class="mw-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html</p>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html" target="_blank" rel="noopener noreferrer">افتح الصفحة<span class="mw-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html">نسخ الرابط</button></div>
+</article>
+</div>
+
+<p class="mw-note"><strong>تنبيه:</strong> مُتقِن والوافي عمل مستقل للتحضير والمراجعة، لا يمثل أي جهة حكومية ولا يعالج طلبات الترشيح ولا يضمن النجاح. إعلانات المباراة وشروطها وآجالها ونتائجها من المصادر الرسمية وحدها — تجدها في بطاقة «تنبيه الاستقلالية» أعلاه. تجربة جهازك الحقيقي هي الحكم، وأخبرنا بأي عطل تلاحظه.</p>
+<div class="mw-actions">
+<button type="button" class="mw-btn mw-btn-ghost" data-print="1">اطبع هذه الصفحة</button>
+<button type="button" class="mw-btn mw-btn-ghost" data-share="https://mutqin-wafi.blogspot.com/2026/12/mutqin-wafi-intro.html">شاركها مع زميل</button>
+<button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/mutqin-wafi-intro.html">نسخ رابط الصفحة</button>
+</div>
+<span class="mw-sr-only" role="status" aria-live="polite" id="mw-live"></span>
+</div>
+<script>
+(function(){var live=document.getElementById('mw-live');
+function say(t){if(live){live.textContent='';setTimeout(function(){live.textContent=t},30)}}
+document.querySelectorAll('.mw-wrap [data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var t=b.getAttribute('data-copy');
+function ok(){var o=b.textContent;b.textContent='تم النسخ ✓';say('نُسخ الرابط: '+t);setTimeout(function(){b.textContent=o},2200)}
+function fail(){say('تعذر النسخ التلقائي، انسخ الرابط يدويًا: '+t)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail)}
+else{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy')?ok():fail()}catch(e){fail()}ta.remove()}
+})});
+var sh=document.querySelector('.mw-wrap [data-share]');
+if(sh){sh.addEventListener('click',function(){var u=sh.getAttribute('data-share');
+if(navigator.share){navigator.share({title:document.title,url:u}).then(function(){say('فُتحت قائمة المشاركة')}).catch(function(){})}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('نُسخ رابط الصفحة للمشاركة: '+u)},function(){say('انسخ رابط الصفحة يدويًا: '+u)})}
+else{say('انسخ رابط الصفحة يدويًا: '+u)}})}
+var pr=document.querySelector('.mw-wrap [data-print]');
+if(pr){pr.addEventListener('click',function(){window.print()})}
+})();
+</script>

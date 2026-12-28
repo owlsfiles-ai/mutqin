@@ -5,9 +5,9 @@
 <meta charset='utf-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228e' rel='shortcut icon' type='image/x-icon'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228e' rel='icon' sizes='32x32' type='image/png'/>
-<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228e' rel='apple-touch-icon' sizes='180x180'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon.ico?v=20261228f' rel='shortcut icon' type='image/x-icon'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-32.png?v=20261228f' rel='icon' sizes='32x32' type='image/png'/>
+<link href='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-180.png?v=20261228f' rel='apple-touch-icon' sizes='180x180'/>
 <b:if cond='data:blog.url == data:blog.homepageUrl'><title>مُتقِن والوافي | مباراة التعليم تخصص الاجتماعيات</title><b:elseif cond='data:blog.pageType == "item" or data:blog.pageType == "static_page"'/><title><data:blog.pageName/> | <data:blog.title/></title><b:else/><title><data:blog.pageTitle/></title></b:if>
 <b:if cond='data:blog.pageType == &quot;index&quot;'>
 <meta content='مُتقِن لمباراة التعليم وكتاب الوافي: التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية والمقابلة، أقسام مستقلة تمامًا، دروس وأسئلة وخرائط ومحاكاة شفوية.' name='description'/>
@@ -337,6 +337,10 @@ aside .widget{background-image:linear-gradient(180deg,rgba(243,229,184,.35),tran
 header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.download-box :focus-visible,#toTop:focus-visible{outline:3px solid #f3e5b8;outline-offset:2px;box-shadow:0 0 0 6px #0f2b3d}
 .crumbs{align-items:center}
 .crumbs a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+/* نقش النجمة بعتامة .20 يهبط بالنص الخافت فوق خطه إلى 4.34:1 وبحقوق التذييل إلى 4.19:1؛ .12 مع تعميق اللونين يعيدهما فوق 5:1 */
+:root{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.12'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+@media(prefers-color-scheme:light){:root{--muted:#54646f}}
+.copy{color:#a7bcc7}
 @media(prefers-color-scheme:dark){.searchbox button{border:1.5px solid #9fd8cb}nav.mainnav a.cta,.readmore{border:1px solid #9fd8cb}}
 @media print{
   :root{color-scheme:light;--ink:#000;--muted:#333;--bg:#fff;--card:#fff;--line:#999;--navy:#000;--teal-dark:#000}
