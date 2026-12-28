@@ -456,11 +456,11 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
         <div class='post'><p>عذرًا، الصفحة المطلوبة غير موجودة. ابحث في المدونة أو ادخل أحد الأقسام:</p>
         <p><a href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>التاريخ</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>المواطنة</a> · <a href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>الجغرافيا وديداكتيكها</a> · <a href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>علوم التربية</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>المقابلة</a></p></div>
       </b:if>
-      <b:section id='main' maxwidgets='1' showaddelement='no'>
-        <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='1'>
-          <b:includable id='main' var='top'>
+      <b:section id='main' maxwidgets='1' name='Main' showaddelement='false'>
+        <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='2' visible='true'>
+          <b:includable id='main' var='this'>
             <b:include name='status-message'/>
-            <b:if cond='!data:posts and data:blog.pageType != &quot;error_page&quot;'><div class='post'><h2 class='post-title'>لا دروس منشورة هنا بعد</h2><p>هذا القسم يُبنى الآن. ابدأ من <a href='/2026/12/mutqin-wafi-intro.html'>التعريف بمُتقِن وكتاب الوافي</a> أو <a href='/2026/12/platforms-download.html'>حمّل النسخة المناسبة لجهازك</a>، وستظهر الدروس هنا فور نشرها.</p></div></b:if>
+            <b:if cond='data:posts.empty and !data:view.isError'><div class='post'><h2 class='post-title'>لا دروس منشورة هنا بعد</h2><p>هذا القسم يُبنى الآن. ابدأ من <a href='/2026/12/mutqin-wafi-intro.html'>التعريف بمُتقِن وكتاب الوافي</a> أو <a href='/2026/12/platforms-download.html'>حمّل النسخة المناسبة لجهازك</a>، وستظهر الدروس هنا فور نشرها.</p></div></b:if>
             <b:loop values='data:posts' var='post'>
               <b:include data='post' name='post'/>
             </b:loop>
@@ -469,37 +469,37 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
 
           <b:includable id='post' var='post'>
             <article class='post'>
-              <b:if cond='data:blog.pageType == "item"'>
-              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.jsonEscaped/>"},"headline":"<data:post.title.jsonEscaped/>","description":"<data:post.snippet.jsonEscaped/>","image":["https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png"],"datePublished":"<data:post.timestampISO8601/>","dateModified":"<data:post.lastUpdatedISO8601/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"<data:post.author.jsonEscaped/>"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script>
+              <b:if cond='data:view.isPost'>
+              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.jsonEscaped/>"},"headline":"<data:post.title.jsonEscaped/>","description":"<data:post.snippets.short.jsonEscaped/>","image":["https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png"],"datePublished":"<data:post.date.iso8601/>","dateModified":"<data:post.lastUpdated.iso8601/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"<data:post.author.name.jsonEscaped/>"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script>
               <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mutqin-wafi.blogspot.com/"},{"@type":"ListItem","position":2,"name":"<data:post.title.jsonEscaped/>","item":"<data:post.url.jsonEscaped/>"}]}</script>
               </b:if>
-              <b:if cond='data:blog.pageType == &quot;item&quot;'>
+              <b:if cond='data:view.isPost'>
                 <nav aria-label='مسار التنقل' class='crumbs'>
                   <a expr:href='data:blog.homepageUrl'>الرئيسية</a><span aria-hidden='true'>&#8249;</span>
                   <span aria-current='page'><data:post.title/></span>
                 </nav>
               </b:if>
-              <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+              <b:if cond='data:view.isSingleItem'>
                 <h1 class='post-title'><data:post.title/></h1>
               <b:else/>
                 <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
               </b:if>
               <div class='post-meta'>
-                <time expr:datetime='data:post.timestampISO8601'><data:post.timestamp/></time> · <data:post.author/>
+                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time> · <data:post.author.name/>
               </div>
-              <b:if cond='data:blog.pageType == &quot;item&quot; or data:blog.pageType == &quot;static_page&quot;'>
+              <b:if cond='data:view.isSingleItem'>
                 <div class='post-body'><data:post.body/></div>
               <b:else/>
                 <b:if cond='data:post.thumbnailUrl'>
                   <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' alt='' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
                 </b:if>
-                <div class='post-body'><p><data:post.snippet/></p></div>
+                <div class='post-body'><p><data:post.snippets.short/></p></div>
                 <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل القراءة</a>
               </b:if>
               <b:if cond='data:post.labels'>
                 <div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
               </b:if>
-              <b:if cond='data:blog.pageType == &quot;item&quot;'>
+              <b:if cond='data:view.isPost'>
                 <div class='share'>
                   <b>شارك:</b>
                   <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener noreferrer' target='_blank'>واتساب<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
@@ -508,7 +508,7 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
                   <a expr:href='&quot;https://x.com/intent/post?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>إكس<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
                   <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' expr:data-url='data:post.url' type='button'>انسخ الرابط</button>
                 </div>
-                <nav aria-label='التنقل بين التدوينات' class='pager'><b:if cond='data:newerPostUrl'><a expr:href='data:newerPostUrl'>&#8594; التدوينة الأحدث</a></b:if><b:if cond='data:olderPostUrl'><a expr:href='data:olderPostUrl'>التدوينة الأقدم &#8592;</a></b:if></nav>
+                <nav aria-label='التنقل بين التدوينات' class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8594; التدوينة الأحدث</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>التدوينة الأقدم &#8592;</a></b:if></nav>
                 <section aria-label='تدوينات ذات صلة' class='related' hidden='hidden' id='related-posts'>
                   <h2>تدوينات ذات صلة</h2>
                   <ul id='related-list'></ul>
