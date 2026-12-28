@@ -1,0 +1,21 @@
+plugins{id 'com.android.application'}
+def ksProps=new Properties(); def ksFile=rootProject.file('keystore.properties')
+if(ksFile.exists()) ksFile.withInputStream{ksProps.load(it)}
+android{
+ namespace 'ma.mubarati.app'; compileSdk 36
+ defaultConfig{applicationId 'ma.mubarati.app'; minSdk 24; targetSdk 36; versionCode 35; versionName '1.0.0.7.15'}
+ 
+ signingConfigs{release{if(ksFile.exists()){storeFile file(ksProps['storeFile']); storePassword ksProps['storePassword']; keyAlias ksProps['keyAlias']; keyPassword ksProps['keyPassword']}}}
+ buildTypes{debug{debuggable true} release{debuggable false; signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro'}}
+ compileOptions{sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17}
+ sourceSets{main{manifest.srcFile '../android/AndroidManifest-gradle.xml'; java.srcDirs=['../android/src']; res.srcDirs=['../android/res']; assets.srcDirs=['build/generated/assets']}}
+ packaging{resources{excludes+=['META-INF/*']}}
+}
+tasks.register('syncWebAssets',Sync){from('../app'){exclude 'build.gradle','proguard-rules.pro','README.md','maps-hires/**','**/*.py','library/mubarat-education-book.pdf','library/educational-plates.pdf','library/maps-highres/**','library/book-cover-a4.png','book-pages/*.jpg','plates/*.png','plates-hires/*.jpg','visual/*.png','maps-v2/*.png','maps-v2/*.svg','maps-v2/*.md','maps-v2/data/**','maps-v2/03-*','maps-v2/04-*'}; into 'build/generated/assets'}
+preBuild.dependsOn 'syncWebAssets'
+dependencies{
+ implementation 'com.google.android.gms:play-services-ads:25.6.0'
+ implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}
+
+tasks.matching{it.name.toLowerCase().contains('release')}.configureEach{if(!ksFile.exists())throw new GradleException('keystore.properties missing: release build must be signed')}

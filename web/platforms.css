@@ -1,0 +1,6 @@
+
+/* تابلت: عمودان وخط أكبر */
+@media(min-width:768px){body{font-size:19px}#app{max-width:1100px;margin:auto}.grid,.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media(min-width:1200px){.grid,.cards{grid-template-columns:1fr 1fr 1fr}}
+/* تلفاز 10 أقدام: خط ضخم وتركيز واضح للريموت */
+@media(min-width:1600px){body{font-size:26px}#app{max-width:1500px}button,a,[tabindex]{outline:none}button:focus,a:focus,[tabindex]:focus{outline:5px solid #d4af37;outline-offset:3px;transform:scale(1.03)}}
