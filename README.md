@@ -4,6 +4,8 @@
 
 **[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.4)**
 
+- [أندرويد APK بلا إعلانات](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-noads.apk)
+- [ويندوز محمولة ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-x64.zip) · [مثبت ويندوز ia32](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-ia32.exe)
 - [حزمة المنصات كلها (ZIP)](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mutqin-platforms-2026-12-28.zip)
 - [مثبت ويندوز x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-x64.exe)
 - [لينكس AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-x86_64.AppImage) · [لينكس deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-amd64.deb)
