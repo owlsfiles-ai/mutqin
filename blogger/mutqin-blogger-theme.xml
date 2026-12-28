@@ -391,7 +391,7 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
       <span class='badge'><b>1171</b> سؤالًا تقريبًا</span>
       <span class='badge'>دروس معمقة وخرائط تفاعلية</span>
       <span class='badge'>محاكاة للمقابلة الشفوية</span>
-      <span class='badge'>نسخة ويب بلا إعلانات وبلا بوابات نقاط</span>
+      <span class='badge'>نسخة GitHub بلا إعلانات وبلا بوابات نقاط</span>
     </div>
     <div class='hero-cta'><a href='/2026/12/platforms-download.html'>ابدأ: النسخ وطريقة التثبيت</a><a class='alt' href='#sections'>تصفح الأقسام والدروس</a></div>
   </div>
@@ -457,20 +457,8 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
         <div class='post'><p>عذرًا، الصفحة المطلوبة غير موجودة. ابحث في المدونة أو ادخل أحد الأقسام:</p>
         <p><a href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>التاريخ</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>المواطنة</a> · <a href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>الجغرافيا وديداكتيكها</a> · <a href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>علوم التربية</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>المقابلة</a></p></div>
       </b:if>
-      <b:section class='main' id='main' maxwidgets='1' name='Main' showaddelement='no'>
+      <b:section class='main' id='main' maxwidgets='1' name='Main' showaddelement='false'>
         <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='2' visible='true'>
-          <b:widget-settings>
-            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
-            <b:widget-setting name='showShareButtons'>false</b:widget-setting>
-            <b:widget-setting name='showCommentLink'>false</b:widget-setting>
-            <b:widget-setting name='showAuthor'>true</b:widget-setting>
-            <b:widget-setting name='showLabels'>true</b:widget-setting>
-            <b:widget-setting name='showLocation'>false</b:widget-setting>
-            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
-            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
-            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
-            <b:widget-setting name='showReactions'>false</b:widget-setting>
-          </b:widget-settings>
           <b:includable id='main' var='this'>
             <b:if cond='data:navMessage'>
               <div class='status-msg' role='status'><data:navMessage/></div>
@@ -487,7 +475,7 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
                 <b:if cond='data:view.isSingleItem'>
                   <h1 class='post-title'><data:post.title/></h1>
                 <b:else/>
-                  <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                  <h2 class='post-title'><a expr:href='data:post.url.canonical'><data:post.title/></a></h2>
                 </b:if>
                 <div class='post-meta'>
                   <time expr:datetime='data:post.date.iso8601'><data:post.date/></time> · <data:post.author.name/>
@@ -496,22 +484,22 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
                   <div class='post-body'><data:post.body/></div>
                 <b:else/>
                   <b:if cond='data:post.thumbnailUrl'>
-                    <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' alt='' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
+                    <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url.canonical'><img decoding='async' alt='' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
                   </b:if>
                   <div class='post-body'><p><data:post.snippets.short/></p></div>
-                  <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل القراءة</a>
+                  <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url.canonical'>أكمل القراءة</a>
                 </b:if>
                 <b:if cond='data:post.labels'>
-                  <div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
+                  <div class='labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url.canonical' rel='tag'><data:label.name/></a></b:loop></div>
                 </b:if>
                 <b:if cond='data:view.isPost'>
                   <div class='share'>
                     <b>شارك:</b>
-                    <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener noreferrer' target='_blank'>واتساب<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
-                    <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url' rel='noopener noreferrer' target='_blank'>تيليجرام<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
-                    <a expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url' rel='noopener noreferrer' target='_blank'>فيسبوك<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
-                    <a expr:href='"https://x.com/intent/post?url=" + data:post.url + "&amp;text=" + data:post.title' rel='noopener noreferrer' target='_blank'>إكس<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
-                    <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' type='button'><b:attr expr:value='data:post.url' name='data-url'/>انسخ الرابط</button>
+                    <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>واتساب<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                    <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>تيليجرام<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                    <a expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url.canonical' rel='noopener noreferrer' target='_blank'>فيسبوك<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                    <a expr:href='"https://x.com/intent/post?url=" + data:post.url.canonical + "&amp;text=" + data:post.title' rel='noopener noreferrer' target='_blank'>إكس<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                    <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' type='button'><b:attr expr:value='data:post.url.canonical' name='data-url'/>انسخ الرابط</button>
                   </div>
                   <section aria-label='تدوينات ذات صلة' class='related' hidden='hidden' id='related-posts'>
                     <h2>تدوينات ذات صلة</h2>
@@ -536,12 +524,13 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
     <aside aria-label='الشريط الجانبي'>
       <div class='download-box'>
         <h2>حمّل مُتقِن</h2>
-        <p>نسخ للهاتف والحاسوب والتابلت والتلفاز، ونسخة ويب بلا إعلانات تعمل دون إنترنت ولا تُقفل التعلم عند نفاد النقاط.</p>
-        <a class='btn' href='/2026/12/platforms-download.html'>كل المنصات والتحميل</a>
-        <a class='btn alt' href='/2026/12/mutqin-wafi-intro.html'>كتاب الوافي المرافق</a>
+        <p>المتاح الآن فعلًا: مستودع GitHub بلا إعلانات وبلا بوابات نقاط (حمّل ZIP ثم افتح web/index.html) وكتاب الوافي Word. نسخة المتجر قيد المراجعة، ومثبّتات الحاسوب وحزم التلفاز والاستضافة المباشرة قريبًا — حالتها وبدائلها في صفحة المنصات.</p>
+        <a class='btn' href='https://github.com/owlsfiles-ai/mutqin' rel='noopener noreferrer' target='_blank'>حمّل من GitHub مجانًا<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+        <a class='btn alt' href='/2026/12/platforms-download.html'>كل المنصات وحالة كل نسخة</a>
+        <a class='btn alt' href='https://github.com/owlsfiles-ai/mutqin/tree/main/book' rel='noopener noreferrer' target='_blank'>مجلد كتاب الوافي (Word)<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
       </div>
 
-      <b:section id='sidebar' maxwidgets='3' showaddelement='no'>
+      <b:section id='sidebar' maxwidgets='3' showaddelement='false'>
         <b:widget id='Label1' locked='true' title='الأقسام والأوسمة' type='Label' version='1'>
           <b:includable id='main'>
             <div class='widget'>
