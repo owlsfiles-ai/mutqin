@@ -280,7 +280,8 @@ header.hero.compact .hero-cta{display:none}
 }
 
 /* ===== معايير دولية 2026-12-28: WCAG 2.2 AA وطباعة وليلي ===== */
-[id^='Header'],[id^='BlogSearch'],[id^='Attribution'],[id^='ReportAbuse'],[id^='Profile'],[id^='FeaturedPost']{display:none!important} /* ودجتات Blogger الافتراضية: مكررة أو لا محل لها */
+.widget[id^='Header'],.widget[id^='BlogSearch'],.widget[id^='Attribution'],.widget[id^='ReportAbuse'],.widget[id^='Profile'],.widget[id^='FeaturedPost']{display:none!important} /* ودجتات Blogger الافتراضية فقط: مقيدة بصنف widget فلا تمس جسم تدوينة */
+main#main-content,main .widget#Blog1,main article.post,main .post-body{display:block!important} /* حماية: محتوى التدوينة لا يُخفى أبدًا */
 .topbar a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
 footer .foot-grid a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
 .readmore,.download-box a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
