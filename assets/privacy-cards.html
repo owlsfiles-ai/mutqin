@@ -1,203 +1,124 @@
+<!-- صفحة جاهزة للصق في محرر HTML في Blogger — لا تحذف وسوم style وscript -->
 <style>
-.pv-wrap{direction:rtl;text-align:right;color:#14232e}
-.pv-wrap *{box-sizing:border-box}
-.pv-hero{background:#0f2b3d;color:#ffffff;border:2px solid #c9a227;border-radius:16px;padding:1.3rem 1.2rem;margin:0 0 1.4rem;line-height:1.9}
-.pv-hero h2{margin:.1rem 0 .5rem;font-size:1.55em;line-height:1.5;color:#f3e5b8}
-.pv-hero p{margin:.4rem 0;color:#ffffff}
-.pv-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0;list-style:none;padding:0}
-.pv-stats li{background:#ffffff;color:#14232e;border-radius:999px;padding:.35em .9em;font-weight:700;line-height:1.6}
-.pv-stats b{color:#084f43}
-.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(275px,100%),1fr));gap:1rem;margin:1rem 0 1.7rem}
-.pv-card{background:#ffffff;color:#14232e;border:1px solid #9db4c0;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .18s ease,box-shadow .18s ease}
-.pv-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,43,61,.22)}
-.pv-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.pv-ic-wrap{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#0f2b3d;color:#e8c766;flex:none}
-.pv-ic{width:26px;height:26px}
-.pv-name{margin:0;font-size:1.14em;line-height:1.6;flex:1;min-width:8ch;overflow-wrap:anywhere;color:#14232e}
-.pv-badge{font-size:.85rem;line-height:1.6;font-weight:700;background:#e6f2ef;border:1.5px solid #0b6e5d;color:#084f43;border-radius:999px;padding:.2em .7em;overflow-wrap:anywhere}
-.pv-desc{margin:0;line-height:1.9;flex:1;color:#14232e}
-.pv-muted{color:#3d5566}
-.pv-steps{margin:0;line-height:1.9;padding-inline-start:1.35em;color:#14232e}
-.pv-url{margin:0;font-size:.92em;overflow-wrap:anywhere;color:#3d5566}
-.pv-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
-.pv-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;min-width:44px;padding:.55em 1em;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:.95em;line-height:1.6}
-.pv-btn-main{background:#0b6e5d;color:#ffffff!important;border:2px solid #0b6e5d}
-.pv-btn-gold{background:#f3e5b8;color:#14232e!important;border:2px solid #f3e5b8}
-.pv-btn-ghost{background:#ffffff;color:#084f43;border:2px solid #0b6e5d}
-.pv-btn:hover{text-decoration:underline;text-underline-offset:3px}
-.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline:3px solid #084f43;outline-offset:2px;box-shadow:0 0 0 6px #f3e5b8}
-.pv-h2{line-height:1.6;margin:1.6rem 0 .4rem;color:inherit}
-.pv-note{border-inline-start:4px solid #c9a227;padding:.7em 1em;background:#fdf6dd;color:#14232e;line-height:1.9;border-radius:8px}
-.pv-details{border-top:1px solid #9db4c0;padding-top:.5rem}
-.pv-details summary{cursor:pointer;font-weight:700;color:#084f43;min-height:44px;display:flex;align-items:center;line-height:1.7}
-.pv-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mw{direction:rtl;text-align:right;color:#14232e;line-height:1.9}
+.mw *{box-sizing:border-box}
+.mw p{margin:.45rem 0}
+.mw a{color:#084f43;text-underline-offset:3px}
+.mw a:hover{text-decoration-thickness:2px}
+.mw-strip{height:14px;border-radius:8px;margin:0 0 .8rem;background:repeating-conic-gradient(from 45deg,#0b6e5d 0 25%,#c9a227 0 50%,#0f2b3d 0 75%,#f3e5b8 0 100%);background-size:28px 28px;border:1px solid #0f2b3d}
+.mw-hero{background:#0f2b3d;color:#fff;border:2px solid #c9a227;border-radius:110px 110px 18px 18px;padding:1.5rem 1.3rem 1.3rem;margin:0 0 1.4rem;text-align:center}
+.mw-medal{width:74px;height:74px;margin:0 auto .6rem;display:flex;align-items:center;justify-content:center;border:2px solid #c9a227;border-radius:50%;background:#123a52;color:#e8c766}
+.mw-medal svg{width:44px;height:44px}
+.mw-hero h2{margin:.2rem 0 .5rem;font-size:1.6em;line-height:1.55;color:#f3e5b8}
+.mw-hero p{color:#fff;max-width:62ch;margin-inline:auto}
+.mw-chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;padding:0;margin:.9rem 0}
+.mw-chips li{background:#fff;color:#14232e;border-radius:999px;padding:.3em .9em;font-weight:700;line-height:1.7}
+.mw-chips b{color:#084f43}
+.mw-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.mw-hero .mw-actions{justify-content:center}
+.mw-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;min-width:44px;padding:.55em 1.05em;border-radius:10px;font:inherit;font-weight:700;font-size:.96em;line-height:1.6;text-decoration:none;cursor:pointer}
+.mw-btn-main{background:#0b6e5d;color:#fff!important;border:2px solid #0b6e5d}
+.mw-btn-gold{background:#f3e5b8;color:#14232e!important;border:2px solid #f3e5b8}
+.mw-btn-ghost{background:#fff;color:#084f43!important;border:2px solid #0b6e5d}
+.mw-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.mw-btn:focus-visible,.mw summary:focus-visible,.mw input:focus-visible,.mw select:focus-visible,.mw textarea:focus-visible{outline:3px solid #084f43;outline-offset:2px;box-shadow:0 0 0 6px #f3e5b8}
+.mw-h2{line-height:1.6;margin:1.7rem 0 .35rem;font-size:1.3em}
+.mw-h2::after{content:"";display:block;width:72px;height:4px;border-radius:4px;margin-top:.3rem;background:linear-gradient(to left,#c9a227,#0b6e5d)}
+.mw-muted{color:#3d5566}
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(272px,100%),1fr));gap:1rem;margin:1rem 0 1.6rem}
+.mw-card{background:#fff;color:#14232e;border:1px solid #8fa9b8;border-top:4px solid #0b6e5d;border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.55rem;transition:transform .18s ease,box-shadow .18s ease}
+.mw-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,43,61,.20)}
+.mw-card.gold{border-top-color:#c9a227}.mw-card.navy{border-top-color:#0f2b3d}
+.mw-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.mw-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50% 50% 12px 12px;background:#0f2b3d;color:#e8c766;flex:none;border:1.5px solid #c9a227}
+.mw-ic svg{width:25px;height:25px}
+.mw-name{margin:0;font-size:1.13em;line-height:1.6;flex:1;min-width:8ch;overflow-wrap:anywhere}
+.mw-badge{font-size:.85rem;line-height:1.6;font-weight:700;background:#e6f2ef;border:1.5px solid #0b6e5d;color:#084f43;border-radius:999px;padding:.15em .7em}
+.mw-desc{margin:0;flex:1}
+.mw-list{margin:0;padding-inline-start:1.35em}
+.mw-list li{margin:.25rem 0}
+.mw-note{border-inline-start:5px solid #c9a227;padding:.75em 1em;background:#fdf6dd;color:#14232e;border-radius:10px;margin:1rem 0}
+.mw-warn{border-inline-start-color:#9c3d1e;background:#fbeee8}
+.mw-details{border-top:1px solid #8fa9b8;padding-top:.45rem}
+.mw-details summary{cursor:pointer;font-weight:700;color:#084f43;min-height:44px;display:flex;align-items:center;line-height:1.7}
+.mw-steps{counter-reset:mwstep;list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:1rem}
+.mw-steps li{background:#fff;border:1px solid #8fa9b8;border-radius:14px;padding:1rem;color:#14232e}
+.mw-steps li::before{counter-increment:mwstep;content:counter(mwstep);display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#0b6e5d;color:#fff;font-weight:700;margin-bottom:.45rem}
+.mw-form{background:#fff;border:1.5px solid #0b6e5d;border-radius:16px;padding:1.1rem;margin:1rem 0;color:#14232e}
+.mw-form label{display:block;font-weight:700;margin:.8rem 0 .3rem}
+.mw-form input,.mw-form select,.mw-form textarea{width:100%;font:inherit;line-height:1.7;padding:.6em .8em;border:1.5px solid #5b7684;border-radius:10px;background:#fff;color:#14232e;min-height:44px}
+.mw-form textarea{min-height:7em;resize:vertical}
+.mw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mw-ltr{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){
-.pv-wrap{color:#eef6f8}
-.pv-card{background:#12232f;color:#eef6f8;border-color:#5b7684}
-.pv-name,.pv-desc,.pv-steps{color:#eef6f8}
-.pv-muted,.pv-url{color:#c3d6de}
-.pv-badge{background:#0f2b3d;border-color:#9fd8cb;color:#9fd8cb}
-.pv-btn-main{background:#0a5c4f;border-color:#9fd8cb}
-.pv-btn-ghost{background:#12232f;color:#9fd8cb;border-color:#9fd8cb}
-.pv-details summary{color:#9fd8cb}
-.pv-note{background:#12232f;color:#eef6f8}
-.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}
+.mw{color:#eef6f8}.mw a{color:#9fd8cb}.mw-muted{color:#c3d6de}
+.mw-card,.mw-steps li,.mw-form{background:#12232f;color:#eef6f8;border-color:#5b7684}
+.mw-badge{background:#0f2b3d;border-color:#9fd8cb;color:#9fd8cb}
+.mw-btn-main{background:#0a5c4f;border-color:#9fd8cb}
+.mw-btn-ghost{background:#12232f;color:#9fd8cb!important;border-color:#9fd8cb}
+.mw-details summary{color:#9fd8cb}.mw-note{background:#12232f;color:#eef6f8}
+.mw-form input,.mw-form select,.mw-form textarea{background:#0c1a24;color:#eef6f8;border-color:#9fd8cb}
+.mw-btn:focus-visible,.mw summary:focus-visible,.mw input:focus-visible,.mw select:focus-visible,.mw textarea:focus-visible{outline-color:#f3e5b8;box-shadow:0 0 0 6px #0c1a24}
 }
 @media (forced-colors:active){
-.pv-card,.pv-btn,.pv-badge,.pv-hero,.pv-note,.pv-stats li{border:1px solid CanvasText;forced-color-adjust:auto}
-.pv-btn:focus-visible,.pv-wrap summary:focus-visible{outline:3px solid Highlight;box-shadow:none}
-.pv-ic-wrap{border:1px solid CanvasText}
+.mw-card,.mw-btn,.mw-badge,.mw-hero,.mw-note,.mw-chips li,.mw-steps li,.mw-form{border:1px solid CanvasText}
+.mw-btn:focus-visible,.mw summary:focus-visible{outline:3px solid Highlight;box-shadow:none}
+.mw-ic,.mw-medal{border:1px solid CanvasText}.mw-strip{display:none}
 }
 @media print{
-.pv-hero{background:#ffffff;color:#14232e}
-.pv-hero h2,.pv-hero p{color:#14232e}
-.pv-card{break-inside:avoid;box-shadow:none;background:#ffffff;color:#14232e}
-.pv-grid{grid-template-columns:1fr 1fr}
-.pv-actions{display:none}
-.pv-card:hover{transform:none}
+.mw-hero{background:#fff;color:#14232e;border-radius:14px}.mw-hero h2,.mw-hero p{color:#14232e}
+.mw-card,.mw-steps li{break-inside:avoid;box-shadow:none;background:#fff;color:#14232e}
+.mw-grid,.mw-steps{grid-template-columns:1fr 1fr}.mw-actions,.mw-form .mw-actions{display:none}
+.mw-card:hover{transform:none}.mw-strip{display:none}
 }
-@media (max-width:520px){.pv-grid{grid-template-columns:1fr}.pv-actions .pv-btn{flex:1}}
-@media (prefers-reduced-motion:reduce){.pv-wrap *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.pv-card:hover{transform:none}}
+@media (max-width:520px){.mw-grid,.mw-steps{grid-template-columns:1fr}.mw-actions .mw-btn{flex:1}.mw-hero{border-radius:70px 70px 16px 16px}}
+@media (prefers-reduced-motion:reduce){.mw *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.mw-card:hover{transform:none}}
 </style>
-<div class="pv-wrap">
-<section class="pv-hero" aria-labelledby="pv-title">
-<h2 id="pv-title">سياسة الخصوصية — مُتقِن وكتاب الوافي</h2>
-<p>الخلاصة أولًا: يعمل التطبيق دون حساب، وتقدمك محفوظ على جهازك لا على خادم، ونسخة الويب وGitHub بلا إعلانات وبلا تتبع. نسخة أندرويد من المتجر تعرض إعلانات Google AdMob اختيارية بمكافأة، وتفاصيلها في بطاقتها أدناه بصراحة كاملة.</p>
-<ul class="pv-stats">
-<li>آخر تحديث: <b>28 ديسمبر 2026</b></li>
-<li><b>بلا حساب</b></li>
-<li>التقدم <b>على جهازك</b></li>
-<li>الويب <b>بلا إعلانات وبلا تتبع</b></li>
-</ul>
-<div class="pv-actions">
-<a class="pv-btn pv-btn-gold" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">تحقق من الشيفرة المفتوحة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a>
-<button type="button" class="pv-btn pv-btn-gold" data-share="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">شارك السياسة</button>
-<button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">نسخ رابط السياسة</button>
-</div>
-</section>
+<div class="mw" dir="rtl" lang="ar-MA">
+<div class="mw-strip" aria-hidden="true"></div><section class="mw-hero" aria-labelledby="mw-title"><div class="mw-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.4"/></svg></div><h2 id="mw-title">سياسة الخصوصية — مُتقِن والوافي</h2><p>الخلاصة أولًا: التطبيق يعمل دون حساب، وتقدمك وإعداداتك على جهازك لا على خادم لنا، ونسخ الويب والحاسوب وGitHub بلا إعلانات وبلا تتبع منا. نسخة أندرويد من المتجر مجانية بالإعلانات، وفيها مكوّنات Google للإعلانات والموافقة؛ تفاصيل ما قد تجمعه معلنة هنا بصراحة، بلا ادعاء «لا جمع» حيث لا يصح.</p><ul class="mw-chips"><li><b>بلا حساب</b></li><li>التقدم <b>على جهازك</b></li><li>الويب <b>بلا إعلانات</b></li><li>آخر تحديث: <b>28 ديسمبر 2026</b></li></ul><div class="mw-actions"><button type="button" class="mw-btn mw-btn-gold" data-expand="open">افتح كل التفاصيل</button><button type="button" class="mw-btn mw-btn-ghost" data-expand="close">اطوِ التفاصيل</button><button type="button" class="mw-btn mw-btn-ghost" data-print>اطبع السياسة</button><button type="button" class="mw-btn mw-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/p/privacy.html">نسخ رابط السياسة</button></div></section>
+<h2 class="mw-h2">نطاق هذه السياسة</h2>
+<div class="mw-grid">
+<article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><h3 class="mw-name">تطبيق أندرويد (المتجر)</h3><span class="mw-badge">بالإعلانات</span></div><p class="mw-desc">النسخة المجانية بالإعلانات فقط. لا حساب ولا تحليلات خاصة بنا؛ الإعلانات عبر Google AdMob وموافقتها عبر مكوّن UMP، كما في بطاقة الإعلانات أدناه.</p></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span><h3 class="mw-name">نسخ الويب والحاسوب وGitHub</h3><span class="mw-badge">بلا إعلانات</span></div><p class="mw-desc">لا إعلانات ولا تتبع منا ولا حساب. بياناتك التعليمية محفوظة محليًا في متصفحك أو جهازك، ولا تصلنا منها نسخة.</p></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg></span><h3 class="mw-name">كتاب الوافي</h3><span class="mw-badge">ملف تقرؤه</span></div><p class="mw-desc">الكتاب ملف يُقرأ على جهازك؛ لا يجمع بيانات ولا يتصل بخادم. إن حصلت عليه من منصة خارجية خضعت عملية الحصول لسياسة تلك المنصة.</p></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2.5h8L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h6M9 16h6"/></svg></span><h3 class="mw-name">هذه المدونة</h3><span class="mw-badge">Blogger من Google</span></div><p class="mw-desc">المدونة مستضافة على منصة Blogger التابعة لـGoogle؛ زيارتها وتعليقاتها تخضع أيضًا لسياسات Google وملفات تعريف الارتباط الخاصة بها، كما في بطاقتها أدناه.</p></article></div>
 
-<h2 class="pv-h2">ما الذي يحدث لبياناتك فعلًا؟</h2>
-<p class="pv-muted">كل بطاقة: ممارسة واحدة بصراحة، وخطوات التحقق أو التحكم، وزر يوصلك إليها.</p>
-<div class="pv-grid">
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg></span><h3 class="pv-name">دون حساب ودون تسجيل</h3><span class="pv-badge">لا بريد ولا كلمة مرور</span></div>
-<p class="pv-desc">يعمل مُتقِن دون إنشاء حساب: لا اسم ولا بريد إلكتروني ولا كلمة مرور ولا رقم هاتف. تفتح التطبيق وتتعلم مباشرة، ولا توجد هوية لك عندنا أصلًا.</p>
-<ol class="pv-steps"><li>افتح التطبيق أو نسخة الويب.</li><li>ابدأ التعلم فورًا.</li><li>لا شيء تُدخله عن نفسك.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p><details class="pv-details"><summary>لماذا يهمّك هذا؟</summary><p class="pv-desc">بلا حساب لا توجد بيانات هوية تُسرَّب أو تُباع أو تُربط بتقدمك؛ تقدمك يبقى على جهازك وحده كما في البطاقة التالية.</p></details>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح نسخة الويب<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3 class="pv-name">تقدمك على جهازك فقط</h3><span class="pv-badge">تخزين محلي</span></div>
-<p class="pv-desc">نقاطك وإجاباتك وأخطاؤك ودروسك المنجزة تُحفظ في التخزين المحلي لجهازك (localStorage في نسخة الويب) ولا تُرسل إلى خادم التطبيق، فلا خادم يجمع تقدم المتعلمين.</p>
-<ol class="pv-steps"><li>تدرّب كالمعتاد؛ يُحفظ تقدمك تلقائيًا.</li><li>صدّره من الإعدادات إن بدّلت الجهاز.</li><li>استورده في الجهاز الجديد.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p><details class="pv-details"><summary>كيف تتحقق بنفسك؟</summary><p class="pv-desc">المشروع مفتوح المصدر برخصة GPL-3.0: افتح المستودع واطّلع على شيفرة الحفظ المحلي بنفسك، أو اطلب من مختص يثق به أن يراجعها.</p></details>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">تحقق من الشيفرة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></svg></span><h3 class="pv-name">نسخة الويب وGitHub: بلا إعلانات وبلا تتبع</h3><span class="pv-badge">النسخة المفتوحة</span></div>
-<p class="pv-desc">نسخة GitHub ونسخة الويب منها بلا إعلانات وبلا بوابات نقاط وبلا تحليلات تتبع من عندنا: لا نعرف من أنت ولا ماذا درست ولا متى.</p>
-<ol class="pv-steps"><li>حمّل النسخة من المستودع.</li><li>افتح web/index.html في متصفحك.</li><li>تعلم دون إعلان أو تتبع.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">حمّل النسخة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><h3 class="pv-name">نسخة أندرويد من المتجر: إعلانات AdMob</h3><span class="pv-badge">اختيارية بمكافأة</span></div>
-<p class="pv-desc">نسخة المتجر المجانية تعرض إعلانات Google AdMob: إعلان مكافأة لا يُطلب إلا بضغطك «مشاهدة الإعلان» ويمنح +30 نقطة عند إكماله (حد 5 يوميًا وفاصل 5 دقائق، ولا إعلانات أثناء الاختبار)، وإعلان فتح تطبيق أحيانًا بحد مرة كل 4 ساعات و3 مرات يوميًا، لا يظهر في أول فتح ولا فوق درس أو اختبار. رفض المشاهدة لا يخصم نقاطًا ولا يقفل أي محتوى.</p>
-<ol class="pv-steps"><li>اكسب النقاط من التعلم دون إعلان إن شئت.</li><li>أو شاهد إعلان المكافأة باختيارك.</li><li>أوقف تخصيص الإعلانات من إعدادات جهازك.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p><details class="pv-details"><summary>ما الذي قد تجمعه Google عند طلب الإعلان؟</summary><p class="pv-desc">عند طلب الإعلان قد تجمع Google وشركاؤها وتشارك عنوان IP وموقعًا تقريبيًا مستنتجًا منه ومعرّفات الجهاز والإعلان وتفاعلاتك مع التطبيق والإعلان وسجلات أعطال ومعلومات تشخيص، مشفرة أثناء النقل، لعرض الإعلان وقياسه ومنع الاحتيال، وفق سياسة خصوصية Google. تقدمك وأخطاؤك وإجاباتك لا تُرسل إلى خادم التطبيق.</p></details>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">قارن النسخ<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
-</article>
+<h2 class="mw-h2">ما الذي يحدث لبياناتك فعلًا؟</h2>
+<div class="mw-grid">
+<article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3 class="mw-name">لا حساب ولا هوية عندنا</h3><span class="mw-badge">الأساس</span></div><p class="mw-desc">لا تسجيل ولا اسم ولا بريد إلكتروني داخل التطبيق، ولا ملف شخصي على خادم؛ لأنه لا خادم لنا أصلًا. ما لا نملكه لا نبيعه ولا نشاركه.</p><details class="mw-details"><summary>ماذا يعني ذلك عمليًا؟</summary><ul class="mw-list"><li>لا كلمة مرور تُسرق منا، ولا قاعدة بيانات مستخدمين تُخترق عندنا.</li><li>تقدمك مرتبط بجهازك؛ إن بدّلت الجهاز بدأت من حيث تصدّر أو تنقل بنفسك إن أتاحت نسختك ذلك.</li><li>طلبات «حذف حسابي» لا موضوع لها؛ حذف بيانات التطبيق من جهازك يحذف ما عندك كله.</li></ul></details></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><h3 class="mw-name">بيانات تعليمية محلية</h3><span class="mw-badge">على جهازك</span></div><p class="mw-desc">تقدمك في الدروس، إجاباتك وأخطاؤك، بطاقات مراجعتك، نقاطك التحفيزية، وإعداداتك (كالوضع الليلي والصوت) تُحفظ محليًا فقط ولا تُرسل إلينا ولا إلى Google.</p><details class="mw-details"><summary>كيف تحذفها؟</summary><ul class="mw-list"><li>أندرويد: إعدادات النظام ← التطبيقات ← مُتقِن ← التخزين ← مسح البيانات، أو إلغاء التثبيت.</li><li>الويب: امسح بيانات الموقع من إعدادات متصفحك.</li><li>الحاسوب: احذف بيانات التطبيق المحلية أو ألغِ تثبيته.</li></ul></details></article><article class="mw-card gold"><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 class="mw-name">الإعلانات في نسخة المتجر</h3><span class="mw-badge">AdMob وUMP</span></div><p class="mw-desc">عند تفعيل الإعلانات وطلبها قد تجمع Google وشركاؤها وتشارك: عنوان IP وما يستدل به من موقع تقريبي، معرّف الإعلان ومعرّفات الجهاز، تفاعلاتك مع الإعلان والتطبيق، وسجلات أعطال ومعلومات تشخيص؛ لأغراض عرض الإعلان وقياسه ومنع الاحتيال. إجاباتك وتقدمك لا تُرسل إلى Google.</p><details class="mw-details"><summary>الموافقة والتحكم</summary><ul class="mw-list"><li>مكوّن موافقة Google ‏(UMP) يطلب موافقتك حيث يلزم قانونًا (كالمنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا) قبل الإعلانات المخصصة، مع خيار سحبها من إعدادات الخصوصية داخل التطبيق حيث يظهر.</li><li>احذف معرّف الإعلان أو أوقف تخصيص الإعلانات من إعدادات الخصوصية في جهاز أندرويد؛ لا نلتف على ذلك بمعرّف بديل.</li><li>الإعلان بمكافأة اختياري بضغطك الصريح، ولا إعلان أثناء الاختبار؛ وقد يظهر إعلان عند فتح التطبيق بحدود معلنة داخل النسخة.</li><li>إن لم تُفعَّل الإعلانات في نسختك أو لم تُطلب، لم يحدث هذا الجمع من مكوّن الإعلانات.</li></ul></details></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span><h3 class="mw-name">زيارة المدونة وتعليقاتها</h3><span class="mw-badge">Google Blogger</span></div><p class="mw-desc">منصة Blogger قد تضع ملفات تعريف ارتباط وتجمع إحصاءات زيارة (كالصفحات المفتوحة ونوع المتصفح) وفق سياسات Google. إن علّقت ظهر اسم حسابك وصورتك كما في حساب Google الذي علّقت به، وتعليقك علني.</p><details class="mw-details"><summary>تحكمك</summary><ul class="mw-list"><li>أدر ملفات تعريف الارتباط من إعدادات متصفحك وحساب Google.</li><li>لا تكتب في التعليقات بيانات شخصية؛ ما تنشره علني وقابل للفهرسة.</li><li>لطلب إزالة تعليق لك راسلنا عبر GitHub Issues برابط التعليق دون بيانات حساسة.</li></ul></details></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><h3 class="mw-name">التواصل عبر GitHub</h3><span class="mw-badge">علني</span></div><p class="mw-desc">قضايا GitHub وتعليقاتها علنية وتخضع لسياسة خصوصية GitHub وحسابك لديها. نقرأ ما تنشره فيها ونرد في موضعه؛ لا نطلب فيها بيانات حساسة أبدًا.</p><div class="mw-actions"><a class="mw-btn mw-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/issues" target="_blank" rel="noopener noreferrer">قضايا GitHub<span class="mw-sr"> (يفتح في نافذة جديدة)</span></a></div></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 14.7c1.7.8 2.8 2.5 2.8 5.3"/></svg></span><h3 class="mw-name">الأطفال</h3><span class="mw-badge">18+</span></div><p class="mw-desc">المشروع موجه للمترشحين البالغين لمباراة التعليم، لا للأطفال، ولا نجمع عمدًا بيانات أطفال. إن ظننت أن طفلًا نشر بياناته في تعليق أو قضية، بلّغنا برابط الموضع لنزيله.</p></article></div>
+
+<h2 class="mw-h2">حقوقك وكيف تمارسها</h2>
+<div class="mw-grid">
+<article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg></span><h3 class="mw-name">الوصول والتصحيح والحذف</h3></div><p class="mw-desc">بياناتك التعليمية بين يديك على جهازك: اطّلع عليها في التطبيق، وصححها بإعادة التدريب أو مسحها كاملة. لما لدى Google من بيانات إعلانات أو مدونة، مارس حقوقك من إعدادات حسابك وجهازك لدى Google.</p><details class="mw-details"><summary>الأساس القانوني</summary><p>نحترم حقوقك وفق القانون المغربي 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي، ووفق اللائحة الأوروبية العامة لحماية البيانات حيث تنطبق عليك. هذه الصفحة إفصاح صادق لا ادعاء شهادة امتثال.</p></details></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="mw-name">الأمن</h3></div><p class="mw-desc">لا خادم لنا تُخزن عليه بياناتك، والاتصالات بمكوّنات Google والمدونة مشفرة أثناء النقل (TLS) وفق إفصاحات Google. أمن جهازك نفسه — قفله وتحديثه — جزء من حماية تقدمك المحلي.</p></article><article class="mw-card "><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2.5h8L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h6M9 16h6"/></svg></span><h3 class="mw-name">تغيير هذه السياسة</h3></div><p class="mw-desc">إن تغيّرت ممارسة — إعلان جديد، مكوّن جديد، قناة تواصل جديدة — حُدّثت هذه الصفحة وتاريخها قبل التفعيل أو معه، وبقي النص السابق قابلًا للتتبع عبر سجل تعديلات الصفحة والمستودع.</p></article><article class="mw-card gold"><div class="mw-head"><span class="mw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><h3 class="mw-name">سؤال أو اعتراض</h3></div><p class="mw-desc">عبر GitHub Issues أو تعليقات المدونة فقط، دون بيانات حساسة. صف سؤالك ونسختك، وسنرد في الموضع العلني نفسه ليستفيد غيرك.</p><div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/issues" target="_blank" rel="noopener noreferrer">اسأل عبر GitHub Issues<span class="mw-sr"> (يفتح في نافذة جديدة)</span></a></div></article></div>
+
+<div class="mw-note" role="note"><strong>باختصار قابل للتحقق:</strong>
+شيفرة نسخة الويب منشورة علنًا في
+<a href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">مستودع GitHub<span class="mw-sr"> (يفتح في نافذة جديدة)</span></a>
+لترى بنفسك ما يُحفظ محليًا وما لا يُرسل. ما لم تجده هنا ولم تجده في الشيفرة، اسألنا عنه قبل أن تثق.</div>
+<div class="mw-actions">
+<a class="mw-btn mw-btn-ghost" href="/p/about.html">من نحن</a><a class="mw-btn mw-btn-ghost" href="/p/contact.html">اتصل بنا</a><a class="mw-btn mw-btn-ghost" href="/p/terms.html">سياسات الاستخدام</a><button type="button" class="mw-btn mw-btn-ghost" data-share="https://mutqin-wafi.blogspot.com/p/privacy.html">شارك السياسة</button>
 </div>
 
-<h2 class="pv-h2">تحكمك الكامل في بياناتك</h2>
-<div class="pv-grid">
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h4"/><path d="M12 12h8"/><circle cx="10" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg></span><h3 class="pv-name">تصدير تقدمك واستيراده</h3><span class="pv-badge">بياناتك بيدك</span></div>
-<p class="pv-desc">من إعدادات التطبيق تصدّر تقدمك نصًا تحتفظ به، وتستورده في جهاز آخر. أنت من ينقل بياناتك، لا خادم عندنا يفعل ذلك عنك.</p>
-<ol class="pv-steps"><li>افتح الإعدادات: «النقاط والتقدم والخصوصية».</li><li>اضغط «تصدير التقدم» واحفظ النص.</li><li>في الجهاز الجديد: «استيراد التقدم» والصقه.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح التطبيق<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h3 class="pv-name">إعادة تعيين التقدم وحذفه</h3><span class="pv-badge">حذف كامل</span></div>
-<p class="pv-desc">زر «إعادة تعيين التقدم» في الإعدادات يمسح تقدمك من جهازك. ولحذف بيانات نسخة الويب من المتصفح امسح بيانات الموقع من إعدادات متصفحك. ما حُذف محليًا لا نسخة منه عندنا لاسترجاعه.</p>
-<ol class="pv-steps"><li>صدّر تقدمك أولًا إن أردت الاحتفاظ به.</li><li>الإعدادات ثم «إعادة تعيين التقدم…».</li><li>أكّد الحذف.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin/tree/main/web</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">افتح الإعدادات في التطبيق<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin/tree/main/web">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 class="pv-name">معرّف الإعلان وتخصيصها</h3><span class="pv-badge">نسخة المتجر</span></div>
-<p class="pv-desc">في نسخة أندرويد من المتجر يمكنك حذف معرّف الإعلان أو إيقاف تخصيص الإعلانات من إعدادات جهازك، وخيارات خصوصية الإعلانات داخل التطبيق حيث تظهر. التعلم كامل دون أي إعلان.</p>
-<ol class="pv-steps"><li>افتح إعدادات جهازك: الخصوصية ثم الإعلانات.</li><li>احذف معرّف الإعلان أو أوقف التخصيص.</li><li>تابع التعلم كاملًا دون إعلان.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/platforms-download.html</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html" target="_blank" rel="noopener noreferrer">نسخ بلا إعلانات<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/platforms-download.html">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span><h3 class="pv-name">ما لا نجمعه أصلًا</h3><span class="pv-badge">قائمة صريحة</span></div>
-<p class="pv-desc">لا حسابات، لا أسماء، لا بريد، لا موقع دقيق، لا جهات اتصال، لا صور، لا تسجيلات صوتية من محاكاة الشفوي، ولا تحليلات تتبع في نسخة الويب. إن لم نجمعه لم نستطع بيعه أو تسريبه.</p>
-<ol class="pv-steps"><li>قارن هذه القائمة بأذونات التطبيق على جهازك.</li><li>راجع الشيفرة المفتوحة إن شئت.</li><li>أخبرنا إن وجدت ما يناقضها.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/open-source.html</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/open-source.html" target="_blank" rel="noopener noreferrer">صفحة مفتوحة المصدر<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/open-source.html">نسخ الرابط</button></div>
-</article>
+<span class="mw-sr" role="status" aria-live="polite" data-live></span>
 </div>
 
-<h2 class="pv-h2">المدونة والتغييرات والتواصل</h2>
-<div class="pv-grid">
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6 5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6"/><path d="M12 6h7l2.5 6a3.5 3.5 0 0 1-5 0L19 6"/></svg></span><h3 class="pv-name">هذه المدونة على Blogger</h3><span class="pv-badge">تنبيه صادق</span></div>
-<p class="pv-desc">هذه الصفحة مستضافة على منصة Blogger التابعة لـGoogle، وقد تعالج Google بيانات زيارة المدونة (كملفات تعريف الارتباط) وفق سياساتها هي، لا سياستنا. هذا يخص تصفح المدونة، لا تقدمك داخل التطبيق المحفوظ على جهازك.</p>
-<ol class="pv-steps"><li>تصفح المدونة للتعريف والروابط.</li><li>تدرّب داخل التطبيق أو نسخة الويب.</li><li>تقدمك لا يمر بالمدونة أصلًا.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com" target="_blank" rel="noopener noreferrer">الصفحة الرئيسية للمدونة<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com">نسخ الرابط</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><h3 class="pv-name">تغيّر هذه السياسة</h3><span class="pv-badge">إصدار مؤرخ</span></div>
-<p class="pv-desc">إن تغيرت ممارسات البيانات في نسخة جديدة حدّثنا هذه الصفحة وغيّرنا تاريخها في أعلاها، وذكرنا ما تغير بصراحة. لا تغيير صامتًا في ما يُجمع عنك.</p>
-<ol class="pv-steps"><li>لاحظ تاريخ «آخر تحديث» أعلى الصفحة.</li><li>قارنه بتاريخ نسختك.</li><li>اسألنا إن بدا شيء غامضًا.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/privacy.html</p>
-<div class="pv-actions"><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">انسخ رابط السياسة</button><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/mutqin-wafi-intro.html" target="_blank" rel="noopener noreferrer">صفحة التعريف<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><h3 class="pv-name">سؤال أو طلب حذف بيانات إعلانات؟</h3><span class="pv-badge">تواصل علني آمن</span></div>
-<p class="pv-desc">لا بريد منشورًا هنا عمدًا حتى لا يُخترع عنوان لا يصل؛ تواصل عبر مستودع المشروع على GitHub: افتح قضية (Issue) من تبويب Issues داخل المستودع. لا تنشر في القضية العلنية أي بيانات شخصية؛ يكفي وصف طلبك ونوع جهازك ونسختك. لطلب حذف بيانات جمعها SDK الإعلانات اذكر ذلك صراحة في عنوان القضية.</p>
-<ol class="pv-steps"><li>افتح مستودع المشروع.</li><li>ادخل تبويب Issues ثم قضية جديدة.</li><li>صِف طلبك دون بيانات شخصية.</li></ol>
-<p class="pv-url" dir="ltr">github.com/owlsfiles-ai/mutqin</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer">افتح المستودع<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://github.com/owlsfiles-ai/mutqin">نسخ رابط المستودع</button></div>
-</article>
-<article class="pv-card">
-<div class="pv-head"><span class="pv-ic-wrap"><svg class="pv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg></span><h3 class="pv-name">استقلالية التطبيق</h3><span class="pv-badge">ليس جهة حكومية</span></div>
-<p class="pv-desc">مُتقِن والوافي عمل مستقل للتحضير والمراجعة، لا يمثل أي جهة حكومية ولا يعالج طلبات الترشيح، فلا تُدخل فيه أي وثيقة ترشيح أو معطى رسمي؛ الترشيح في البوابات الرسمية وحدها.</p>
-<ol class="pv-steps"><li>حضّر وراجع هنا.</li><li>رشّح في البوابة الرسمية فقط.</li><li>تحقق من الآجال في المصادر الرسمية.</li></ol>
-<p class="pv-url" dir="ltr">mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html</p>
-<div class="pv-actions"><a class="pv-btn pv-btn-main" href="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html" target="_blank" rel="noopener noreferrer">تنبيه الاستقلالية والمصادر<span class="pv-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/disclaimer-official-sources.html">نسخ الرابط</button></div>
-</article>
-</div>
-
-<p class="pv-note"><strong>باختصار:</strong> تعلّمك لك وحدك. لا حساب يربطك، ولا خادم يجمع تقدمك، ونسخة بلا إعلانات متاحة دائمًا على GitHub لمن لا يريد إعلانًا أصلًا. إن وجدت في أي نسخة ما يناقض هذه الصفحة فأخبرنا عبر المستودع لنصححه أو نصحح الصفحة.</p>
-<div class="pv-actions">
-<button type="button" class="pv-btn pv-btn-ghost" data-print="1">اطبع السياسة</button>
-<button type="button" class="pv-btn pv-btn-ghost" data-share="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">شاركها</button>
-<button type="button" class="pv-btn pv-btn-ghost" data-copy="https://mutqin-wafi.blogspot.com/2026/12/privacy.html">نسخ رابط السياسة</button>
-</div>
-<span class="pv-sr-only" role="status" aria-live="polite" id="pv-live"></span>
-</div>
 <script>
-(function(){var live=document.getElementById('pv-live');
+(function(){var root=document.currentScript.closest('.mw');if(!root)return;
+var live=root.querySelector('[data-live]');
 function say(t){if(live){live.textContent='';setTimeout(function(){live.textContent=t},30)}}
-document.querySelectorAll('.pv-wrap [data-copy]').forEach(function(b){b.addEventListener('click',function(){
+root.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
 var t=b.getAttribute('data-copy');
-function ok(){var o=b.textContent;b.textContent='تم النسخ ✓';say('نُسخ الرابط: '+t);setTimeout(function(){b.textContent=o},2200)}
-function fail(){say('تعذر النسخ التلقائي، انسخ الرابط يدويًا: '+t)}
+function ok(){var o=b.textContent;b.textContent='تم النسخ \u2713';say('نُسخ إلى الحافظة.');setTimeout(function(){b.textContent=o},2200)}
+function fail(){say('تعذر النسخ التلقائي، انسخ يدويًا: '+t)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail)}
 else{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');document.body.appendChild(ta);ta.select();
-try{document.execCommand('copy')?ok():fail()}catch(e){fail()}ta.remove()}
-})});
-var sh=document.querySelector('.pv-wrap [data-share]');
-if(sh){sh.addEventListener('click',function(){var u=sh.getAttribute('data-share');
-if(navigator.share){navigator.share({title:document.title,url:u}).then(function(){say('فُتحت قائمة المشاركة')}).catch(function(){})}
-else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('نُسخ رابط الصفحة للمشاركة: '+u)},function(){say('انسخ رابط الصفحة يدويًا: '+u)})}
-else{say('انسخ رابط الصفحة يدويًا: '+u)}})}
-var pr=document.querySelector('.pv-wrap [data-print]');
-if(pr){pr.addEventListener('click',function(){window.print()})}
+try{document.execCommand('copy')?ok():fail()}catch(e){fail()}ta.remove()}})});
+root.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-share');
+if(navigator.share){navigator.share({title:document.title,url:u}).then(function(){say('فُتحت قائمة المشاركة.')}).catch(function(){})}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('نُسخ رابط الصفحة للمشاركة.')},function(){say('انسخ رابط الصفحة يدويًا: '+u)})}
+else{say('انسخ رابط الصفحة يدويًا: '+u)}})});
+root.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})});
+root.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
+var open=b.getAttribute('data-expand')==='open';
+root.querySelectorAll('details.mw-details').forEach(function(d){d.open=open});
+say(open?'فُتحت كل البطاقات التفصيلية.':'طُويت كل البطاقات التفصيلية.')})});
 })();
 </script>
