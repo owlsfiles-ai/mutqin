@@ -208,21 +208,21 @@ nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(-
       <span class='badge'>محاكاة للمقابلة الشفوية</span>
       <span class='badge'>نسخة ويب بلا إعلانات وبلا بوابات نقاط</span>
     </div>
-    <div class='hero-cta'><a href='/p/downloads.html'>حمّل مُتقِن مجانًا</a><a class='alt' href='#main-content'>تصفح الأقسام والدروس</a></div>
+    <div class='hero-cta'><a href='/2026/12/platforms-download.html'>حمّل مُتقِن مجانًا</a><a class='alt' href='#main-content'>تصفح الأقسام والدروس</a></div>
   </div>
 </header>
 
 <nav aria-label='التنقل الرئيسي' class='mainnav'>
   <div class='wrap'>
     <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
-    <a href='/p/history.html'>التاريخ</a>
-    <a href='/p/citizenship.html'>المواطنة</a>
-    <a href='/p/geography.html'>الجغرافيا وديداكتيكها</a>
-    <a href='/p/education-sciences.html'>علوم التربية</a>
-    <a href='/p/interview.html'>المقابلة</a>
-    <a href='/p/alwafi.html'>كتاب الوافي</a>
+    <a href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>التاريخ</a>
+    <a href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>المواطنة</a>
+    <a href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>الجغرافيا وديداكتيكها</a>
+    <a href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>علوم التربية</a>
+    <a href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>المقابلة</a>
+    <a href='/2026/12/mutqin-wafi-intro.html'>كتاب الوافي</a>
     <a href='/2026/12/open-source.html'>مفتوحة المصدر</a>
-    <a class='cta' href='/p/downloads.html'>تحميل المنصات</a>
+    <a class='cta' href='/2026/12/platforms-download.html'>تحميل المنصات</a>
     <form action='/search' class='searchbox' method='get' role='search'>
       <label class='sr-only' for='q'>ابحث في المدونة</label>
       <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' type='search'/>
@@ -237,23 +237,23 @@ nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(-
     <h2>أقسام مستقلة تمامًا</h2>
     <p class='lead'>كل قسم له دروسه وأسئلته ومساره، دون خلط بين التخصص وديداكتيكه وعلوم التربية والمقابلة.</p>
     <div class='grid'>
-      <a class='scard' href='/p/history.html'>
+      <a class='scard' href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>
         <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M4 19V5a1 1 0 0 1 1-1h13v16H5a1 1 0 0 0-1 1zm0 0a1 1 0 0 0 1 1h13'/><path d='M8 8h6M8 12h6'/></svg></div><h3>التاريخ</h3>
         <p>دروس وأسئلة التاريخ وديداكتيكه، من المحاور الرسمية إلى وضعيات التدريب.</p>
       </a>
-      <a class='scard c2' href='/p/citizenship.html'>
+      <a class='scard c2' href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>
         <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'/><path d='M9 12l2 2 4-4'/></svg></div><h3>المواطنة</h3>
         <p>التربية على المواطنة وقيمها ومؤسساتها وديداكتيك تدريسها.</p>
       </a>
-      <a class='scard c3' href='/p/geography.html'>
+      <a class='scard c3' href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>
         <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/></svg></div><h3>الجغرافيا وديداكتيكها</h3>
         <p>الجغرافيا وخرائطها التفاعلية وديداكتيكها في قسم واحد مستقل.</p>
       </a>
-      <a class='scard c4' href='/p/education-sciences.html'>
+      <a class='scard c4' href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>
         <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M12 4L2 9l10 5 10-5z'/><path d='M6 11v5c0 2 12 2 12 0v-5M22 9v6'/></svg></div><h3>علوم التربية</h3>
         <p>علم النفس والسوسيولوجيا والمقاربات والمناهج ودينامية الجماعة.</p>
       </a>
-      <a class='scard c5' href='/p/interview.html'>
+      <a class='scard c5' href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>
         <div aria-hidden='true' class='ico'><svg viewBox='0 0 24 24' width='34' height='34' fill='none' stroke='currentColor' stroke-width='1.7'><path d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/><path d='M8.5 11h.01M12 11h.01M15.5 11h.01' stroke-width='2.6'/></svg></div><h3>المقابلة</h3>
         <p>وضعيات شفوية وجذاذات مقاطع دروس ومحاكاة للمقابلة.</p>
       </a>
@@ -270,7 +270,7 @@ nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(-
       </b:if>
       <b:if cond='data:blog.pageType == "error_page"'>
         <div class='post'><p>عذرًا، الصفحة المطلوبة غير موجودة. ابحث في المدونة أو ادخل أحد الأقسام:</p>
-        <p><a href='/p/history.html'>التاريخ</a> · <a href='/p/citizenship.html'>المواطنة</a> · <a href='/p/geography.html'>الجغرافيا وديداكتيكها</a> · <a href='/p/education-sciences.html'>علوم التربية</a> · <a href='/p/interview.html'>المقابلة</a></p></div>
+        <p><a href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>التاريخ</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>المواطنة</a> · <a href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>الجغرافيا وديداكتيكها</a> · <a href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>علوم التربية</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>المقابلة</a></p></div>
       </b:if>
       <b:section id='main' maxwidgets='1' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='1'>
@@ -353,8 +353,8 @@ nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(-
       <div class='download-box'>
         <h2>حمّل مُتقِن</h2>
         <p>نسخ للهاتف والحاسوب والتابلت والتلفاز، ونسخة ويب بلا إعلانات تعمل دون إنترنت ولا تُقفل التعلم عند نفاد النقاط.</p>
-        <a class='btn' href='/p/downloads.html'>كل المنصات والتحميل</a>
-        <a class='btn alt' href='/p/alwafi.html'>كتاب الوافي المرافق</a>
+        <a class='btn' href='/2026/12/platforms-download.html'>كل المنصات والتحميل</a>
+        <a class='btn alt' href='/2026/12/mutqin-wafi-intro.html'>كتاب الوافي المرافق</a>
       </div>
 
       <b:section id='sidebar' showaddelement='yes'>
@@ -414,11 +414,11 @@ nav.mainnav a.active{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(-
       <div>
         <h3>صفحات المدونة</h3>
         <p>
-          <a href='/p/downloads.html'>تحميل المنصات</a><br/>
-          <a href='/p/alwafi.html'>كتاب الوافي</a><br/>
+          <a href='/2026/12/platforms-download.html'>تحميل المنصات</a><br/>
+          <a href='/2026/12/mutqin-wafi-intro.html'>كتاب الوافي</a><br/>
           <a href='/2026/12/open-source.html'>مفتوحة المصدر</a><br/>
-          <a href='/p/official-sources.html'>المصادر الرسمية</a><br/>
-          <a href='/p/privacy.html'>سياسة الخصوصية</a>
+          <a href='/2026/12/disclaimer-official-sources.html'>المصادر الرسمية</a><br/>
+          <a href='/2026/12/privacy.html'>سياسة الخصوصية</a>
         </p>
       </div>
       <div>
