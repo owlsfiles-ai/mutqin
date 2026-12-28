@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar-MA' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta charset='utf-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
@@ -17,7 +17,7 @@
 <b:if cond='data:blog.pageType == "item"'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>
 <meta expr:content='data:blog.title' property='og:site_name'/>
 <b:if cond='!data:blog.postImageUrl'><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' property='og:image'/></b:if><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='مُتقِن والوافي — مباراة التعليم تخصص الاجتماعيات' property='og:image:alt'/><b:if cond='data:blog.pageType == "item"'><meta expr:content='data:post.timestampISO8601' property='article:published_time'/><meta expr:content='data:post.lastUpdatedISO8601' property='article:modified_time'/></b:if><meta content='summary_large_image' name='twitter:card'/><b:if cond='data:blog.postImageUrl'><meta expr:content='data:blog.postImageUrl' name='twitter:image'/><b:else/><meta content='https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png' name='twitter:image'/></b:if>
-<meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+<meta expr:content='data:blog.pageTitle' name='twitter:title'/><meta content='مُتقِن لمباراة التعليم وكتاب الوافي: أقسام مستقلة، دروس وأسئلة وخرائط ومحاكاة شفوية، ونسخ لكل المنصات.' name='twitter:description'/>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap' rel='stylesheet'/>
@@ -274,6 +274,29 @@ header.hero.compact .hero-cta{display:none}
   nav.mainnav{position:static}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ===== معايير دولية 2026-12-28: WCAG 2.2 AA وطباعة وليلي ===== */
+#Header1,#BlogSearch1{display:none!important} /* ودجتات Blogger المكررة: h1 وبحث ثانٍ */
+.topbar a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+footer .foot-grid a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
+.readmore,.download-box a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.searchbox input[type=search]{font-size:1rem} /* منع تكبير iOS التلقائي */
+.searchbox input[type=search]::placeholder{color:#5b6b76;opacity:1}
+.skip-link:focus-visible{outline:3px solid #f3e5b8;outline-offset:-3px}
+main:focus{outline:none}
+.post-body :focus-visible,.pf-btn:focus-visible{outline:3px solid #095c50;outline-offset:2px}
+@media(prefers-color-scheme:dark){.post-body :focus-visible{outline-color:#f3e5b8}.download-box a.btn.alt{border-color:#a9bcc7}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight;box-shadow:none}.scard::after{color:LinkText}}
+@media print{
+  nav.mainnav,.topbar,aside,footer,#toTop,#progress,.share,.related,.pager,.skip-link{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .layout{grid-template-columns:1fr;padding:0}
+  .post{box-shadow:none;border:0;padding:0}
+  .post-body a{text-decoration:underline}
+  .post-body a[href^='http']::after{content:' (' attr(href) ')';font-size:.85em;overflow-wrap:anywhere}
+  h1,h2,h3{break-after:avoid}article,li{break-inside:avoid}
+  @page{margin:18mm}
+}
 ]]></b:skin>
 </head>
 <body>
@@ -284,9 +307,9 @@ header.hero.compact .hero-cta{display:none}
   <div class='wrap'>
     <span>مُتقِن لمباراة التعليم — تخصص الاجتماعيات بالمغرب</span>
     <span>
-      <a href='https://www.men.gov.ma' rel='noopener' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a> ·
-      <a href='https://wolouj.men.gov.ma' rel='noopener' target='_blank'>بوابة الولوج</a> ·
-      <a href='https://www.emploi-public.ma' rel='noopener' target='_blank'>التشغيل العمومي</a>
+      <a href='https://www.men.gov.ma' rel='noopener noreferrer' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a> ·
+      <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج</a> ·
+      <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>التشغيل العمومي</a>
     </span>
   </div>
 </div>
@@ -327,7 +350,7 @@ header.hero.compact .hero-cta{display:none}
     <a class='cta' href='/2026/12/platforms-download.html'>تحميل المنصات</a>
     <form action='/search' class='searchbox' method='get' role='search'>
       <label class='sr-only' for='q'>ابحث في المدونة</label>
-      <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' type='search'/>
+      <input id='q' name='q' placeholder='ابحث: درس، سؤال، قسم…' enterkeyhint='search' inputmode='search' autocomplete='off' type='search'/>
       <button type='submit'>بحث</button>
     </form>
   </div>
@@ -408,7 +431,7 @@ header.hero.compact .hero-cta{display:none}
                 <div class='post-body'><data:post.body/></div>
               <b:else/>
                 <b:if cond='data:post.thumbnailUrl'>
-                  <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
+                  <a class='post-thumb' expr:aria-label='"اقرأ: " + data:post.title' expr:href='data:post.url'><img decoding='async' alt='' expr:src='resizeImage(data:post.thumbnailUrl, 800, "16:9")' height='450' loading='lazy' width='800'/></a>
                 </b:if>
                 <div class='post-body'><p><data:post.snippet/></p></div>
                 <a class='readmore' expr:aria-label='"أكمل قراءة: " + data:post.title' expr:href='data:post.url'>أكمل قراءة الدرس</a>
@@ -419,10 +442,10 @@ header.hero.compact .hero-cta{display:none}
               <b:if cond='data:blog.pageType == &quot;item&quot;'>
                 <div class='share'>
                   <b>شارك:</b>
-                  <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener' target='_blank'>واتساب</a>
-                  <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url' rel='noopener' target='_blank'>تيليجرام</a>
-                  <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>فيسبوك</a>
-                  <a expr:href='&quot;https://x.com/intent/post?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener' target='_blank'>إكس</a>
+                  <a data-share='whatsapp' expr:href='"https://wa.me/?text=" + data:post.url' rel='noopener noreferrer' target='_blank'>واتساب<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                  <a data-share='telegram' expr:href='"https://t.me/share/url?url=" + data:post.url' rel='noopener noreferrer' target='_blank'>تيليجرام<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                  <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>فيسبوك<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
+                  <a expr:href='&quot;https://x.com/intent/post?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>إكس<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
                   <span aria-live='polite' class='sr-only' id='copy-status'></span><button class='copy-link' expr:data-url='data:post.url' type='button'>انسخ الرابط</button>
                 </div>
                 <nav aria-label='التنقل بين التدوينات' class='pager'><b:if cond='data:newerPostUrl'><a expr:href='data:newerPostUrl'>&#8594; التدوينة الأحدث</a></b:if><b:if cond='data:olderPostUrl'><a expr:href='data:olderPostUrl'>التدوينة الأقدم &#8592;</a></b:if></nav>
@@ -529,9 +552,9 @@ header.hero.compact .hero-cta{display:none}
       <div>
         <h3>المصادر الرسمية</h3>
         <p>
-          <a href='https://www.men.gov.ma' rel='noopener' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a><br/>
-          <a href='https://wolouj.men.gov.ma' rel='noopener' target='_blank'>بوابة الولوج إلى المباراة</a><br/>
-          <a href='https://www.emploi-public.ma' rel='noopener' target='_blank'>بوابة التشغيل العمومي</a>
+          <a href='https://www.men.gov.ma' rel='noopener noreferrer' target='_blank'>وزارة التربية الوطنية<span class='sr-only'> (يفتح في نافذة جديدة)</span></a><br/>
+          <a href='https://wolouj.men.gov.ma' rel='noopener noreferrer' target='_blank'>بوابة الولوج إلى المباراة</a><br/>
+          <a href='https://www.emploi-public.ma' rel='noopener noreferrer' target='_blank'>بوابة التشغيل العمومي</a>
         </p>
       </div>
     </div>
