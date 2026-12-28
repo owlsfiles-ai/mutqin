@@ -25,7 +25,7 @@
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='crossorigin' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
-<b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mutqin-wafi.blogspot.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></b:if>
+<b:if cond='data:blog.url == data:blog.homepageUrl'><script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/","inLanguage":"ar-MA","description":"تطبيق مُتقِن وكتاب الوافي للتحضير لمباراة التعليم بالمغرب، تخصص الاجتماعيات، بأقسام مستقلة تمامًا.","publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"},"sameAs":["https://github.com/owlsfiles-ai","https://github.com/owlsfiles-ai/mutqin"]},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mutqin-wafi.blogspot.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></b:if>
 <b:skin><![CDATA[
 :root{
   --ink:#14232e; --muted:#5b6b76; --navy:#0f2b3d; --teal:#0e7c6b; --teal-dark:#095c50;
@@ -280,7 +280,7 @@ header.hero.compact .hero-cta{display:none}
 }
 
 /* ===== معايير دولية 2026-12-28: WCAG 2.2 AA وطباعة وليلي ===== */
-#Header1,#BlogSearch1,#Attribution1,#ReportAbuse1,#Profile1,#FeaturedPost1{display:none!important} /* ودجتات Blogger الافتراضية: مكررة أو لا محل لها */
+[id^='Header'],[id^='BlogSearch'],[id^='Attribution'],[id^='ReportAbuse'],[id^='Profile'],[id^='FeaturedPost']{display:none!important} /* ودجتات Blogger الافتراضية: مكررة أو لا محل لها */
 .topbar a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
 footer .foot-grid a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px}
 .readmore,.download-box a.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
@@ -469,7 +469,7 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
           <b:includable id='post' var='post'>
             <article class='post'>
               <b:if cond='data:blog.pageType == "item"'>
-              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.jsonEscaped/>"},"headline":"<data:post.title.jsonEscaped/>","description":"<data:post.snippet.jsonEscaped/>","image":["https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png"],"datePublished":"<data:post.timestampISO8601/>","dateModified":"<data:post.lastUpdatedISO8601/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"<data:post.author.jsonEscaped/>"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/favicon-512.png"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script>
+              <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.jsonEscaped/>"},"headline":"<data:post.title.jsonEscaped/>","description":"<data:post.snippet.jsonEscaped/>","image":["https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/assets/og-mutqin-wafi.png"],"datePublished":"<data:post.timestampISO8601/>","dateModified":"<data:post.lastUpdatedISO8601/>","inLanguage":"ar-MA","author":{"@type":"Person","name":"<data:post.author.jsonEscaped/>"},"publisher":{"@type":"Organization","name":"مُتقِن والوافي","logo":{"@type":"ImageObject","url":"https://raw.githubusercontent.com/owlsfiles-ai/mutqin/main/blogger/favicon-512.png?v=20261228h"}},"isPartOf":{"@type":"Blog","name":"مُتقِن والوافي","url":"https://mutqin-wafi.blogspot.com/"}}</script>
               <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mutqin-wafi.blogspot.com/"},{"@type":"ListItem","position":2,"name":"<data:post.title.jsonEscaped/>","item":"<data:post.url.jsonEscaped/>"}]}</script>
               </b:if>
               <b:if cond='data:blog.pageType == &quot;item&quot;'>
