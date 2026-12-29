@@ -366,7 +366,7 @@ body.fs-open{overflow:hidden}
 .book-nav .btn{margin:0;min-height:52px}
 .book-nav-visible{margin:12px 0}
 #bookPageStatus{text-align:center;margin:8px 0;color:#f5f1e6}
-.book-sheet{position:absolute;inset-inline:8px;bottom:calc(8px + var(--kb));z-index:9;
+.book-sheet{position:absolute;inset-inline:8px;bottom:calc(8px + var(--kb));z-index:11;
  background:rgba(17,17,17,.97);color:#f5f1e6;border:2px solid #8a968d;border-radius:18px;padding:8px;
  max-height:64px;overflow:hidden;transition:max-height .22s ease;max-width:calc(100% - 16px)}
 .book-sheet.open{max-height:min(56dvh,calc(100dvh - var(--kb) - 72px));overflow-y:auto;overflow-x:hidden}
@@ -445,3 +445,5 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 #bookPageImg.flip-prev{animation:flipPrev .38s ease;transform-origin:0 50%}
 @media(prefers-reduced-motion:reduce){#bookPageImg.flip-next,#bookPageImg.flip-prev{animation:none}}
 body.reduce-motion #bookPageImg.flip-next,body.reduce-motion #bookPageImg.flip-prev{animation:none}
+
+#viewer.book-sheet-open .book-arrow,#viewer.book-sheet-open .book-sheet-fab{display:none!important}

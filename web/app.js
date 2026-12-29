@@ -2738,6 +2738,7 @@ function toggleBookSheet(force){
  const open=force!==undefined?force:sheetEl.hidden;
  sheetEl.hidden=!open;
  sheetEl.classList.toggle("open",open);
+ const vv=document.querySelector("#viewer");if(vv)vv.classList.toggle("book-sheet-open",open);
  tog.setAttribute("aria-expanded",String(open));
  if(!open)tog.focus({preventScroll:true});}
 function closeBookSheet(){toggleBookSheet(false);}
