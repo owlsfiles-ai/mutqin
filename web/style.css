@@ -296,7 +296,7 @@ input.ask,select.ask{width:100%;padding:14px;border:2px solid var(--line);border
 .map-region:hover{stroke:var(--copper);stroke-width:4}
 .map-region:focus-visible{outline:none;stroke:var(--copper);stroke-width:5}
 .map-region.selected{stroke:var(--copper);stroke-width:5}
-.map-region.dim{opacity:.42}
+.map-region.dim{opacity:.75}
 .map-label{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;fill:#12352a;paint-order:stroke;
  stroke:#fff;stroke-width:7px;stroke-linejoin:round;pointer-events:none}
 .map-label-sub{font-size:.78em;font-weight:700}

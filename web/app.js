@@ -1469,7 +1469,7 @@ function renderQ(){
  $("#app").innerHTML=`<div class="lesson-top">
    <button class="x-btn" onclick="exitQuiz()" aria-label="خروج">×</button>
    <div class="bar" role="progressbar" aria-label="نسبة التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.max(0,Math.min(100,Math.round(c.i/c.qs.length*100)))}"><i style="width:${c.i/c.qs.length*100}%"></i></div>
-   ${c.seconds?`<span class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">${fmt(c.seconds)}</span><button class="btn ghost timer-btn" id="timerPause" aria-pressed="${c.paused?"true":"false"}" onclick="toggleQuizTimer()">${c.paused?"استئناف المؤقت":"إيقاف المؤقت"}</button><button class="btn ghost timer-btn" onclick="extendQuizTimer()">+دقيقة</button>`:""}</div>
+   ${c.seconds?`<span class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">${fmt(c.seconds)}</span><button class="btn ghost timer-btn" id="timerPause" aria-pressed="${c.paused?"true":"false"}" onclick="toggleQuizTimer()">${c.paused?"استئناف المؤقت":"إيقاف المؤقت"}</button><button class="btn ghost timer-btn" aria-label="+دقيقة تمديد المؤقت" onclick="extendQuizTimer()">+دقيقة</button>`:""}</div>
   <p class="q-kind">${title} · السؤال ${c.i+1}/${c.qs.length} · ${esc(q.part||q.axis||"")}</p>
   ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
   ${ttsRow(q.q,q.opts,q,null,"test")}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickQuiz(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
@@ -1628,7 +1628,7 @@ function oral(){
    <p>اسحب وضعية عشوائية أو ادرس ورقة شفوي كاملة بسياق ودعامتين ومهام متدرجة.</p>
    <button class="btn primary-cta" onclick="drawOral()">اسحب وضعية عشوائية</button>
    <button class="btn ghost" id="oralPaperBtn" onclick="oralPaper()">محاكاة ورقة شفوي كاملة</button>
-   <div id="oralBox" aria-live="polite"></div></section>
+   <div id="oralBox"></div></section>
   <div>${last.length?`<section class="card"><h2>آخر تقييماتك الذاتية</h2>
    ${last.map(h=>`<div class="axis-row"><span>${h.d}</span><b>${Math.round(h.score/100*80)}/80</b></div>`).join("")}</section>`:""}
   <details class="card" open><summary><span class="card-title">قالب الجذاذة وأسئلة اللجنة</span></summary>
@@ -1746,7 +1746,7 @@ function toggleOralTimer(){if(!_oralState)return;_oralState.paused=!_oralState.p
 function extendOralTimer(){if(!_oralState)return;_oralState.s+=60;const el=$("#oralTimer");if(el)el.textContent=_oralState.name+" · "+fmt(_oralState.s);announceLive("مُدّد مؤقت الشفوي دقيقة");}
 function oralPhase(name,sec){
  clearInterval(oralTimer);let s=sec;const el=$("#oralTimer");_oralState={name,s,paused:false};
- const box=$("#oralTimerCtl");if(box)box.innerHTML='<button class="btn ghost" id="oralPause" aria-pressed="false" onclick="toggleOralTimer()">إيقاف المؤقت</button><button class="btn ghost" onclick="extendOralTimer()">+دقيقة</button>';
+ const box=$("#oralTimerCtl");if(box)box.innerHTML='<button class="btn ghost" id="oralPause" aria-pressed="false" onclick="toggleOralTimer()">إيقاف المؤقت</button><button class="btn ghost" aria-label="+دقيقة تمديد مؤقت الشفوي" onclick="extendOralTimer()">+دقيقة</button>';
  el.textContent=name+" · "+fmt(s);
  oralTimer=setInterval(()=>{if(_oralState&&_oralState.paused)return;if(_oralState)s=_oralState.s;s--;if(_oralState)_oralState.s=s;el.textContent=name+" · "+fmt(Math.max(0,s));
   if(s===60)announceLive(name+": تبقّت دقيقة واحدة");
@@ -1905,7 +1905,7 @@ function mdLite(md){
    const cells=line.split("|").slice(1,-1).map(c=>c.trim());
    if(cells.every(c=>/^-+$/.test(c.replace(/[: ]/g,""))))continue;
    if(!inTable){h+='<div class="table-wrap"><table>';inTable=true;}
-   const tag=h.endsWith('<table>')?'th':'td';h+="<tr>"+cells.map(c=>`<${tag}>${inline(c)}</${tag}>`).join("")+"</tr>";continue;
+   const head=h.endsWith('<table>');h+="<tr>"+cells.map(c=>head?`<th scope="col">${inline(c)}</th>`:`<td>${inline(c)}</td>`).join("")+"</tr>";continue;
   }
   if(inTable){h+="</table></div>";inTable=false;}
   if(!line){if(inList){h+="</ul>";inList=false;}continue;}
@@ -2756,7 +2756,7 @@ function toggleBookSheet(force){
  sheetEl.classList.toggle("open",open);
  const vv=document.querySelector("#viewer");if(vv)vv.classList.toggle("book-sheet-open",open);
  tog.setAttribute("aria-expanded",String(open));
- if(!open)tog.focus({preventScroll:true});}
+ if(!open)tog.focus({preventScroll:true});else{const c=document.querySelector("#bookSheetClose");if(c)c.focus({preventScroll:true});}}
 function closeBookSheet(){toggleBookSheet(false);}
 function bindBookGestures(v){
  if(!v||v.dataset.gesturesBound)return;v.dataset.gesturesBound="1";
@@ -2812,7 +2812,7 @@ function openBookPage(n,keepSheet){
   void img.offsetWidth;
   if(prevPage&&prevPage!==n&&!state.reduceMotion)
    img.classList.add(n>prevPage?"flip-next":"flip-prev");
-  img.src="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من الكتاب الوافي";
+  img.src="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من 594 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية";
   const st=v.querySelector("#bookPageStatus");if(st)st.textContent="جارٍ تحميل صفحة "+n+"…";
   [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
   const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 594";
