@@ -2310,7 +2310,7 @@ function buildMapExportSvg(i,withNames){
 async function mapPng(i,withNames){
  const m=MAPS[i],{svg,W,H}=buildMapExportSvg(i,withNames);
  const blob=await svgToPng(svg,W,H);
- const name=("خريطة-"+m.title+(withNames?"-بالأسماء":"-دون-أسماء")).replace(/[\\/:*?"<>|\s]+/g,"-")+".png";
+ const name="mutqin-map-"+(i+1)+(withNames?"-names":"-blank")+".png";
  return{blob,name,m};}
 async function downloadMap(i,withNames){
  if(mapTest&&mapTest.map===i){toast("أنهِ اختبار الموقع أو ألغِه قبل تنزيل الخريطة");return;}
@@ -2352,7 +2352,7 @@ async function platePng(i){
   ctx.fillText(EXPORT_RIGHTS,W-pad,headH+imgH+96);
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));
   if(!blob)throw new Error("png");
-  const name=("لوحة-"+p[1]+"-"+p[2]).replace(/[\\/:*?"<>|\s]+/g,"-")+".png";
+  const name="mutqin-plate-"+(i+1)+".png";
   return{blob,name,p};}
 async function downloadPlate(i){
  try{
