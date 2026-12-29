@@ -256,7 +256,7 @@ for(const[id,c]of Object.entries(state.srs)){
  if(!c.front||!c.back){c.front="ما المفهوم المفتاحي الذي يلخص هذا الدرس؟";c.back=c.back||id;}
  c.step=c.step||0;
 }
-function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.style.background=dark?"#000000":"#eef4ee";document.body.style.background=dark?"#000000":"#eef4ee";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#eef4ee");
+function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.style.colorScheme=dark?"only dark":"only light";const _cs=document.querySelector('meta[name="color-scheme"]');if(_cs)_cs.content=dark?"only dark":"only light";document.documentElement.style.background=dark?"#000000":"#eef4ee";document.body.style.background=dark?"#000000":"#eef4ee";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#eef4ee");
  document.body.classList.toggle("reduce-motion",!!state.reduceMotion);
  document.documentElement.style.setProperty("--read-size",(state.readSize||18)+"px");
  document.documentElement.style.setProperty("--ui-scale",String((state.readSize||18)/18));}
@@ -571,8 +571,8 @@ async function downloadOfflinePack(){
  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
  let cursor=0;
  const worker=async()=>{while(cursor<files.length){const f=files[cursor++];
-  try{const r=await fetch(f+"?v=20261229t");if(!r.ok)throw 0;await r.arrayBuffer();
-   if(window.caches){const hit=await caches.match(f+"?v=20261229t");if(!hit)throw 0;}}catch(e){failed++;}
+  try{const r=await fetch(f+"?v=20261229v");if(!r.ok)throw 0;await r.arrayBuffer();
+   if(window.caches){const hit=await caches.match(f+"?v=20261229v");if(!hit)throw 0;}}catch(e){failed++;}
   done++;if(st)st.textContent="حُفظ وتُحقق "+done+" من "+files.length+" ملفًا"+(failed?" ("+failed+" تعذر)":"")+"…";}};
  await Promise.all([worker(),worker(),worker(),worker()]);
  if(st)st.textContent=failed?("اكتمل جزئيًا: تعذر التحقق من "+failed+" من "+files.length+". أعد المحاولة متصلًا."):("اكتملت حزمة دون اتصال وتُحقق منها: "+files.length+" ملفًا محفوظة على جهازك.");
@@ -1796,7 +1796,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261229t";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261229v";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
@@ -2918,7 +2918,17 @@ _histReady=true;
   document.documentElement.style.setProperty("--kb",kb+"px");};
  vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);upd();})();
 
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ const _hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!_hadController)return;
+  try{if(sessionStorage.getItem("mutqin-sw-reloaded"))return;sessionStorage.setItem("mutqin-sw-reloaded","1");}catch(e){}
+  location.reload();});
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"})
+  .then(reg=>{const upd=()=>reg.update().catch(()=>{});upd();
+   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")upd();});
+   window.addEventListener("online",upd);setInterval(upd,3600000);})
+  .catch(()=>{}));}
 
 /* تحميل مسبق هادئ لبيانات الخرائط عند الخمول فقط، لا ينافس البدء */
 if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.connection.saveData)){

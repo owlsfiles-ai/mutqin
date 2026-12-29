@@ -1,14 +1,25 @@
 /* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
-   (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
-const C='mutqin-v14-20261229';
-const SHELL=['./','./index.html','./app.js?v=20261229u','./style.css?v=20261229u',
- './platforms.css?v=20261229u','./manifest.webmanifest','./data.js','./tv-remote.js',
+   (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا.
+   المُصدَّر بـ?v= يُخدَم من الكاش بمطابقة دقيقة للرابط الكامل،
+   وغير المُصدَّر (HTML) من الشبكة أولًا مع إعادة تحقق، وكل حفظ
+   خلفي محمي بـwaitUntil حتى لا يُقتل قبل أن يصل الكاش. */
+const C='mutqin-v15-20261229';
+const V='20261229v';
+const SHELL_CRITICAL=['./index.html','./app.js?v='+V,'./style.css?v='+V,
+ './platforms.css?v='+V,'./data.js?v='+V,'./tv-remote.js?v='+V];
+const SHELL_EXTRA=['./manifest.webmanifest',
  './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
  './library/app-icon-192.png'];
-const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
+const SHELL_PATHS=new Set([...SHELL_CRITICAL,...SHELL_EXTRA]
+  .map(p=>new URL(p,self.location.href).pathname));
 const MAX_RUNTIME=700;
-self.addEventListener('install',e=>e.waitUntil(
-  caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(C);
+  const fresh=u=>new Request(u,{cache:'reload'});
+  await c.addAll(SHELL_CRITICAL.map(fresh));
+  await Promise.allSettled(SHELL_EXTRA.map(u=>c.add(fresh(u))));
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))
   .then(()=>self.clients.claim())));
@@ -26,14 +37,29 @@ self.addEventListener('fetch',e=>{
      /\.(pdf|docx)$/i.test(new URL(e.request.url).pathname))return;
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return;
-  if(e.request.mode==='navigate'||
-     /\/(app\.js|data\.js|tv-remote\.js|index\.html|style\.css|platforms\.css|manifest\.webmanifest)$/.test(u.pathname)){
-    const cached=caches.match(e.request,{ignoreSearch:true});
-    const net=fetch(e.request).then(r=>{putBounded(e.request,r.clone()).catch(()=>{});return r;});
-    e.respondWith(Promise.race([net,new Promise(res=>setTimeout(()=>res(null),500))])
-      .then(r=>r||cached.then(c=>c||net))
-      .catch(()=>cached.then(c=>c||caches.match('./index.html'))));
+  const versioned=u.searchParams.has('v');
+  const isHtml=e.request.mode==='navigate'||/(\/|\/index\.html)$/.test(u.pathname);
+  if(isHtml&&!versioned){
+    /* الصفحة من الشبكة أولًا بإعادة تحقق؛ مهلة سخية ثم الكاش،
+       والحفظ الخلفي محمي حتى يكتمل ولو خُدم الكاش. */
+    const cached=caches.match('./index.html');
+    const net=fetch(e.request,{cache:'no-cache'}).then(async r=>{
+      if(r&&r.ok)await putBounded('./index.html',r.clone());
+      return r;});
+    e.waitUntil(net.catch(()=>{}));
+    e.respondWith((async()=>{
+      try{
+        const r=await Promise.race([net,
+          new Promise(res=>setTimeout(()=>res(null),3000))]);
+        if(r&&r.ok)return r;
+        return (await cached)||r||net;
+      }catch(err){return (await cached)||net;}
+    })());
     return;}
+  /* المُصدَّر وبقية المحتوى: كاش أولًا بمطابقة دقيقة، فلا يخدم
+     رابطٌ جديد نسخةً قديمة أبدًا. */
   e.respondWith(caches.match(e.request).then(r=>{
     if(r)return r;
-    return fetch(e.request).then(n=>putBounded(e.request,n));}));});
+    return fetch(e.request).then(n=>{
+      e.waitUntil(putBounded(e.request,n.clone()).catch(()=>{}));
+      return n;});}));});
