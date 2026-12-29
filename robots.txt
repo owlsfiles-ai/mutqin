@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://owlsfiles-ai.github.io/mutqin/blog/sitemap.xml
+Sitemap: https://owlsfiles-ai.github.io/mutqin/web/sitemap.xml
