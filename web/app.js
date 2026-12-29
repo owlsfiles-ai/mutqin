@@ -5,26 +5,43 @@ const $=s=>document.querySelector(s);
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
-/* دمج المحتوى الموسع: دروس الحضارات القديمة وفجوات الامتحانات السابقة واللوحات التفاعلية */
-if(typeof EXTRA_DEEP_LESSONS!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS);
-if(typeof EXTRA_QUESTIONS!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS);
-if(typeof EXTRA_QUESTIONS_HIST!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_HIST);
-if(typeof EXTRA_QUESTIONS_GEO!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GEO);
-if(typeof EXTRA_DEEP_LESSONS_DID!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_DID);
-if(typeof EXTRA_QUESTIONS_DID!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_DID);
-if(typeof EXTRA_DEEP_LESSONS_WA_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_EDU);
-if(typeof EXTRA_QUESTIONS_WA_EDU!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_WA_EDU);
-if(typeof EXTRA_DEEP_LESSONS_WA_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_SPEC);
-if(typeof EXTRA_QUESTIONS_WA_SPEC!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_WA_SPEC);
-if(typeof EXTRA_DEEP_LESSONS_WA_AUDIO!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_AUDIO);
-if(typeof EXTRA_QUESTIONS_WA_AUDIO!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_WA_AUDIO);
-if(typeof EXTRA_DEEP_LESSONS_GAP_DID!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_DID);
-if(typeof EXTRA_QUESTIONS_GAP_DID!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_DID);
-if(typeof EXTRA_DEEP_LESSONS_GAP_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_EDU);
-if(typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);
-if(typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);
-if(typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);
-if(typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"){EXTRA_MAPS.forEach(m=>{m.schematic=true;m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});MAPS.push(...EXTRA_MAPS);}
+/* دمج المحتوى الموسع عند الطلب فقط: الحمولة الأولى خفيفة،
+   وبنوك الأسئلة والدروس العميقة تُحمّل عند أول حاجة إليها. */
+const _mergedExtras=new Set();
+function mergeExtraContent(){
+ /* دمج المحتوى الموسع: دروس الحضارات القديمة وفجوات الامتحانات السابقة واللوحات التفاعلية */
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS")&&typeof EXTRA_DEEP_LESSONS!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS")&&typeof EXTRA_QUESTIONS!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS");QUESTIONS.push(...EXTRA_QUESTIONS);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_HIST")&&typeof EXTRA_QUESTIONS_HIST!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_HIST");QUESTIONS.push(...EXTRA_QUESTIONS_HIST);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_GEO")&&typeof EXTRA_QUESTIONS_GEO!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GEO");QUESTIONS.push(...EXTRA_QUESTIONS_GEO);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_DID")&&typeof EXTRA_DEEP_LESSONS_DID!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_DID");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_DID);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_DID")&&typeof EXTRA_QUESTIONS_DID!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_DID");QUESTIONS.push(...EXTRA_QUESTIONS_DID);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_WA_EDU")&&typeof EXTRA_DEEP_LESSONS_WA_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_WA_EDU");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_EDU);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_WA_EDU")&&typeof EXTRA_QUESTIONS_WA_EDU!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_WA_EDU");QUESTIONS.push(...EXTRA_QUESTIONS_WA_EDU);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_WA_SPEC")&&typeof EXTRA_DEEP_LESSONS_WA_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_WA_SPEC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_SPEC);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_WA_SPEC")&&typeof EXTRA_QUESTIONS_WA_SPEC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_WA_SPEC");QUESTIONS.push(...EXTRA_QUESTIONS_WA_SPEC);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_WA_AUDIO")&&typeof EXTRA_DEEP_LESSONS_WA_AUDIO!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_WA_AUDIO");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WA_AUDIO);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_WA_AUDIO")&&typeof EXTRA_QUESTIONS_WA_AUDIO!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_WA_AUDIO");QUESTIONS.push(...EXTRA_QUESTIONS_WA_AUDIO);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_DID")&&typeof EXTRA_DEEP_LESSONS_GAP_DID!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_DID");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_DID);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_DID")&&typeof EXTRA_QUESTIONS_GAP_DID!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_DID");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_DID);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_EDU")&&typeof EXTRA_DEEP_LESSONS_GAP_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_EDU");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_EDU);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_EDU")&&typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_EDU");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_SPEC")&&typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_SPEC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_SPEC")&&typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_SPEC");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);}
+ if(!_mergedExtras.has("EXTRA_MAPS")&&typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"){_mergedExtras.add("EXTRA_MAPS");{EXTRA_MAPS.forEach(m=>{m.schematic=true;m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});MAPS.push(...EXTRA_MAPS);}}
+}
+const CONTENT_GROUPS={
+ questions:["bank360.js","lessons-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
+ library:["lessons-deep.js","lessons-extra.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","boards-data.js"],
+ maps:["boards-data.js"]};
+const _readyGroups=new Set();
+function ensureContent(cb,group){group=group||"questions";
+ if(_readyGroups.has(group))return cb(true);
+ const scripts=CONTENT_GROUPS[group];let left=scripts.length,okAll=true;
+ scripts.forEach(src=>loadScriptOnce(src,ok=>{if(!ok)okAll=false;
+  if(--left===0){mergeExtraContent();indexQuestions();
+   if(okAll)_readyGroups.add(group);cb(okAll);}}));}
+function contentLoading(what){$("#app").innerHTML=`<div class="result" role="status">${mascot()}<h2 tabindex="-1">جارٍ فتح ${what}…</h2><p class="meta">يُحمّل المحتوى مرة واحدة ثم يعمل من ذاكرة الجهاز.</p></div>`;}
 
 const DEFAULT_STATE={xp:0,gems:0,hearts:5,done:{},diag:null,mistakes:{},srs:{},
  streak:0,lastDay:null,badges:[],goal:30,exams:0,onboarded:false,
@@ -374,14 +391,22 @@ const TRACK_ICONS={specialty:"🏛️",didactics:"🧑‍🏫",education:"🧠"}
 const UNIT_ICONS={hist:"📜",geo:"🗺️",cit:"⚖️",did:"🎯",psy:"💡"};
 const LESSON_ICONS=["📖","⭐","🧩","🏆","🔑","🌟","🎓","💎"];
 
-let view="home";const navStack=[];let restoringNav=false;
-function pushNav(label,restore){if(restoringNav)return;
+let view="home";const navStack=[];let restoringNav=false;let _histReady=false;
+function histPush(v){if(!_histReady)return;try{history.pushState({mutqin:1,view:v},"","#"+v);}catch(e){}}
+function pushNav(label,restore){if(restoringNav)return;histPush(view);
  /* إعادة الدخول الذاتي (فصل تالٍ، بطاقة مراجعة تالية) لا تكدّس ضغطات
     رجوع ميتة: إدخال واحد لكل سياق، تُحدّث وجهته بأحدث حالة. */
  const top=navStack[navStack.length-1];
  if(top&&top.label===label){top.restore=restore;return;}
  navStack.push({label,restore});if(navStack.length>20)navStack.shift();}
 function show(v){stopSpeak();window._resultScreen=false;
+ const _group=v==="library"?"library":v==="maps"?"maps":"questions";
+ if(["exam","library","maps","diagnostic"].includes(v)&&!_readyGroups.has(_group)){
+  view=v;contentLoading(v==="library"?"المكتبة":v==="maps"?"الخرائط":"التدريب");
+  ensureContent(ok=>{if(view!==v)return;
+   if(!ok)return lazyFail("المحتوى","show('"+v+"')");
+   restoringNav=true;try{show(v);}finally{restoringNav=false;}},_group);return;}
+ if(_histReady&&!restoringNav&&v!==view)histPush(v);
  if(typeof quizCtx!=="undefined"&&quizCtx&&quizCtx.timer){clearInterval(quizCtx.timer);quizCtx.timer=null;saveQuizSession();}
  if(typeof oralTimer!=="undefined"&&oralTimer){clearInterval(oralTimer);oralTimer=null;}
  view=v;if(v!=="diagnostic")window._activeSession=null;
@@ -777,7 +802,7 @@ function tapNode(tid,uid,lid,st){
 
 /* ---------- الدرس التفاعلي ---------- */
 let lessonCtx=null;
-function resumeSession(){const se=state.session;if(!se)return show("home");
+function resumeSession(){if(!_readyGroups.has("questions")){contentLoading("جلستك");ensureContent(ok=>ok?resumeSession():lazyFail("جلستك","resumeSession()"));return;}const se=state.session;if(!se)return show("home");
  if(se.kind==="lesson"){
   const t=TRACKS.find(x=>x.id===se.tid),u=t&&t.units.find(x=>x.id===se.uid),
    l=u&&u.lessons.find(x=>x.id===se.lid);
@@ -824,7 +849,7 @@ function resumeSession(){const se=state.session;if(!se)return show("home");
 /* كل المحتوى مفتوح دائمًا؛ النقاط تحفيزية لا بوابة. */
 function lessonGate(title,proceed){
  if(typeof proceed==="function")proceed();}
-function lesson(tid,uid,lid){pushNav("lesson",()=>show("home"));
+function lesson(tid,uid,lid){if(!_readyGroups.has("questions")){contentLoading("الدرس");ensureContent(ok=>ok?lesson(tid,uid,lid):lazyFail("الدرس","show('home')"));return;}pushNav("lesson",()=>show("home"));
  const _t0=TRACKS.find(x=>x.id===tid),_u0=_t0.units.find(x=>x.id===uid),_l0=_u0.lessons.find(x=>x.id===lid);
  lessonGate(_l0.title,()=>startLessonNow(tid,uid,lid),null,
   state.done[lid]?0:POINTS.lesson,"lesson:"+lid);}
@@ -961,18 +986,56 @@ function checkMCQ(){stopSpeak();const c=lessonCtx,q=c.curQ;
 function checkTF(){stopSpeak();const c=lessonCtx,q=c.curQ;
  $("#tfT").disabled=$("#tfF").disabled=true;$("#checkBtn").disabled=true;
  feedback(c.sel===c.tfTruth,q);}
-function conceptClue(lesson,key){
- const sentences=lesson.body.join(" ").split(/(?<=[.!؟])\s+/).filter(Boolean);
- const tokens=key.replace(/[0-9:،؛()]/g," ").split(/\s+/).filter(w=>w.length>3);
+function normKeyText(t){return String(t).replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+function conceptClue(lesson,key,used){
+ const sentences=lesson.body.flatMap(p=>p.split(/(?<=[.!؟،؛:])\s+/)).map(x=>x.trim()).filter(x=>x.length>12);
+ const nkey=normKeyText(key);
+ const tokens=nkey.replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>2);
  let best="",score=-1;
- for(const s of sentences){const sc=tokens.filter(w=>s.includes(w)).length;
-  if(sc>score){score=sc;best=s;}}
- if(score>0)return best.length>190?best.slice(0,187)+"…":best;
- return "علامة محورية في درس «"+lesson.title+"» تربط الفكرة بدليلها وسياقها.";
+ for(const sent of sentences){
+  if(used&&used.has(sent))continue;
+  const ns=normKeyText(sent);
+  let sc=tokens.filter(w=>ns.includes(w)).length*10;
+  if(ns.includes(nkey))sc+=25;
+  if(/\d/.test(key)&&sent.includes(key.match(/\d[\d–-]*/)[0]))sc+=30;
+  if(sc>score){score=sc;best=sent;}}
+ if(best&&score>0){if(used)used.add(best);return best.length>190?best.slice(0,187)+"…":best;}
+ return "علامة محورية في درس «"+lesson.title+"» تربط «"+key+"» بدليلها وسياقها.";
 }
+const EXTRA_MATCH_CLUES={
+ h2:{"أحمد المنصور الذهبي":"قاد الدولة السعدية في أوجها بعد وادي المخازن، وازدهرت في عهده تجارة السودان الغربي."},
+ h5:{"فاس عاصمة":"أسسها إدريس الثاني عاصمة علمية وتجارية للدولة الإدريسية."},
+ h6:{"1960 سنة إفريقيا":"استقلت معظم الدول الإفريقية في الستينيات بعد تصاعد حركات التحرر."},
+ g1:{"واجهتان بحريتان":"يطل المغرب على البحر المتوسط شمالًا والمحيط الأطلسي غربًا."},
+ g4:{"ثورة رقمية":"سرّعت الاتصال وتنقل رؤوس الأموال وربطت الاقتصاد والثقافة عبر العالم."},
+ g7:{"الفوسفاط":"ركيزة اقتصادية مغربية إلى جانب صناعة السيارات والطيران والسياحة."},
+ c2:{"مواطنة فاعلة":"انخراط جمعوي واحترام القانون وحماية البيئة والمال العام، لا تصويت فقط."},
+ d4:{"أهداف ودعامات وأنشطة":"تخطيط مكتوب يحدد الأهداف والدعامات وأنشطة الأستاذ والمتعلمين والتقويم."},
+ d7:{"تكييف التقويم":"تكييف الدعامات والزمن والتقويم حتى يتعلم الطفل مع أقرانه دون إقصاء."},
+ e3:{"تقرير المصير":"نظرية تربط الدافعية بإشباع الاستقلالية والكفاءة والانتماء."},
+ e7:{"قرار واعٍ":"اختيار المسار الدراسي والمهني بعد معرفة الذات والميولات."}};
+function matchPairsFor(lesson){
+ const keys=lesson.key.slice(0,4);
+ const clauses=lesson.body.flatMap(x=>x.split(/(?<=[.!؟،؛:])\s+/)).map(x=>x.trim()).filter(x=>x.length>12);
+ const scored=[];
+ keys.forEach((key,ki)=>{
+  const nkey=normKeyText(key);
+  const tokens=nkey.replace(/[^\p{L}\p{N} ]/gu," ").split(/\s+/).filter(w=>w.length>2);
+  clauses.forEach((clause,ci)=>{
+   const ns=normKeyText(clause);
+   let sc=tokens.filter(w=>ns.includes(w)).length*10;
+   if(ns.includes(nkey))sc+=25;
+   if(/\d/.test(key)&&clause.includes(key.match(/\d[\d–-]*/)[0]))sc+=30;
+   scored.push({ki,ci,sc});});});
+ scored.sort((a,b)=>b.sc-a.sc);
+ const usedK=new Set(),usedC=new Set(),clues={};
+ for(const x of scored){if(x.sc<=0||usedK.has(x.ki)||usedC.has(x.ci))continue;
+  usedK.add(x.ki);usedC.add(x.ci);clues[x.ki]=clauses[x.ci];}
+ return keys.map((key,i)=>({id:i,label:key,
+  clue:((EXTRA_MATCH_CLUES[lesson.id]||{})[key]||clues[i]||conceptClue(lesson,key)).slice(0,190)}));}
 function renderMatch(){
  const c=lessonCtx;
- const pairs=c.l.key.slice(0,4).map((k,i)=>({id:i,label:k,clue:conceptClue(c.l,k)}));
+ const pairs=matchPairsFor(c.l);
  c.matchPairs=pairs;c.paired={};c.matchSel=null;c.matchErrors=0;
  const left=shuffle(pairs),right=shuffle(pairs);
  lessonShell(`<p class="q-kind">🧩 طابق المفهوم بدليله</p>
@@ -1068,9 +1131,15 @@ function subOf(q){if(q.sub)return q.sub;
   if(/مقاربات|طرائق|تقويم|تدبير|ديداكتيك/.test(a))return"approaches";return"psycho";}
  if(q.unit==="hist")return"spec-hist";if(q.unit==="geo")return"spec-geo";return"spec-cit";}
 const allQuestions=()=>[...QUESTIONS,...(typeof BANK360!=="undefined"?BANK360:[])];
-allQuestions().forEach(q=>{if(!q.sub)q.sub=subOf(q);});
-QUESTIONS.forEach((q,i)=>q.id="q"+i);
-(typeof BANK360!=="undefined"?BANK360:[]).forEach(q=>q.id="b"+q.sim+"-"+q.n);
+let _questionsIndexed=false;
+function indexQuestions(){if(_questionsIndexed)return;_questionsIndexed=true;
+ allQuestions().forEach(q=>{if(!q.sub)q.sub=subOf(q);});
+ QUESTIONS.forEach((q,i)=>q.id="q"+i);
+ (typeof BANK360!=="undefined"?BANK360:[]).forEach(q=>q.id="b"+q.sim+"-"+q.n);
+ for(const links of[(typeof LESSON_LINKS!=="undefined"?LESSON_LINKS:{}),EXTRA_LINKS])
+  for(const[lid,ids]of Object.entries(links))
+   ids.forEach(id=>{const q=allQuestions().find(x=>x.id===id);if(!q)return;
+    q.lessons=q.lessons||[];if(!q.lessons.includes(lid))q.lessons.push(lid);});}
 /* ربط متعدد: السؤال الواحد قد يخدم درسين متقاربين دون أن يُنتزع من أحدهما،
    فلا تجوّع روابط الدروس الأصلية الدروسَ الإضافية ولا العكس. */
 const EXTRA_LINKS={
@@ -1079,10 +1148,6 @@ const EXTRA_LINKS={
  "deep-g1":["b3-57","q140"],"deep-g2":["b2-47","b2-48"],"deep-g3":["b1-49","b2-8"],
  "deep-g4":["b2-17","b2-18"],"deep-g5":["b2-7","b2-49"],"deep-g6":["b2-52","q139"],
  "deep-c1":["b3-20"],"deep-c3":["q52","b3-24"]};
-for(const links of[(typeof LESSON_LINKS!=="undefined"?LESSON_LINKS:{}),EXTRA_LINKS])
- for(const[lid,ids]of Object.entries(links))
-  ids.forEach(id=>{const q=allQuestions().find(x=>x.id===id);if(!q)return;
-   q.lessons=q.lessons||[];if(!q.lessons.includes(lid))q.lessons.push(lid);});
 
 const qKey=q=>{const o=q._orig||q;return o.id||(o.sim?("b"+o.sim+"-"+o.n):("q"+QUESTIONS.indexOf(o)));};
 function recordError(q){const key=qKey(q);
@@ -1237,7 +1302,7 @@ function calibrateFifth(qs){
    chosen.delete(inn.i);chosen.add(out);}}
  return qs.map((q,i)=>withFifthOption(q,q.opts.length===5?chosen.has(i):undefined));
 }
-function quiz(kind,unit){
+function quiz(kind,unit){if(!_readyGroups.has("questions")){contentLoading("التدريب");ensureContent(ok=>ok?quiz(kind,unit):lazyFail("التدريب","show('exam')"));return;}
  if(TRAINING_KINDS.has(kind)&&!window._trainConfirmed){
   ensurePointsDay();save();
   sheet("info","قبل بدء التدريب 🎯",
@@ -1688,8 +1753,16 @@ function exportBookWord(){
  const a=document.createElement("a");a.href="library/mubarat-education-book.docx";a.download="alwafi-book.docx";document.body.appendChild(a);a.click();a.remove();toast("جارٍ تنزيل نسخة Word من الكتاب");}
 function library(){
  if(typeof BOOK==="undefined"){
-  $("#app").innerHTML=`<div class="result">${mascot()}<h2 tabindex="-1">جارٍ فتح المكتبة…</h2><p class="meta">الكتاب والدروس واللوحات داخل التطبيق دون اتصال.</p></div>`;
-  loadScriptOnce("book-data.js",ok=>ok?library():lazyFail("المكتبة","library()"));return;}
+  const subjects0=["الكل","تاريخ","جغرافيا","مواطنة","ديداكتيك","علوم التربية"];
+  $("#app").innerHTML=`<div class="hero library-hero">${mascot()}<h1>المكتبة</h1><p>تعلّم عن التاريخ والحضارة — بالقراءة تزدهر الحضارات</p></div>
+  <div class="searchbar"><label>ابحث في الدروس واللوحات<input id="librarySearch" type="search" value="${esc(libraryQuery)}" placeholder="مثال: الأطلس، بياجيه، المسيرة…" autocomplete="off" aria-controls="libraryResults" oninput="librarySearchInput(this.value)"></label>
+  <p class="sr-only" id="libraryStatus" role="status" aria-live="polite"></p>
+  <div class="filter-row" role="group" aria-label="تصفية المكتبة">${subjects0.map(x=>`<button class="filter-chip ${libraryFilter===x?"sel":""}" data-library-filter="${x}" aria-pressed="${libraryFilter===x}" onclick="librarySetFilter('${x}')">${x}</button>`).join("")}</div></div>
+  <div id="libraryResults">${libraryResultsHtml()}</div>
+  <section class="card" role="status"><h2>الكتاب الوافي</h2><p class="meta">جارٍ تحميل نص الكتاب…</p></section>`;
+  updateLibraryStatus();
+  loadScriptOnce("book-data.js",ok=>{if(view!=="library")return;
+   ok?library():lazyFail("الكتاب","library()")});return;}
  const subjects=["الكل","تاريخ","جغرافيا","مواطنة","ديداكتيك","علوم التربية"];
  const chapters=BOOK.reduce((n,p)=>n+p.chapters.length,0);
  $("#app").innerHTML=`<div class="hero library-hero">${mascot()}
@@ -1716,7 +1789,7 @@ function library(){
      <span class="grow"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${p.chapters.length} فصلًا · قرأت ${read}</span></span><span aria-hidden="true">‹</span></button>`;}).join("")}</div>
    ${state.bookmarks.length?`<h3>علاماتي</h3><div class="filter-row">${state.bookmarks.map(([pi,ci])=>`<button class="filter-chip" onclick="openChapter(${pi},${ci})">${esc(BOOK[pi].chapters[ci].t)}</button>`).join("")}</div>`:""}
    <p class="meta">طريقة الدراسة: اقرأ فصلًا، أجب عن أسئلته قبل قراءة التصحيح، اختم بمحاكاة مؤقتة، ثم أصلح أخطاءك بمراجعة متباعدة.</p></section>
-  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">594 صفحة مصورة داخل التطبيق دون اتصال. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
+  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">594 صفحة داخل التطبيق. تُفتح الصفحة المطلوبة مباشرة في عارض الكتاب. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
    <div class="tts-row"><label class="book-search" style="flex:1">رقم الصفحة (1–594)
     <input id="bookPageInput" type="number" min="1" max="594" inputmode="numeric" placeholder="مثال: 250" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
    <button class="btn gold" onclick="openBookPage(+document.querySelector('#bookPageInput').value)">اذهب إلى الصفحة</button></div>
@@ -2552,9 +2625,9 @@ function openBookPage(n,keepSheet){
   else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و594.","حسنًا",closeSheet);
   return;}
  n=n|0;state.bookPage=n;save();
- const v=document.querySelector("#viewer"),img=v&&v.querySelector("#viewerBody img");
+ const v=document.querySelector("#viewer"),img=v&&v.querySelector("#bookFrame");
  if(v&&img&&v.dataset.book){ /* إعادة استعمال العارض: لا وميض ملء شاشة ولا فقدان بحث */
-  img.src="book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من الكتاب";
+  img.src="library/mubarat-education-book.pdf#page="+n+"&toolbar=0&navpanes=0&view=FitH";img.title="صفحة "+n+" من الكتاب";
   const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 594";
   const inp=v.querySelector("#viewerPageInput");if(inp)inp.value=n;
   const pg=v.querySelector("#bookSheetPage");if(pg)pg.textContent=n;
@@ -2568,9 +2641,9 @@ function openBookPage(n,keepSheet){
      السابق/التالي المتسلسل يبقيها مفتوحة حتى لا يعاد فتحها كل صفحة */
   if(!keepSheet)closeBookSheet();
   return;}
- const f="book-pages/p-"+String(n).padStart(3,"0")+".webp";
+ const f="library/mubarat-education-book.pdf#page="+n+"&toolbar=0&navpanes=0&view=FitH";
  openViewer("الكتاب — صفحة "+n+" من 594",
-  `<img src="${f}" alt="صفحة ${n} من الكتاب">`+bookSheetHtml(n),"book");
+  `<iframe id="bookFrame" src="${f}" title="صفحة ${n} من الكتاب" style="width:100%;height:min(78dvh,1100px);border:0;background:#fff"></iframe><p class="meta">إن لم يظهر العارض في متصفحك، <a href="${f}" target="_blank" rel="noopener">افتح الصفحة ${n} في نافذة مستقلة</a>.</p>`+bookSheetHtml(n),"book");
  const vv=document.querySelector("#viewer");if(vv)vv.dataset.book="1";
  bindBookSheetSwipe();}
 function viewerBookSearch(q){clearTimeout(bookSearchTimer);
@@ -2612,7 +2685,16 @@ document.addEventListener("keydown",e=>{
  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  else if(!layer.contains(document.activeElement)){e.preventDefault();first.focus();}});
+window.addEventListener("popstate",e=>{
+ const layer=document.querySelector("#viewer")||document.querySelector("#sheetRoot .sheet");
+ if(layer||navStack.length){const hadNav=navStack.length>0;closeTopLayer();
+  if(!hadNav)histPush(view);return;}
+ const target=e.state&&e.state.view;
+ if(target&&target!==view){restoringNav=true;try{show(target);}finally{restoringNav=false;}}
+ else if(view!=="home"){restoringNav=true;try{show("home");}finally{restoringNav=false;}}});
 applySettings();touchDay();save();show("home");
+try{history.replaceState({mutqin:1,view:"home"},"","#home");}catch(e){}
+_histReady=true;
 
 /* لوحة المفاتيح: ورقة الكتاب تصعد فوقها ولا تُغطى */
 (function(){const vv=window.visualViewport;if(!vv)return;
