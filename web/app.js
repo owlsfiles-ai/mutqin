@@ -256,7 +256,7 @@ for(const[id,c]of Object.entries(state.srs)){
  if(!c.front||!c.back){c.front="ما المفهوم المفتاحي الذي يلخص هذا الدرس؟";c.back=c.back||id;}
  c.step=c.step||0;
 }
-function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.style.background=dark?"#000000":"#ffffff";document.body.style.background=dark?"#000000":"#ffffff";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#ffffff");
+function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.style.background=dark?"#000000":"#ffffff";document.body.style.background=dark?"#000000":"#ffffff";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#ffffff");
  document.body.classList.toggle("reduce-motion",!!state.reduceMotion);
  document.documentElement.style.setProperty("--read-size",(state.readSize||18)+"px");
  document.documentElement.style.setProperty("--ui-scale",String((state.readSize||18)/18));}
@@ -671,7 +671,7 @@ function setBackgroundInert(on){
 function sheet(kind,title,body,btnLabel,onBtn){
  if(!document.querySelector("#sheetRoot .sheet")){sheetReturnFocus=document.activeElement;layerPush();}
  window._sheetAction=(kind==="good"||kind==="bad")?onBtn:null;
- $("#sheetRoot").innerHTML=`<div class="sheet ${kind}" role="dialog" aria-modal="true" aria-label="${esc(String(title).replace(/<[^>]*>/g,""))}"><h3>${title}</h3><div>${body}</div>
+ $("#sheetRoot").innerHTML=`<div class="sheet ${kind}" role="dialog" aria-modal="true" aria-label="${esc(String(title).replace(/<[^>]*>/g,""))}"><button class="sheet-close" aria-label="إغلاق" onclick="closeSheet()">✕</button><h3>${title}</h3><div>${body}</div>
   <button class="btn ${kind==="bad"?"":"gold"}" id="sheetBtn">${btnLabel}</button>${kind==="good"||kind==="bad"?"":'<button class="btn ghost" id="sheetCancel">إلغاء</button>'}</div>`;
  $("#sheetBtn").onclick=onBtn;const _sc=$("#sheetCancel");if(_sc)_sc.onclick=()=>closeSheet();
  setBackgroundInert(true);
@@ -1870,11 +1870,8 @@ function library(){
  const head=`<div class="page-head"><div><h1>المكتبة</h1>
   <p class="meta">الكتاب الوافي أولًا، ثم الدروس المعمقة والخرائط واللوحات ببحث واحد.</p></div>${brandMark()}</div>`;
  if(typeof BOOK==="undefined"){
-  $("#app").innerHTML=head+`<section class="card" id="libraryBook" role="status"><h2>الكتاب الوافي</h2><p class="meta">جارٍ تحميل نص الكتاب…</p></section>`+searchHtml;
-  updateLibraryStatus();
-  loadScriptOnce("book-data.js",ok=>{if(view!=="library")return;
-   if(ok){library();if(pendingRoute&&(pendingRoute.sub||pendingRoute.unit))applyRoute(pendingRoute);}
-   else lazyFail("الكتاب","library()")});return;}
+  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2><p class="reading">9 أقسام و509 فصول و594 صفحة مصورة. يُحمّل نص الكتاب عند فتحه فقط، لا عند دخول المكتبة.</p><div class="row"><button class="btn primary-cta" onclick="loadBook()">افتح الكتاب</button><button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div></section>`+searchHtml;
+  updateLibraryStatus();return;}
  const chapters=BOOK.reduce((n,p)=>n+p.chapters.length,0);
  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2>
    <p class="reading">نص الكتاب مقسم إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف. و594 صفحة مصورة بعارض داخلي دون PDF خارجي.</p>
@@ -1941,6 +1938,7 @@ function openPart(pi){pushNav("part",()=>show("library"));
     <span class="grow"><span class="card-title">${esc(c.t)}</span></span><span aria-hidden="true">‹</span></button>`).join("")}</div>`;
  window.scrollTo(0,0);focusHeading();
 }
+function loadBook(){loadScriptOnce("book-data.js",ok=>{if(view!=="library")return;if(ok)library();else lazyFail("الكتاب","library()")});}
 function openChapter(pi,ci){if(typeof BOOK==="undefined"){loadScriptOnce("book-data.js",ok=>ok?openChapter(pi,ci):lazyFail("الكتاب","library()"));return;}pushNav("chapter",()=>openPart(pi));
  const p=BOOK[pi],c=p.chapters[ci];
  state.bookPos=[pi,ci];state.bookRead[pi+"-"+ci]=true;save();

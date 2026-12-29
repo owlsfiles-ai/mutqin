@@ -30,7 +30,7 @@ self.addEventListener('fetch',e=>{
      /\/(app\.js|data\.js|tv-remote\.js|index\.html|style\.css|platforms\.css|manifest\.webmanifest)$/.test(u.pathname)){
     const cached=caches.match(e.request,{ignoreSearch:true});
     const net=fetch(e.request).then(r=>{putBounded(e.request,r.clone()).catch(()=>{});return r;});
-    e.respondWith(Promise.race([net,new Promise(res=>setTimeout(()=>res(null),2500))])
+    e.respondWith(Promise.race([net,new Promise(res=>setTimeout(()=>res(null),500))])
       .then(r=>r||cached.then(c=>c||net))
       .catch(()=>cached.then(c=>c||caches.match('./index.html'))));
     return;}

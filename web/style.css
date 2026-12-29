@@ -506,3 +506,6 @@ h1:focus,h2:focus,h3:focus,[tabindex='-1']:focus{outline:none;box-shadow:none}
 .site-footer a,.section-links a{min-height:48px;display:inline-flex;align-items:center;padding-block:12px}
 .hud-pill,.timer-btn{min-height:48px}
 .btn.gold:focus-visible{outline:3px solid #1a1206;outline-offset:2px;box-shadow:0 0 0 5px var(--surface,#fff)}
+
+.sheet-close{position:sticky;top:0;float:left;width:48px;height:48px;border-radius:12px;font-size:20px;background:var(--surface,#fff);color:inherit;border:1px solid var(--border,#888);cursor:pointer;z-index:2}
+@media(max-width:420px){.row .btn{flex:1 1 100%}}
