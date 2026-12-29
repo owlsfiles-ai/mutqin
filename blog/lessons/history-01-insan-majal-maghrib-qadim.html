@@ -64,6 +64,10 @@ header.site :focus-visible{outline:3px solid #f5f0e6;outline-offset:2px;box-shad
 summary{cursor:pointer}summary::after{content:'▾';margin-inline-start:.4rem}
 details[open]>summary::after{content:'▴'}
 :root{color-scheme:light dark}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+.card{position:relative}.card h3 a::after{content:'';position:absolute;inset:0}
+article>p,article>ul,article>ol{max-width:75ch}
+footer.site a{display:inline-block;padding:.45rem .2rem;min-height:44px}
+@media(max-width:640px){nav.main a{padding:.3rem .65rem;font-size:.95rem}}
 </style></head><body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site"><div class="wrap"><div class="brand"><img src="../assets/logo-144.png" width="72" height="72" alt="شعار مُتقِن والوافي">
 <div><p class="t"><a href="../index.html">مُتقِن والوافي</a></p><p>لمباراة التعليم بالمغرب — مشروع مستقل، ليس جهة حكومية</p></div></div>
@@ -143,12 +147,12 @@ details[open]>summary::after{content:'▴'}
 <h2 class="mw-h2">حمّل واكمل من المصدر</h2>
 <div class="mw-grid">
 <article class="mw-card"><h3 class="mw-name">مُتقِن على GitHub</h3><p class="mw-desc">نسخة مُتقِن المفتوحة: أقسام مستقلة، دروس معمقة، خرائط تفاعلية، ومحاكاة شفوي.</p><div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener">فتح مستودع مُتقِن</a></div></article>
-<article class="mw-card"><h3 class="mw-name">كتاب الوافي على GitHub</h3><p class="mw-desc">الكتاب المرافق وورد عربي من اليمين لليسار بأقسام مستقلة، ومنه صيغ هذا الدرس.</p><div class="mw-actions"><a class="mw-btn mw-btn-gold" href="https://github.com/owlsfiles-ai/mutqin/tree/main/book" target="_blank" rel="noopener">فتح مجلد كتاب الوافي</a></div></article>
+<article class="mw-card"><h3 class="mw-name">كتاب الوافي على GitHub</h3><p class="mw-desc">الكتاب المرافق وورد عربي من اليمين لليسار بأقسام مستقلة، ومنه صيغ هذا الدرس.</p><div class="mw-actions"><a class="mw-btn mw-btn-gold" href="https://owlsfiles-ai.github.io/mutqin/blog/platforms-download.html" target="_blank" rel="noopener">فتح مجلد كتاب الوافي</a></div></article>
 </div>
 
 <p class="mw-src"><strong>المصدر والتوثيق:</strong> صياغة أصلية من قسم التاريخ في كتاب «الوافي» المرافق لمُتقِن (الدرس الأول: الإنسان والمجال في المغرب قبل التاريخ وفي العصور القديمة)، دون نقل حرفي. للاستزادة والتحقق: أعمال المؤرخين المغاربة في التاريخ القديم، ووثائق الأرشيف المغربي والمكتبة الوطنية، وتوصيف المباراة الصادر عن وزارة التربية الوطنية (<a href="https://men.gov.ma" target="_blank" rel="noopener noreferrer">men.gov.ma<span class="sr"> (يفتح في نافذة جديدة)</span></a>) لتحديد المجالات المستهدفة في دورتك.</p>
 <p class="mw-src">تطبيق ومدونة مستقلان لا يمثلان أي جهة حكومية. المصادر الرسمية للمباراة: <a href="https://men.gov.ma" target="_blank" rel="noopener noreferrer">men.gov.ma<span class="sr"> (يفتح في نافذة جديدة)</span></a> · <a href="https://wolouj.men.gov.ma" target="_blank" rel="noopener noreferrer">wolouj.men.gov.ma<span class="sr"> (يفتح في نافذة جديدة)</span></a> · <a href="https://emploi-public.ma" target="_blank" rel="noopener noreferrer">emploi-public.ma<span class="sr"> (يفتح في نافذة جديدة)</span></a> — تحقق دائمًا من بلاغ دورتك وتوصيفها قبل المراجعة النهائية.</p>
-<div class="mw-actions"><a class="mw-btn mw-btn-main" href="https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.4">تحميل مُتقِن من GitHub</a></div></div><nav class="prevnext" aria-label="التنقل بين الدروس"><a href="history-02-maghrib-islami.html">الدرس التالي: الدرس الثاني في التاريخ: المغرب والغرب الإسلامي من الفتح إلى المرابطين ←</a></nav></article></main>
+<div class="mw-actions"><a class="mw-btn mw-btn-main" href="../platforms-download.html">تحميل مُتقِن من GitHub</a></div></div><nav class="prevnext" aria-label="التنقل بين الدروس"><a href="history-02-maghrib-islami.html">الدرس التالي: الدرس الثاني في التاريخ: المغرب والغرب الإسلامي من الفتح إلى المرابطين ←</a></nav></article></main>
 <footer class="site"><div class="wrap"><p><strong>مُتقِن والوافي</strong> — دروس وتدريب لمباراة التعليم، وكتاب الوافي.</p>
 <p><a href="../about.html">من نحن</a> · <a href="../contact.html">اتصل بنا</a> · <a href="../privacy.html">سياسة الخصوصية</a> · <a href="../terms.html">سياسات الاستخدام</a> · <a href="../disclaimer-official-sources.html">المصادر الرسمية</a></p>
 <p>المصدر الرسمي هو المرجع دائمًا عند أي تعارض. آخر تحديث: <time datetime="2026-12-29">2026-12-29</time>.</p></div></footer><script>
@@ -164,5 +168,18 @@ var s=document.getElementById('q');if(s){var norm=function(x){return x.replace(/
 var cards=[].slice.call(document.querySelectorAll('[data-title]')),cnt=document.getElementById('qcount');
 s.addEventListener('input',function(){var q=norm(s.value.trim()),n=0;
 cards.forEach(function(c){var show=!q||norm(c.dataset.title).includes(q);c.style.display=show?'':'none';if(show)n++;});
-if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}})();
+if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}
+function feedback(b,msg){var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old;},2200);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-copy');
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){feedback(b,'تم النسخ ✓');},function(){feedback(b,v);});
+else feedback(b,v);});});
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-share');
+if(navigator.share)navigator.share({url:v}).catch(function(){});
+else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){feedback(b,'نُسخ الرابط ✓');});});});
+document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
+document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
+var open=b.getAttribute('data-expand')==='open';
+document.querySelectorAll('details').forEach(function(d){d.open=open;});});});})();
 </script></body></html>

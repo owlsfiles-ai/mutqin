@@ -50,6 +50,18 @@ def clean(body,root,title=''):
     for dom in ('wolouj.men.gov.ma','emploi-public.ma','men.gov.ma'):
         body=re.sub(r'(?<![\w/".-])'+re.escape(dom)+r'(?![\w.-])',
             f'<a href="https://{dom}" target="_blank" rel="noopener noreferrer">{dom}<span class="sr"> (يفتح في نافذة جديدة)</span></a>',body)
+    # Buttons must do what their name says (rebel-user audit 2026-12-29).
+    body=body.replace('https://github.com/owlsfiles-ai/mutqin/tree/main/web',root+'../web/')
+    body=body.replace('github.com/owlsfiles-ai/mutqin/tree/main/web','owlsfiles-ai.github.io/mutqin/web/')
+    body=body.replace('github.com/owlsfiles-ai/mutqin/tree/main/book','owlsfiles-ai.github.io/mutqin/blog/platforms-download.html')
+    body=re.sub(r'data-(copy|share)="(?:\.\./)+web/"',r'data-\1="https://owlsfiles-ai.github.io/mutqin/web/"',body)
+    body=body.replace('https://github.com/owlsfiles-ai/mutqin/tree/main/book',
+        'https://github.com/owlsfiles-ai/mutqin/raw/main/book/alwafi-book.docx')
+    body=re.sub(r'href="https://github\.com/owlsfiles-ai/mutqin/releases/tag/[^"]*"',
+        f'href="{root}platforms-download.html"',body)
+    body=body.replace('نسخة المتجر قيد مراجعة Google Play','نسخة Google Play غير متاحة حاليًا؛ التحميل المباشر هو الطريق الرسمي الوحيد الآن')
+    # Drop source button scripts (some are dead, some bind one button); shell JS handles all.
+    body=re.sub(r'<script>(?:(?!</script>).)*(?:data-copy|data-share|data-expand|data-print)(?:(?!</script>).)*</script>','',body,flags=re.S)
     return body
 CSS="""
 :root{--bg:#f7f1e3;--surface:#fffdf7;--ink:#14232e;--muted:#4c5b52;--emerald:#0b6e5d;--deep:#0f2b3d;--copper:#9a742f;--copper2:#7d5a14;--line:#d8c9a3;--wash:#efe3c8}
@@ -100,6 +112,10 @@ header.site :focus-visible{outline:3px solid #f5f0e6;outline-offset:2px;box-shad
 summary{cursor:pointer}summary::after{content:'▾';margin-inline-start:.4rem}
 details[open]>summary::after{content:'▴'}
 :root{color-scheme:light dark}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+.card{position:relative}.card h3 a::after{content:'';position:absolute;inset:0}
+article>p,article>ul,article>ol{max-width:75ch}
+footer.site a{display:inline-block;padding:.45rem .2rem;min-height:44px}
+@media(max-width:640px){nav.main a{padding:.3rem .65rem;font-size:.95rem}}
 """
 JS="""
 (function(){var k='mw-theme',b=document.getElementById('themeBtn'),order=['auto','light','dark'],names={auto:'تلقائي',light:'نهاري',dark:'ليلي'};
@@ -114,7 +130,20 @@ var s=document.getElementById('q');if(s){var norm=function(x){return x.replace(/
 var cards=[].slice.call(document.querySelectorAll('[data-title]')),cnt=document.getElementById('qcount');
 s.addEventListener('input',function(){var q=norm(s.value.trim()),n=0;
 cards.forEach(function(c){var show=!q||norm(c.dataset.title).includes(q);c.style.display=show?'':'none';if(show)n++;});
-if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}})();
+if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}
+function feedback(b,msg){var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old;},2200);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-copy');
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){feedback(b,'تم النسخ ✓');},function(){feedback(b,v);});
+else feedback(b,v);});});
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-share');
+if(navigator.share)navigator.share({url:v}).catch(function(){});
+else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){feedback(b,'نُسخ الرابط ✓');});});});
+document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
+document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
+var open=b.getAttribute('data-expand')==='open';
+document.querySelectorAll('details').forEach(function(d){d.open=open;});});});})();
 """
 def page(title,desc,body,root='',slug='index',crumb=''):
     def cur(s): return ' aria-current="page"' if slug==s else ''
@@ -183,11 +212,11 @@ for fn,slug,fallback,fdesc in PAGES:
 for slug,name in HUBS:
     f=SRC/'hubs'/(slug+'.html');t=f.read_text(encoding='utf-8',errors='ignore') if f.exists() else ''
     rel=[l for l in lessons if slug.split('-')[0] in l[0] or (slug=='interview' and 'oral' in l[0]) or (slug=='education-sciences' and 'education' in l[0]) or (slug=='geography' and ('geography' in l[0] or 'didactics' in l[0]))]
-    cards=''.join(f'<div class="card" data-title="{html.escape(ti)}"><h3><a href="../lessons/{s}.html">{html.escape(ti)}</a></h3><p>{html.escape(d)}</p></div>' for s,ti,d in rel)
-    body=f'<article><h1 class="page">قسم {name}</h1>'+clean(t,'../')+f'<h2>دروس القسم ({len(rel)})</h2><div class="grid">{cards}</div></article>'
+    cards=''.join(f'<div class="card" data-title="{html.escape(ti+" "+d)}"><h3><a href="../lessons/{s}.html">{html.escape(ti)}</a></h3><p>{html.escape(d)}</p></div>' for s,ti,d in rel)
+    body=f'<article><h1 class="page">قسم {name}</h1>'+clean(t,'../')+f'<h2>دروس القسم ({len(rel)})</h2><label for="q">ابحث في دروس القسم</label><input class="search" id="q" type="search" placeholder="ابحث عن درس…" autocomplete="off"><p class="count" id="qcount" role="status" aria-live="polite"></p><div class="grid">{cards}</div></article>'
     urls.append(write(f'hubs/{slug}.html',page('قسم '+name,f'دروس {name} لمباراة التعليم في مدونة مُتقِن والوافي.',body,'../','hubs/'+slug)))
 hubcards=''.join(f'<div class="card"><h3><a href="hubs/{s}.html">{n}</a></h3><p>دروس وبطاقات وتدريب مصحح.</p></div>' for s,n in HUBS)
-lcards=''.join(f'<div class="card" data-title="{html.escape(ti)}"><h3><a href="lessons/{s}.html">{html.escape(ti)}</a></h3><p>{html.escape(d)}</p></div>' for s,ti,d in lessons)
+lcards=''.join(f'<div class="card" data-title="{html.escape(ti+" "+d)}"><h3><a href="lessons/{s}.html">{html.escape(ti)}</a></h3><p>{html.escape(d)}</p></div>' for s,ti,d in lessons)
 home=f"""<article><h1 class="page">مُتقِن لمباراة التعليم وكتاب الوافي</h1>
 <p>دروس الأقسام الخمسة ببطاقات وتدريب مصحح، ونسخ التطبيق للهاتف والحاسوب والويب، وكتاب الوافي.</p>
 <p><a class="cta" href="../web/">افتح نسخة الويب</a> <a class="cta" href="platforms-download.html">التحميل والمنصات</a> <a class="cta" href="mutqin-wafi-intro.html">تعريف بالمشروع</a></p>

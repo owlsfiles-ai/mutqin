@@ -64,6 +64,10 @@ header.site :focus-visible{outline:3px solid #f5f0e6;outline-offset:2px;box-shad
 summary{cursor:pointer}summary::after{content:'▾';margin-inline-start:.4rem}
 details[open]>summary::after{content:'▴'}
 :root{color-scheme:light dark}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+.card{position:relative}.card h3 a::after{content:'';position:absolute;inset:0}
+article>p,article>ul,article>ol{max-width:75ch}
+footer.site a{display:inline-block;padding:.45rem .2rem;min-height:44px}
+@media(max-width:640px){nav.main a{padding:.3rem .65rem;font-size:.95rem}}
 </style></head><body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site"><div class="wrap"><div class="brand"><img src="assets/logo-144.png" width="72" height="72" alt="شعار مُتقِن والوافي">
 <div><p class="t"><a href="index.html">مُتقِن والوافي</a></p><p>لمباراة التعليم بالمغرب — مشروع مستقل، ليس جهة حكومية</p></div></div>
@@ -183,29 +187,7 @@ details[open]>summary::after{content:'▴'}
 <span class="mw-sr" role="status" aria-live="polite" data-live></span>
 </div>
 
-<script>
-(function(){var root=document.currentScript.closest('.mw');if(!root)return;
-var live=root.querySelector('[data-live]');
-function say(t){if(live){live.textContent='';setTimeout(function(){live.textContent=t},30)}}
-root.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
-var t=b.getAttribute('data-copy');
-function ok(){var o=b.textContent;b.textContent='تم النسخ \u2713';say('نُسخ إلى الحافظة.');setTimeout(function(){b.textContent=o},2200)}
-function fail(){say('تعذر النسخ التلقائي، انسخ يدويًا: '+t)}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fail)}
-else{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');document.body.appendChild(ta);ta.select();
-try{document.execCommand('copy')?ok():fail()}catch(e){fail()}ta.remove()}})});
-root.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
-var u=b.getAttribute('data-share');
-if(navigator.share){navigator.share({title:document.title,url:u}).then(function(){say('فُتحت قائمة المشاركة.')}).catch(function(){})}
-else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){say('نُسخ رابط الصفحة للمشاركة.')},function(){say('انسخ رابط الصفحة يدويًا: '+u)})}
-else{say('انسخ رابط الصفحة يدويًا: '+u)}})});
-root.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})});
-root.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
-var open=b.getAttribute('data-expand')==='open';
-root.querySelectorAll('details.mw-details').forEach(function(d){d.open=open});
-say(open?'فُتحت كل البطاقات التفصيلية.':'طُويت كل البطاقات التفصيلية.')})});
-})();
-</script>
+
 </article></main>
 <footer class="site"><div class="wrap"><p><strong>مُتقِن والوافي</strong> — دروس وتدريب لمباراة التعليم، وكتاب الوافي.</p>
 <p><a href="about.html">من نحن</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">سياسات الاستخدام</a> · <a href="disclaimer-official-sources.html">المصادر الرسمية</a></p>
@@ -222,5 +204,18 @@ var s=document.getElementById('q');if(s){var norm=function(x){return x.replace(/
 var cards=[].slice.call(document.querySelectorAll('[data-title]')),cnt=document.getElementById('qcount');
 s.addEventListener('input',function(){var q=norm(s.value.trim()),n=0;
 cards.forEach(function(c){var show=!q||norm(c.dataset.title).includes(q);c.style.display=show?'':'none';if(show)n++;});
-if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}})();
+if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}
+function feedback(b,msg){var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old;},2200);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-copy');
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){feedback(b,'تم النسخ ✓');},function(){feedback(b,v);});
+else feedback(b,v);});});
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-share');
+if(navigator.share)navigator.share({url:v}).catch(function(){});
+else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){feedback(b,'نُسخ الرابط ✓');});});});
+document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
+document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
+var open=b.getAttribute('data-expand')==='open';
+document.querySelectorAll('details').forEach(function(d){d.open=open;});});});})();
 </script></body></html>

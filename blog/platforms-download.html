@@ -64,6 +64,10 @@ header.site :focus-visible{outline:3px solid #f5f0e6;outline-offset:2px;box-shad
 summary{cursor:pointer}summary::after{content:'▾';margin-inline-start:.4rem}
 details[open]>summary::after{content:'▴'}
 :root{color-scheme:light dark}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+.card{position:relative}.card h3 a::after{content:'';position:absolute;inset:0}
+article>p,article>ul,article>ol{max-width:75ch}
+footer.site a{display:inline-block;padding:.45rem .2rem;min-height:44px}
+@media(max-width:640px){nav.main a{padding:.3rem .65rem;font-size:.95rem}}
 </style></head><body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site"><div class="wrap"><div class="brand"><img src="assets/logo-144.png" width="72" height="72" alt="شعار مُتقِن والوافي">
 <div><p class="t"><a href="index.html">مُتقِن والوافي</a></p><p>لمباراة التعليم بالمغرب — مشروع مستقل، ليس جهة حكومية</p></div></div>
@@ -108,14 +112,14 @@ details[open]>summary::after{content:'▴'}
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20.39 4.77 5.07 5.07 0 0 0 19.9 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.1 1 5.1 1A5.07 5.07 0 0 0 4.6 4.77 5.44 5.44 0 0 0 3.5 8.9c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span><h3 class="pf-name" dir="auto" id="pf-card-1-title">mutqin — GitHub مفتوح المصدر</h3><span class="pf-status"><span aria-hidden="true">📌</span> مثبّتة على رأس القائمة</span><span class="pf-status" dir="ltr">GPL-3.0</span></div>
 <p class="pf-desc">النسخة الكاملة بلا بوابات نقاط، حتى لا ينفد الرصيد فيُقفل التعلم. الشيفرة وكتاب الوافي وقالب هذه المدونة كلها هناك.</p>
 <ol class="pf-steps"><li>افتح المستودع.</li><li>انسخ أمر الاستنساخ أو حمّل ZIP من زر Code.</li><li>افتح مجلد <span dir="ltr">web/index.html</span> في المتصفح.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer" aria-label="المستودع على GitHub — النسخة مفتوحة المصدر الكاملة (يفتح في نافذة جديدة)">المستودع على GitHub<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pf-btn pf-btn-ghost" aria-describedby="pf-copy-status" data-clone="git clone https://github.com/owlsfiles-ai/mutqin.git">نسخ الاستنساخ</button><span class="pf-sr-only" id="pf-copy-status" role="status" aria-live="polite"></span><a class="pf-btn pf-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/book" target="_blank" rel="noopener noreferrer">كتاب الوافي<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin" target="_blank" rel="noopener noreferrer" aria-label="المستودع على GitHub — النسخة مفتوحة المصدر الكاملة (يفتح في نافذة جديدة)">المستودع على GitHub<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><button type="button" class="pf-btn pf-btn-ghost" aria-describedby="pf-copy-status" data-clone="git clone https://github.com/owlsfiles-ai/mutqin.git">نسخ الاستنساخ</button><span class="pf-sr-only" id="pf-copy-status" role="status" aria-live="polite"></span><a class="pf-btn pf-btn-ghost" href="https://owlsfiles-ai.github.io/mutqin/blog/platforms-download.html" target="_blank" rel="noopener noreferrer">كتاب الوافي<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-2-title">
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3 class="pf-name" id="pf-card-2-title">أندرويد</h3><span class="pf-status">APK موقّع جاهز</span></div>
-<p class="pf-desc">APK موقّع توقيع إصدار حقيقيًا جاهز للتحميل المباشر، ونسخة المتجر قيد مراجعة Google Play.</p>
+<p class="pf-desc">APK موقّع توقيع إصدار حقيقيًا جاهز للتحميل المباشر، ونسخة Google Play غير متاحة حاليًا؛ التحميل المباشر هو الطريق الرسمي الوحيد الآن.</p>
 <ol class="pf-steps"><li>افتح نسخة الويب من مستودع GitHub في Chrome.</li><li>من قائمة المتصفح: «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>تعمل دون إنترنت بعد أول فتح.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4.apk">تحميل APK</a><a class="pf-btn pf-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">نسخة الويب للهاتف<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4.apk">تحميل APK</a><a class="pf-btn pf-btn-ghost" href="../web/" target="_blank" rel="noopener noreferrer">نسخة الويب للهاتف<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-3-title">
@@ -136,35 +140,35 @@ details[open]>summary::after{content:'▴'}
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3 class="pf-name" id="pf-card-5-title">ماك</h3><span class="pf-status pf-status-wait">نسخة الويب الآن</span></div>
 <p class="pf-desc">لا حزمة DMG جديدة بعد، لأن تجميعها يتطلب جهاز ماك. نسخة الويب كاملة المحتوى وتعمل في Safari وChrome.</p>
 <ol class="pf-steps"><li>افتح نسخة الويب من مستودع GitHub.</li><li>في Safari: ملف ← إضافة إلى Dock، أو احفظها مفضلة.</li><li>تعمل دون إنترنت بعد أول فتح.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">نسخة الويب للماك<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="../web/" target="_blank" rel="noopener noreferrer">نسخة الويب للماك<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-6-title">
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3 class="pf-name" dir="auto" id="pf-card-6-title">iOS وiPad</h3><span class="pf-status">PWA فورية</span></div>
 <p class="pf-desc">تثبيت فوري بلا متجر. النسخة الأصلية IPA تتطلب Mac وXcode وحساب Apple Developer، ولم تُجمّع بعد.</p>
 <ol class="pf-steps"><li>افتح نسخة الويب في Safari.</li><li>زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li><li>على iPad تتسع الواجهة لعمودين تلقائيًا.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">نسخة الويب لآيفون وآيباد<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><a class="pf-btn pf-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/mutqin-ios-capacitor" target="_blank" rel="noopener noreferrer">مشروع Capacitor<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="../web/" target="_blank" rel="noopener noreferrer">نسخة الويب لآيفون وآيباد<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><a class="pf-btn pf-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/mutqin-ios-capacitor" target="_blank" rel="noopener noreferrer">مشروع Capacitor<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-7-title">
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3 class="pf-name" id="pf-card-7-title">تابلت</h3><span class="pf-status">واجهة موسّعة</span></div>
 <p class="pf-desc">أندرويد أو iPad: واجهة بعمودين أو ثلاثة وخط أكبر تلقائيًا حسب عرض الشاشة.</p>
 <ol class="pf-steps"><li>افتح نسخة الويب في متصفح التابلت.</li><li>ثبّتها على الشاشة الرئيسية من قائمة المتصفح أو المشاركة.</li><li>أدر الجهاز أفقيًا لأوسع واجهة.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">نسخة الويب للتابلت<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="../web/" target="_blank" rel="noopener noreferrer">نسخة الويب للتابلت<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-8-title">
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></span><h3 class="pf-name" id="pf-card-8-title">تلفاز</h3><span class="pf-status">ريموت D-pad</span></div>
 <p class="pf-desc">واجهة «10 أقدام» بخط كبير جدًا وتنقل بالريموت، وإعدادات Android TV وSamsung Tizen وLG webOS جاهزة في المستودع.</p>
 <ol class="pf-steps"><li>أي تلفاز بمتصفح: افتح نسخة الويب مباشرة.</li><li>تنقّل بأسهم الريموت وزر التأكيد.</li><li>للتثبيت الأصلي: ملفات الإعداد في مجلد mutqin-tv.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/mutqin-tv" target="_blank" rel="noopener noreferrer">إعدادات التلفاز<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><a class="pf-btn pf-btn-ghost" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">نسخة الويب<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/mutqin-tv" target="_blank" rel="noopener noreferrer">إعدادات التلفاز<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a><a class="pf-btn pf-btn-ghost" href="../web/" target="_blank" rel="noopener noreferrer">نسخة الويب<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 <article class="pf-card" aria-labelledby="pf-card-9-title">
 <div class="pf-head"><span class="pf-ic-wrap"><svg class="pf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h3 class="pf-name" dir="auto" id="pf-card-9-title">ويب / PWA</h3><span class="pf-status">مجاني</span></div>
 <p class="pf-desc">النسخة الجامعة لكل جهاز بمتصفح: هاتف وتابلت وحاسوب وتلفاز، بلا بوابات نقاط، وتعمل دون إنترنت بعد أول فتح.</p>
 <ol class="pf-steps"><li>افتح مجلد web في المستودع أو حمّل ZIP.</li><li>افتح <span dir="ltr">index.html</span> أو انشر المجلد على أي استضافة.</li><li>ثبّتها من متصفحك على الشاشة الرئيسية.</li></ol>
-<div class="pf-actions"><a class="pf-btn pf-btn-main" href="https://github.com/owlsfiles-ai/mutqin/tree/main/web" target="_blank" rel="noopener noreferrer">مجلد نسخة الويب<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
+<div class="pf-actions"><a class="pf-btn pf-btn-main" href="../web/" target="_blank" rel="noopener noreferrer">مجلد نسخة الويب<span class="pf-sr-only"> (يفتح في نافذة جديدة)</span></a></div>
 </article>
 
 </div>
@@ -201,5 +205,18 @@ var s=document.getElementById('q');if(s){var norm=function(x){return x.replace(/
 var cards=[].slice.call(document.querySelectorAll('[data-title]')),cnt=document.getElementById('qcount');
 s.addEventListener('input',function(){var q=norm(s.value.trim()),n=0;
 cards.forEach(function(c){var show=!q||norm(c.dataset.title).includes(q);c.style.display=show?'':'none';if(show)n++;});
-if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}})();
+if(cnt)cnt.textContent=q?(n?('وُجد '+n+' درسًا'):'لا درس يطابق بحثك؛ جرّب كلمة أخرى'):'';});}
+function feedback(b,msg){var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old;},2200);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-copy');
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){feedback(b,'تم النسخ ✓');},function(){feedback(b,v);});
+else feedback(b,v);});});
+document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+var v=b.getAttribute('data-share');
+if(navigator.share)navigator.share({url:v}).catch(function(){});
+else if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){feedback(b,'نُسخ الرابط ✓');});});});
+document.querySelectorAll('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print();});});
+document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){
+var open=b.getAttribute('data-expand')==='open';
+document.querySelectorAll('details').forEach(function(d){d.open=open;});});});})();
 </script></body></html>
