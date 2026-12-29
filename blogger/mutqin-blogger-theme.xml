@@ -358,6 +358,10 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
   .post-body>p,.post-body>ul,.post-body>ol,.post-body>blockquote{max-width:none}
 }
 ]]></b:skin>
+<b:template-skin><![CDATA[
+body#layout .section{margin:10px;padding:10px}
+body#layout .widget{margin:6px 0}
+]]></b:template-skin>
 </head>
 <body>
 <div id='progress' aria-hidden='true'></div>
@@ -457,8 +461,20 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
         <div class='post'><p>عذرًا، الصفحة المطلوبة غير موجودة. ابحث في المدونة أو ادخل أحد الأقسام:</p>
         <p><a href='/search/label/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE'>التاريخ</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D8%A9'>المواطنة</a> · <a href='/search/label/%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A7'>الجغرافيا وديداكتيكها</a> · <a href='/search/label/%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9'>علوم التربية</a> · <a href='/search/label/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9'>المقابلة</a></p></div>
       </b:if>
-      <b:section class='main' id='main' maxwidgets='1' name='Main' showaddelement='false'>
+      <b:section class='main' id='main' maxwidgets='1' name='Main' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>false</b:widget-setting>
+            <b:widget-setting name='showAuthor'>true</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showLocation'>false</b:widget-setting>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            <b:widget-setting name='showReactions'>false</b:widget-setting>
+          </b:widget-settings>
           <b:includable id='main' var='this'>
             <b:if cond='data:navMessage'>
               <div class='status-msg' role='status'><data:navMessage/></div>
@@ -530,9 +546,16 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
         <a class='btn alt' href='https://github.com/owlsfiles-ai/mutqin/tree/main/book' rel='noopener noreferrer' target='_blank'>مجلد كتاب الوافي (Word)<span class='sr-only'> (يفتح في نافذة جديدة)</span></a>
       </div>
 
-      <b:section id='sidebar' maxwidgets='3' showaddelement='false'>
-        <b:widget id='Label1' locked='true' title='الأقسام والأوسمة' type='Label' version='1'>
-          <b:includable id='main'>
+      <b:section class='sidebar' id='sidebar' maxwidgets='3' name='Sidebar' preferred='yes' showaddelement='no'>
+        <b:widget id='Label1' locked='true' title='الأقسام والأوسمة' type='Label' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='display'>LIST</b:widget-setting>
+            <b:widget-setting name='selectedLabelsList'/>
+            <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
+            <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
             <div class='widget'>
               <h2><data:title/></h2>
               <ul>
@@ -544,21 +567,38 @@ header.hero :focus-visible,.topbar :focus-visible,footer :focus-visible,.downloa
           </b:includable>
         </b:widget>
 
-        <b:widget id='PopularPosts1' locked='true' title='الأكثر قراءة' type='PopularPosts' version='1'>
-          <b:includable id='main'>
+        <b:widget id='PopularPosts1' locked='true' title='الأكثر قراءة' type='PopularPosts' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+            <b:widget-setting name='showSnippets'>false</b:widget-setting>
+            <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+            <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
             <div class='widget'>
               <h2><data:title/></h2>
               <ul>
                 <b:loop values='data:posts' var='post'>
-                  <li><a expr:href='data:post.href'><data:post.title/></a></li>
+                  <li><a expr:href='data:post.url.canonical'><data:post.title/></a></li>
                 </b:loop>
               </ul>
             </div>
           </b:includable>
         </b:widget>
 
-        <b:widget id='BlogArchive1' locked='true' title='الأرشيف' type='BlogArchive' version='1'>
-          <b:includable id='main'>
+        <b:widget id='BlogArchive1' locked='true' title='الأرشيف' type='BlogArchive' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='chronological'>false</b:widget-setting>
+            <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+            <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+            <b:widget-setting name='monthPattern'>MMMM</b:widget-setting>
+            <b:widget-setting name='showPosts'>false</b:widget-setting>
+            <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+            <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+            <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+            <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
             <div class='widget'>
               <h2><data:title/></h2>
               <b:include name='interval'/>
