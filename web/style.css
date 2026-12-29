@@ -475,3 +475,5 @@ body.reduce-motion #bookPageImg.flip-next,body.reduce-motion #bookPageImg.flip-p
 .map-card{content-visibility:auto;contain-intrinsic-size:auto 720px}
 
 .onb-cta{position:sticky;bottom:calc(84px + max(env(safe-area-inset-bottom),var(--sys-bottom)));z-index:5}
+
+html{background:#ffffff}html:has(body.dark){background:#000000}

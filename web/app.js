@@ -256,7 +256,7 @@ for(const[id,c]of Object.entries(state.srs)){
  if(!c.front||!c.back){c.front="ما المفهوم المفتاحي الذي يلخص هذا الدرس؟";c.back=c.back||id;}
  c.step=c.step||0;
 }
-function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#ffffff");
+function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.style.background=dark?"#000000":"#ffffff";document.body.style.background=dark?"#000000":"#ffffff";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#ffffff");
  document.body.classList.toggle("reduce-motion",!!state.reduceMotion);
  document.documentElement.style.setProperty("--read-size",(state.readSize||18)+"px");
  document.documentElement.style.setProperty("--ui-scale",String((state.readSize||18)/18));}
