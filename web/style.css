@@ -322,7 +322,7 @@ input.ask,select.ask{width:100%;padding:14px;border:2px solid var(--line);border
 .map-figure .plate-img{height:auto}
 .pinch-surface{touch-action:pan-y;position:relative;overflow:hidden}
 .pinch-surface.zoomed{touch-action:none}
-.pinch-target{transform-origin:center center;will-change:transform}
+.pinch-target{transform-origin:center center}
 .pinch-reset{position:absolute;inset-inline-end:10px;top:10px;z-index:5;background:rgba(10,10,10,.85);
  color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;
  font-weight:900;cursor:pointer;min-height:48px;opacity:0;pointer-events:none;visibility:hidden}
@@ -447,3 +447,31 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 body.reduce-motion #bookPageImg.flip-next,body.reduce-motion #bookPageImg.flip-prev{animation:none}
 
 #viewer.book-sheet-open .book-arrow,#viewer.book-sheet-open .book-sheet-fab{display:none!important}
+
+/* هاتف أولًا: بطل مضغوط لا تُقص أزراره تحت التنقل السفلي */
+@media(max-width:699px){
+ main{padding:14px 14px 8px}
+ .hero{padding:8px 4px 2px}
+ .hero .brand-seal{width:52px;height:52px;font-size:27px}
+ .hero h1{font-size:calc(27px*var(--ui-scale));margin:8px 0 4px}
+ .hero p{margin:6px 0}
+ .card{padding:15px}
+ #column{padding-bottom:24px}
+ #hud{gap:6px;padding-inline:10px}
+ .hud-pill{min-height:46px}
+}
+
+/* شريط علوي صف واحد على الهاتف وذيل صفحة غير مقصوص */
+@media(max-width:699px){
+ #hud{flex-wrap:nowrap}
+ .hud-pill .hud-label{display:none}
+ .hud-pill{flex:1 1 0;min-width:0}
+ #settingsPill{flex:0 0 52px}
+ body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom),var(--sys-bottom)))}
+}
+@media(min-width:1024px){body{padding-bottom:0}}
+
+/* بطاقات الخرائط خارج الشاشة لا تُرسم حتى تقترب */
+.map-card{content-visibility:auto;contain-intrinsic-size:auto 720px}
+
+.onb-cta{position:sticky;bottom:calc(84px + max(env(safe-area-inset-bottom),var(--sys-bottom)));z-index:5}

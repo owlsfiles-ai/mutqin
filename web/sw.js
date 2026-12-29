@@ -1,8 +1,8 @@
 /* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
    (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
-const C='mutqin-v7-20261229';
-const SHELL=['./','./index.html','./app.js?v=20261229f','./style.css?v=20261229f',
- './platforms.css?v=20261229f','./manifest.webmanifest','./data.js','./tv-remote.js',
+const C='mutqin-v8-20261229';
+const SHELL=['./','./index.html','./app.js?v=20261229g','./style.css?v=20261229g',
+ './platforms.css?v=20261229g','./manifest.webmanifest','./data.js','./tv-remote.js',
  './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
  './library/app-icon-192.png'];
 const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
@@ -28,9 +28,11 @@ self.addEventListener('fetch',e=>{
   if(u.origin!==location.origin)return;
   if(e.request.mode==='navigate'||
      /\/(app\.js|data\.js|tv-remote\.js|index\.html|style\.css|platforms\.css|manifest\.webmanifest)$/.test(u.pathname)){
-    e.respondWith(fetch(e.request).then(r=>putBounded(e.request,r))
-      .catch(()=>caches.match(e.request,{ignoreSearch:true})
-        .then(r=>r||caches.match('./index.html'))));
+    const cached=caches.match(e.request,{ignoreSearch:true});
+    const net=fetch(e.request).then(r=>{putBounded(e.request,r.clone()).catch(()=>{});return r;});
+    e.respondWith(Promise.race([net,new Promise(res=>setTimeout(()=>res(null),2500))])
+      .then(r=>r||cached.then(c=>c||net))
+      .catch(()=>cached.then(c=>c||caches.match('./index.html'))));
     return;}
   e.respondWith(caches.match(e.request).then(r=>{
     const net=fetch(e.request).then(n=>putBounded(e.request,n)).catch(()=>r);

@@ -700,8 +700,8 @@ function onboarding(){
    <p>تعلّم عن التاريخ والحضارة — بالقراءة تزدهر الحضارات</p>
    <p class="reading">رفيقك للاستعداد لمباراة التعليم في الاجتماعيات: تاريخ وجغرافيا ومواطنة وديداكتيك وعلوم تربية ومقابلة شفوية، في مسار واحد متدرج.</p></div>
    <div class="card"><p class="reading">هذا التطبيق لا يعدك بالنجاح، لكنه يؤهلك لتكون مستعدًا لاجتياز مباراة التعليم. نرجو لك توفيقًا ونجاحًا ميسرًا بتوفيق الله.</p>
-   <div id="onbQuiz"><button class="btn gold" onclick="onbQuick()">جرّب سؤالًا سريعًا </button></div>
-   <button class="btn" onclick="onbStep=1;onboarding()">تعرّف على التطبيق</button></div>`,
+   <div id="onbQuiz" class="onb-cta"><button class="btn gold" onclick="onbQuick()">جرّب سؤالًا سريعًا </button></div>
+   <button class="btn" onclick="onbStep=1;onboarding()">تعرّف على التطبيق</button><button class="btn ghost" onclick="startApp()">تخطَّ وابدأ</button></div>`,
   `<div class="card"><h2 style="margin-top:0">كيف يعمل مُتقِن؟</h2>
    ${[["مساري","عقد قصيرة متدرجة تفتح بالإتقان، بهدف يومي وسلسلة أيام ومراجعة متباعدة."],["التدريب","تشخيص يرسم خريطة قوتك وضعفك، ومحاكيات بأوزان المباراة وتصحيح مفسر."],["الكتاب","الكتاب الوافي مقسمًا داخل التطبيق: اقرأ وابحث وضع علامات واستأنف من حيث توقفت."],["الخرائط","خرائط تفاعلية باختبار موقع، ولوحات تعليمية ودروس معمقة في المكتبة."],["الشفوي","وضعيات مهنية بمؤقتات رسمية وشبكة تقييم ذاتي من 80."]].map(([t,d])=>`<div class="axis-row"><span><b>${t}</b> — ${d}</span></div>`).join("")}
    <button class="btn" onclick="onbStep=2;onboarding()">التالي</button>
@@ -1766,9 +1766,12 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src;
- const done=ok=>{const q=_loadingScripts[src]||[];delete _loadingScripts[src];
-  if(ok)_loadedScripts[src]=1;q.forEach(f=>f(ok));};
+ const sc=document.createElement("script");sc.src=src;sc.async=true;
+ let settled=false;
+ const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
+  const q=_loadingScripts[src]||[];delete _loadingScripts[src];
+  if(ok)_loadedScripts[src]=1;else sc.remove();q.forEach(f=>f(ok));};
+ const timer=setTimeout(()=>done(false),12000);
  sc.onload=()=>done(true);sc.onerror=()=>done(false);
  document.body.appendChild(sc);}
 function lazyFail(what,retry){
@@ -1879,7 +1882,7 @@ function library(){
     <input id="bookPageInput" type="text" inputmode="numeric" placeholder="مثال: ٢٥٠" onkeydown="if(event.key==='Enter')openBookPage(parseArInt(this.value))"></label>
    <button class="btn gold" onclick="openBookPage(parseArInt(document.querySelector('#bookPageInput').value))">اذهب إلى الصفحة</button></div>
    <div class="tts-row"><button class="btn ghost" onclick="openBookPage(1)">من الصفحة الأولى</button>
-   <button class="btn ghost" onclick="exportBookWord()">حفظ أو فتح نسخة Word</button></div>
+   <button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (3.8MB)</button></div>
    <p class="meta">نسخة Word عربية كاملة من اليمين إلى اليسار، بأقسام مستقلة وفهرس عناوين وخرائط موثقة المصدر، دون PDF.</p></details>
    <p class="meta">طريقة الدراسة: اقرأ فصلًا، أجب عن أسئلته قبل قراءة التصحيح، اختم بمحاكاة مؤقتة، ثم أصلح أخطاءك بمراجعة متباعدة.</p></section>`
   +searchHtml;
@@ -2099,9 +2102,13 @@ function mapSearchInput(el){mapQuery=el.value;clearTimeout(_mapSearchTimer);
   const e=document.querySelector("#mapSearch");if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(_){}}},220);}
 function maps(){
  if(typeof MAPS==="undefined"){
-  $("#app").innerHTML=`<div class="result">${brandMark()}<h2 tabindex="-1">جارٍ فتح الخرائط…</h2><p class="meta">خرائط تفاعلية بمصادر مفتوحة الترخيص.</p></div>`;
-  loadScriptOnce("maps-data.js",ok=>{if(!ok)return lazyFail("الخرائط","maps()");
-   loadScriptOnce("maps-v3-data.js",ok3=>{
+  $("#app").innerHTML=`<div class="result">${brandMark()}<h2 tabindex="-1" role="status" aria-busy="true">جارٍ فتح الخرائط…</h2><p class="meta" id="mapsProgress" role="status">خرائط تفاعلية بمصادر مفتوحة الترخيص. تُحمّل بياناتها مرة واحدة…</p></div>`;
+  let _mapsDone=0,_mapsOk=true,_mapsOk3=false;
+  const _mapsStep=(good,is3)=>{if(is3)_mapsOk3=good;else _mapsOk=good;
+   if(++_mapsDone<2){const el=document.querySelector("#mapsProgress");
+    if(el)el.textContent="حُمّل جزء من بيانات الخرائط…";return;}
+   const ok=_mapsOk,ok3=_mapsOk3;
+   if(!ok)return lazyFail("الخرائط","maps()");
     if(typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"&&!MAPS._extraMerged){
      const ov={};if(ok3&&typeof MAP_OVERRIDES!=="undefined")MAP_OVERRIDES.forEach(o=>{
       if(o.partial){const t=MAPS.find(m=>m.id===o.id);
@@ -2113,7 +2120,10 @@ function maps(){
       else m.schematic=true;
       m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});
      MAPS.push(...EXTRA_MAPS);MAPS._extraMerged=true;}
-    maps();});});return;}
+    maps();};
+  loadScriptOnce("maps-data.js",ok=>_mapsStep(ok,false));
+  loadScriptOnce("maps-v3-data.js",ok=>_mapsStep(ok,true));
+  return;}
  const ms=(typeof MAPS!=="undefined")?MAPS:[];
  const shown=ms.map((m,i)=>({m,i})).filter(({m})=>searchMatch([m.title,m.desc,...m.regions.map(r=>r.name+" "+r.info)].join(" "),mapQuery));
  $("#app").innerHTML=`<div class="page-head"><div><h1>خرائط تفاعلية</h1>
@@ -2890,3 +2900,9 @@ _histReady=true;
  vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);upd();})();
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* تحميل مسبق هادئ لبيانات الخرائط عند الخمول فقط، لا ينافس البدء */
+if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.connection.saveData)){
+ const warm=()=>{if(typeof MAPS==="undefined"){loadScriptOnce("maps-data.js",()=>{});loadScriptOnce("maps-v3-data.js",()=>{});}};
+ if("requestIdleCallback" in window)requestIdleCallback(warm,{timeout:8000});
+ else setTimeout(warm,6000);}
