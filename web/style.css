@@ -483,3 +483,5 @@ html[data-theme=dark] .paper-specialty{color:#5fd3a5}html[data-theme=dark] .pape
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) .paper-specialty{color:#5fd3a5}html:not([data-theme=light]) .paper-didactics{color:#f0b269}html:not([data-theme=light]) .paper-education{color:#6fd3d3}}
 .opt.sel,.goal.sel,.filter-chip.sel{outline:2px solid currentColor;outline-offset:-2px}
 @media(forced-colors:active){.opt.sel,.goal.sel,.filter-chip.sel,.opt.right,.opt.wrong{outline:3px solid Highlight}}
+
+h1:focus,h2:focus,h3:focus,[tabindex='-1']:focus{outline:none;box-shadow:none}
