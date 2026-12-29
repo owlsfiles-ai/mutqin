@@ -345,9 +345,6 @@ body.dark .continue-card{background:var(--surface);color:var(--ink)}
 .map-ref summary{min-height:48px;display:flex;align-items:center}
 
 /* بطاقة إعلان بمكافأة اختيارية: أزرار متساوية وأهداف لمس ≥48px */
-.ad-card{margin-top:14px}
-.ad-card .settings-row .btn{min-height:48px}
-.ad-card>.btn{min-height:48px}
 .link-btn{background:none;border:none;padding:4px 2px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
 
 

@@ -31,7 +31,6 @@ const DEFAULT_STATE={xp:0,gems:0,hearts:5,done:{},diag:null,mistakes:{},srs:{},
  todayXp:0,todayDate:null,nodesToday:0,freezes:2,history:[],bookPage:null,
  mapSeen:{},mapScores:{},deepScores:{},awarded:{},theme:"light",readSize:18,voiceAuto:true,examDate:null,bookPos:null,bookmarks:[],bookRead:{},
  activity:{},reviewsToday:0,fixesToday:0,session:null,streakSaved:null,reminderTime:null,flagged:{},
- adReward:{date:null,count:0,lastAt:0,hideUntil:null,declines:0,credits:0,sessionsDone:0,bonusAt:0,bonusSecs:0},
  points:null,pointsLedger:[],trainDeduct:{},deductDay:{date:null,total:0},pointsDay:{date:null,correct:0,grantDate:null,streakDate:null,completion:0},openedContent:{},voiceRate:1,
  voiceInTests:true,voiceInLessons:true,vibration:true,reduceMotion:false};
 /* منقّح حالة شامل: يُطبق على الحفظ المحلي وعلى الاستيراد معًا.
@@ -181,22 +180,6 @@ function sanitizeState(v){
      id:typeof q.id==="string"?q.id.slice(0,50):undefined,
      doc:typeof q.doc==="string"?q.doc.slice(0,500):undefined})),
     i:Math.min(se.i||0,se.qs.length),answers:se.answers||[],seconds:se.seconds||0};}}
- if(v.adReward!==undefined){
-  const a=v.adReward;
-  if(!a||typeof a!=="object"||Array.isArray(a))return null;
-  const dateOk=x=>x===null||validDate(x);
-  const future=x=>(x??0)>Date.now()+864e5;
-  if(future(a.lastAt)||future(a.lastShowAt)||future(a.bonusAt))return null;
-  if(!dateOk(a.date??null)||!dateOk(a.hideUntil??null)||
-   !intIn(a.count??0,0,100)||!intIn(a.declines??0,0,100)||
-   !intIn(a.credits??0,0,100)||!intIn(a.sessionsDone??0,0,100000)||
-   !Number.isFinite(a.lastAt??0)||(a.lastAt??0)<0||
-   !Number.isFinite(a.bonusAt??0)||(a.bonusAt??0)<0||!Number.isFinite(a.lastShowAt??0)||(a.lastShowAt??0)<0||
-   !intIn(a.bonusSecs??0,0,180))return null;
-  clean.adReward={date:a.date??null,count:a.count??0,lastAt:a.lastAt??0,
-   hideUntil:a.hideUntil??null,declines:a.declines??0,
-   credits:a.credits??0,sessionsDone:a.sessionsDone??0,lastShowAt:a.lastShowAt??0,
-   bonusAt:a.bonusAt??0,bonusSecs:a.bonusSecs??0};}
  return clean;}
 let savedState=null;try{savedState=JSON.parse(localStorage.getItem("mubarati3")||"null");}catch(e){savedState=null;}
 /* عند التحميل: إن رُفضت الحالة كلها لحقل فاسد، ننقّح حقلًا حقلًا ونحتفظ بالسليم */
@@ -221,9 +204,6 @@ state.pointsDay=state.pointsDay||{date:null,correct:0,grantDate:null,streakDate:
 if(![0.25,0.5,0.75,1,1.25,1.5,1.75,2].includes(state.voiceRate))state.voiceRate=1;
 if(state.points===null||state.points===undefined){state.points=100;
  state.pointsLedger.push({d:today(),delta:100,direction:"in",reason:"رصيد ابتدائي للبدء",balance:100});}
-if(state.adReward&&state.adReward.credits>0){const conv=Math.max(0,Math.floor(state.adReward.credits))*30;
- state.points=pointsBalance()+conv;state.adReward.credits=0;
- state.pointsLedger.push({d:today(),delta:conv,direction:"in",reason:"تحويل جلسات تركيز سابقة إلى نقاط",balance:state.points});}
 if(state.bookPos&&typeof BOOK!=="undefined"){
  const[bp,bc]=state.bookPos;
  if(!BOOK[bp]||!BOOK[bp].chapters[bc])state.bookPos=null;}
@@ -318,15 +298,11 @@ const mascot=(cls="")=>`<svg class="mascot ${cls}" viewBox="0 0 160 120" aria-hi
 </svg>`;
 
 
-/* ---------- اقتصاد نقاط التعلم (قرار حمزة 2026-12-16) ----------
-   نقاط داخل التطبيق فقط: لا شراء، لا تحويل، لا سحب، لا قيمة نقدية.
-   تُنفق لفتح درس/اختبار جديد، وتُكسب بلا إعلان من الإجابة الصحيحة
-   والإكمال والسلسلة والحد الأدنى اليومي، أو +30 من إعلان مكافأة
-   اختياري صريح. المراجعة والأخطاء والكتاب والخرائط والمحتوى المفتوح
-   وإعادة المحاولة مجانية دائمًا حتى لا ينسد التعلم. */
+/* نقاط التعلم تحفيزية فقط: لا شراء ولا تحويل ولا سحب ولا قيمة نقدية،
+   ولا تقفل أي درس أو اختبار؛ تُكسب من الإجابة الصحيحة والإكمال
+   والسلسلة والحد الأدنى اليومي. */
 const POINTS={start:100,dailyFloor:30,lesson:10,deep:10,paper:20,mini:10,unit:10,diag:10,
- correct:1,correctCap:30,lessonDone:10,quizDone:10,quizBonus:5,reviewDone:5,streak:10,
- ad:30,adCap:5,adCooldownMs:5*60*1000};
+ correct:1,correctCap:30,lessonDone:10,quizDone:10,quizBonus:5,reviewDone:5,streak:10};
 function normalizePointsValue(v){return Number.isFinite(v)?Math.max(0,Math.floor(v)):0;}
 function normalizePointsState(){
  if(state.points!==null&&state.points!==undefined)state.points=normalizePointsValue(state.points);
@@ -364,25 +340,13 @@ function earnCorrectPoint(){
  ensurePointsDay();const d=state.pointsDay;
  if(d.correct>=POINTS.correctCap)return;
  d.correct++;pointsLedgerAdd(POINTS.correct,"إجابة صحيحة");save();}
-/* خصم أخطاء التدريب الصريح فقط (أمر حمزة 2026-12-17):
-   كل خطأ = 0.1% من رصيد بدء الجلسة، سقف 10% للجلسة،
-   الخصم = تقريب(الرصيد × الأخطاء ÷ 1000) عددًا صحيحًا دائمًا.
-   مثال حمزة: 40 خطأ = 4%. لا دروس ولا محاكاة ولا تشخيص.
-   أول محاولة مكتملة من التدريب نفسه في اليوم فقط؛ إعادة اليوم
-   نفسه بلا خصم وفاءً بوعد المجانية، ولا هبوط تحت الصفر. */
+/* لا خصم نقاط على الأخطاء أبدًا: الخطأ موضع تعلم وإصلاح. */
 const TRAINING_KINDS=new Set(["unit","mistakes","flagged","focus"]);
-function trainingDeduction(errors,balance){
- if(typeof NO_ADS!=='undefined'&&NO_ADS)return{deduct:0};
- const e=Math.max(0,Math.floor(errors||0)),b=Math.max(0,Math.floor(balance||0));
- const pct=Math.min(10,e/10);
- return {errors:e,pct,deduct:Math.min(b,30,Math.round(b*pct/100))};}
+function trainingDeduction(errors){
+ return {errors:Math.max(0,Math.floor(errors||0)),pct:0,deduct:0};}
 function trainingKey(kind,unit){return kind+":"+(unit||"");}
-function trainingDisclosure(kind,unit){
- if(!TRAINING_KINDS.has(kind))return"";
- const doneToday=(state.trainDeduct||{})[trainingKey(kind,unit)]===today();
- return doneToday
-  ?"أكملت هذا التدريب اليوم، فإعادة المحاولة اليوم بلا خصم نقاط."
-  :"خصم أخطاء التدريب: كل خطأ يخصم 0.1% من رصيدك عند بدء الجلسة (40 خطأ = 4%)، بسقف 10% وبحد أقصى 30 نقطة للجلسة و30 نقطة في اليوم كله، ويُقرَّب لعدد صحيح. رصيدك الآن "+pointsBalance()+" نقطة، وأقصى خصم متبقٍّ اليوم "+Math.max(0,30-((state.deductDay&&state.deductDay.date===today())?state.deductDay.total||0:0))+" نقطة. أول محاولة مكتملة اليوم فقط؛ إعادة اليوم نفسه بلا خصم، ولا يهبط رصيدك تحت الصفر. لا خصم في الدروس والمحاكاة والتشخيص.";}
+function trainingDisclosure(){
+ return "النقاط تحفيزية فقط: لا خصم على الأخطاء، وإعادة المحاولة مجانية دائمًا، ولا يُقفل أي تعلم عند نفاد الرصيد.";}
 function pointsWalletSheet(){
  ensurePointsDay();save();
  const rows=(state.pointsLedger||[]).slice(-100).reverse().map(e=>
@@ -390,182 +354,11 @@ function pointsWalletSheet(){
   ||'<p class="meta">لا حركات بعد.</p>';
  sheet("info","نقاط التعلم 🪙",
   `<p><b>رصيدك: ${pointsBalance()} نقطة.</b> النقاط داخل مُتقِن فقط: لا تُشترى ولا تُحوَّل ولا تُسحب ولا قيمة نقدية لها.</p>
-   <p>فتح درس جديد ${POINTS.lesson} · درس معمق ${POINTS.deep} · محاكاة مصغرة/تدريب وحدة ${POINTS.mini} · ورقة كاملة ${POINTS.paper} لكل نموذج مرة واحدة · تشخيصي أول مجاني ثم ${POINTS.diag} يوميًا. إعادة المحاولة في اليوم نفسه والمراجعة وتدريب الأخطاء والكتاب والخرائط والدرس المفتوح مجانية؛ المحاكاة المصغرة وتدريب الوحدة والتشخيصي تُفتح بنقاط مرة كل يوم.</p>
-   <p>الكسب دون إعلان: إجابة صحيحة +${POINTS.correct} (حتى ${POINTS.correctCap} يوميًا)، إكمال درس +${POINTS.lessonDone}، إكمال اختبار بنتيجة 40% فأكثر +${POINTS.quizDone} (+${POINTS.quizBonus} عند 60% فأكثر)، بسقف مكافآت إكمال 30 نقطة يوميًا، بطاقة مراجعة +1، إكمال تدريب أخطاء/مراجعة +${POINTS.reviewDone}، سلسلة يومية +${POINTS.streak}، وحد أدنى يومي يرفع رصيدك إلى ${POINTS.dailyFloor} إن نقص عنه.</p>
-   <p><b>خصم أخطاء التدريب فقط:</b> في تدريب الوحدة والأخطاء والمعلّمة والتركيز، كل خطأ يخصم 0.1% من رصيد بدء الجلسة (40 خطأ = 4%) بسقف 10%، مقربًا لعدد صحيح، في أول محاولة مكتملة من التدريب نفسه يوميًا فقط. إعادة اليوم نفسه بلا خصم، ولا خصم في الدروس والمحاكاة والتشخيص، ولا هبوط تحت الصفر، وكل خصم مسجل أدناه.</p>
-   ${adCard("support")}
-   <h3>سجل النقاط</h3>${rows}
-   <button class="btn ghost" onclick="adPrivacyInfo()">خصوصية الإعلانات</button>`,
+   <p>كل الدروس والاختبارات والمحاكاة والمراجعة والكتاب والخرائط مفتوحة دائمًا؛ النقاط مكافأة إنجاز وسجل تقدم، لا بوابة.</p>
+   <p>الكسب: إجابة صحيحة +${POINTS.correct} (حتى ${POINTS.correctCap} يوميًا)، إكمال درس +${POINTS.lessonDone}، إكمال اختبار بنتيجة 40% فأكثر +${POINTS.quizDone} (+${POINTS.quizBonus} عند 60% فأكثر)، بسقف مكافآت إكمال 30 نقطة يوميًا، بطاقة مراجعة +1، إكمال تدريب أخطاء/مراجعة +${POINTS.reviewDone}، سلسلة يومية +${POINTS.streak}، وحد أدنى يومي يرفع رصيدك إلى ${POINTS.dailyFloor} إن نقص عنه. لا خصم على الأخطاء أبدًا.</p>
+   <h3>سجل النقاط</h3>${rows}`,
   "تم",closeSheet);}
-/* إعلان مكافأة اختياري صريح: +30 نقطة عند الإكمال فقط، حد 5 يوميًا وفاصل 5 دقائق، لا إعلان أثناء الاختبار، وبدائل كسب مجانية دائمة. */
-function adState(){if(!state.adReward)state.adReward={...DEFAULT_STATE.adReward};
- const a=state.adReward;
- if(a.date!==today()){a.date=today();a.count=0;}
- return a;}
-function adBridge(msg){try{const r=prompt(msg,"");
-  return r?JSON.parse(r):null;}catch(e){return null;}}
-function adNativeStatus(){return adBridge("ad:status");}
-function adReason(context){
- const a=adState();
- if(context==="session"&&a.hideUntil===today())return"DECLINED";
- if(a.count>=POINTS.adCap)return"CAP";
- const last=Math.max(a.lastAt||0,a.lastShowAt||0);
- if(last&&Date.now()-last<POINTS.adCooldownMs)return"COOLDOWN";
- return null;}
-function adCardEligible(context){return !adReason(context);}
-function adReasonText(reason){
- return {
-  CAP:"بلغت حد "+POINTS.adCap+" إعلانات مكافأة اليوم. اكسب النقاط من الإجابات والإكمال والمراجعة المجانية.",
-  COOLDOWN:"انتظر قليلًا قبل إعلان مكافأة آخر (فاصل 5 دقائق بعد كل عرض). اكسب النقاط من التعلم والمراجعة المجانية في هذه الأثناء.",
-  DECLINED:"أخفيت بطاقة الإعلان من شاشات النتيجة لبقية اليوم؛ تبقى متاحة في محفظة النقاط وبوابة الفتح باختيارك.",
-  DATA_SAVER:"موفّر البيانات مفعّل على جهازك، فلن نحمّل أي إعلان. اكسب النقاط من التعلم والمراجعة المجانية.",
-  NO_BRIDGE:"جسر الإعلانات غير متاح في هذه النسخة. اكسب النقاط من التعلم والمراجعة المجانية."
- }[reason]||"لا إعلان مكافأة متاحًا الآن. اكسب النقاط من التعلم والمراجعة المجانية.";}
-function adDiagnostic(st,reason){
- if(!st)return"";
- const bits=[`سبب الحالة: ${reason||"READY"}`,
-  `موافقة: ${st.consentStatus??"؟"}`,
-  `طلب إعلان مسموح: ${st.canRequestAds? "نعم":"لا"}`,
-  `SDK جاهز: ${st.sdkReady?"نعم":"لا"}`,
-  `محمّل: ${st.loaded?"نعم":"لا"}`,
-  `الوحدة: ${st.testMode?"تجريبية Google":"إنتاجية"}`,
-  `موفّر البيانات: ${st.dataSaver?"مفعّل":"لا"}`,
-  `VPN: ${st.vpn?"ظاهر":"لا"}`];
- if(st.lastErrorCode)bits.push(`آخر خطأ: ${st.lastErrorStage||""} ${st.lastErrorCode}`);
- return `<p class="meta ad-diagnostic" dir="rtl">حالة الإعلان: ${esc(bits.join(" · "))}</p>
-  <div class="settings-row"><button class="btn ghost" onclick="supportSheet()">إعادة فحص</button>
-  ${st.testMode?'<button class="btn ghost" onclick="adResetTest()">تصفير حالة الإعلان للاختبار</button>':""}</div>`;}
-function adResetTest(){
- const st=adNativeStatus();if(!st||!st.testMode)return;
- state.adReward={...DEFAULT_STATE.adReward};save();supportSheet();
- toast("صُفّرت حالة الإعلان في نسخة الاختبار");}
-let adWatchPending=false,adEarnedThisShow=false,adWatchTimer=null,adPollTimer=null;
-function adCard(context){
- if(window._activeSession==="quiz")return"";
- ensurePointsDay();
- if(context==="session"&&adState().hideUntil===today())return"";
- const a=adState(),st=adNativeStatus(),reason=adReason(context);
- const head=`<h3 style="margin-top:0">اكسب ${POINTS.ad} نقطة تعلم 🪙</h3>
-  <p>رصيدك الآن <b>${pointsBalance()}</b> نقطة. يمكنك اختيار مشاهدة إعلان فيديو كامل؛ إن أكملته تحصل على <b>+${POINTS.ad} نقطة تعلم</b> داخل التطبيق فقط. لا نقاط عند النقر على الإعلان أو إغلاقه قبل إكماله، ولا تُخصم نقاط إن فشل التحميل.</p>
-  <p class="meta">اختياري تمامًا، بحد ${POINTS.adCap} مكافآت مكتملة يوميًا وفاصل 5 دقائق بعد كل عرض (${a.count}/${POINTS.adCap} اليوم). البدائل المجانية دائمة: إجابات صحيحة، إكمال درس/اختبار، مراجعة وأخطاء، وحد أدنى يومي ${POINTS.dailyFloor}. لا إعلانات أثناء الاختبار.</p>`;
- if(st&&st.dataSaver)return `<div class="card ad-card" id="adCard-${context}">${head}
-  <p class="meta">${adReasonText("DATA_SAVER")}</p>${context==="support"?adDiagnostic(st,"DATA_SAVER"):""}</div>`;
- if(reason)return `<div class="card ad-card" id="adCard-${context}">${head}
-  <p class="meta">${adReasonText(reason)}</p>
-  ${context==="support"?adDiagnostic(st,reason):""}</div>`;
- if(!st)return context==="support"
-  ?`<div class="card ad-card" id="adCard-${context}">${head}<p class="meta">${adReasonText("NO_BRIDGE")}</p></div>`:"";
- return `<div class="card ad-card" id="adCard-${context}">${head}
-  <p class="meta" id="adCardMsg-${context}" aria-live="polite"></p>
-  <button class="btn gold" id="adWatchBtn-${context}" onclick="adWatch()">مشاهدة إعلان اختياري · +${POINTS.ad} نقطة</button>
-  <button class="btn ghost" style="margin-top:10px" onclick="adDecline(this)">ليس الآن</button>
-  <p class="meta"><button type="button" class="link-btn" onclick="adPrivacyInfo()">خصوصية الإعلانات</button></p>
-  ${context==="support"?adDiagnostic(st,null):""}
- </div>`;}
-function adDecline(el){const a=adState();a.declines++;a.hideUntil=today();save();
- const card=el&&el.closest?el.closest(".ad-card"):document.querySelector(".ad-card");
- if(card){card.remove();
-  const h=document.querySelector("#app h1,#app h2,#sheetRoot .sheet h3");
-  if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}}
-function adPrivacyInfo(){sheet("info","خصوصية الإعلانات",
- `<p>يعرض التطبيق إعلانات Google AdMob: إعلانًا بمكافأة لا يُطلب إلا بضغطك «مشاهدة الإعلان»، وإعلان فتح تطبيق قد يُطلب عند فتح التطبيق أو العودة إليه بحد مرة كل 4 ساعات و3 مرات يوميًا، ولا يظهر في أول فتح ولا فوق درس أو اختبار. إعلان المكافأة اختياري: إكماله يمنح +30 نقطة تعلم داخل التطبيق فقط، بحد 5 يوميًا وفاصل 5 دقائق، ولا إعلانات أثناء الاختبار. يمكنك كسب النقاط دون إعلان من الإجابات والإكمال والمراجعة والحد الأدنى اليومي.</p>
-  <p>عند طلب الإعلان قد تجمع Google وشركاؤها وتشارك عنوان IP وموقعًا تقريبيًا مستنتجًا منه ومعرّفات الجهاز والإعلان وتفاعلاتك مع التطبيق والإعلان وسجلات أعطال ومعلومات تشخيص، مشفرة أثناء النقل، لأغراض عرض الإعلان وقياسه ومنع الاحتيال، وفق سياسة خصوصية Google. تقدمك وأخطاؤك وإجاباتك محفوظة على جهازك ولا تُرسل إلى خادم التطبيق.</p>
-  <p>يمكنك حذف معرّف الإعلان أو إيقاف تخصيص الإعلانات من إعدادات جهازك، ولطلب حذف بيانات جمعها SDK الإعلانات تواصل مع المطوّر بالبريد في صفحة الخصوصية، ورفض المشاهدة لا يخصم نقاطًا ولا يمنع المراجعة والأخطاء والكتاب والخرائط والمحتوى المفتوح.</p>
-  <div id="adPrivacyOptions"></div>`,
- "حسنًا",closeSheet);
- const st=adNativeStatus();
- if(st&&st.privacyOptionsRequired){
-  const box=document.querySelector("#adPrivacyOptions");
-  if(box)box.innerHTML=`<button class="btn ghost" onclick="adBridge('ad:consent')">خيارات خصوصية الإعلانات</button>`;}}
-function adSetMsg(t){
- const msgs=document.querySelectorAll('[id^="adCardMsg-"]');
- const msg=msgs[msgs.length-1];if(msg)msg.textContent=t;}
-function adResetWatchButton(label){
- document.querySelectorAll('[id^="adWatchBtn-"]').forEach(btn=>{
-  btn.disabled=false;
-  btn.textContent=label||"مشاهدة إعلان اختياري · +30 نقطة";});}
-function adFailWatch(message){
- adWatchPending=false;clearTimeout(adWatchTimer);adWatchTimer=null;
- clearTimeout(adPollTimer);adPollTimer=null;
- adResetWatchButton("إعادة المحاولة");adSetMsg(message);}
-function adErrorText(st){
- const code=st&&st.lastErrorCode;
- if(code===1)return"رفضت Google طلب الإعلان لخلل إعداد الوحدة أو التطبيق. لم تُخصم نقاط؛ اكسب من التعلم وحاول لاحقًا.";
- if(code===2)return"تعذر تحميل الإعلان بسبب الشبكة. لم تُخصم نقاط؛ جرّب دون VPN أو عند عودة الاتصال، أو اكسب من التعلم.";
- if(code===3)return"لا إعلان متاحًا الآن من Google. لم تُخصم نقاط؛ اكسب من التعلم أو حاول لاحقًا.";
- if(st&&st.canRequestAds===false)return"لم تكتمل موافقة الخصوصية اللازمة لطلب الإعلان. لم تُخصم نقاط؛ اكسب من التعلم والمراجعة المجانية.";
- return"تعذر تحميل الإعلان. لم تُخصم نقاط؛ اكسب من التعلم أو أعد المحاولة لاحقًا.";}
-function adTryShow(){
- if(!adWatchPending)return;
- const st=adNativeStatus();
- if(st&&st.loaded){
-  clearTimeout(adWatchTimer);adWatchTimer=null;
-  clearTimeout(adPollTimer);adPollTimer=null;
-  const r=adBridge("ad:show");
-  if(!r||!r.showing){adFailWatch(adErrorText(st));return;}
-  adSetMsg("يُعرض الإعلان الآن…");
-  return;}
- if(!st){adFailWatch(adReasonText("NO_BRIDGE"));return;}
- if(!st.preparing&&!st.loading&&st.lastErrorCode){
-  adFailWatch(adErrorText(st));return;}
- if(!st.preparing&&!st.loading&&!st.loaded&&st.canRequestAds===false){
-  adFailWatch(adErrorText(st));return;}
- adPollTimer=setTimeout(adTryShow,700);}
-function adWatch(){
- if(adWatchPending||window._activeSession==="quiz")return;
- const reason=adReason("lesson");
- if(reason){adSetMsg(adReasonText(reason));return;}
- const st0=adNativeStatus();
- if(!st0){adSetMsg(adReasonText("NO_BRIDGE"));return;}
- if(st0.dataSaver){adSetMsg(adReasonText("DATA_SAVER"));return;}
- adWatchPending=true;adEarnedThisShow=false;
- document.querySelectorAll('[id^="adWatchBtn-"]').forEach(btn=>{
-  btn.disabled=true;btn.textContent="جارٍ تحميل الإعلان…";});
- adSetMsg("جارٍ تجهيز الإعلان الاختياري…");
- adBridge("ad:prepare");
- clearTimeout(adWatchTimer);clearTimeout(adPollTimer);
- adWatchTimer=setTimeout(()=>{
-  if(adWatchPending)adFailWatch("طال تحميل الإعلان أكثر من 30 ثانية. لم تُخصم نقاط؛ أعد المحاولة أو اكسب من التعلم.");
- },30000);
- adTryShow();}
-/* أحداث الجسر الأصلي: earned عند إكمال المشاهدة فعلًا فقط */
-window.__adEvent=function(type){
- const a=adState();
- if(type==="loaded"){adTryShow();return;}
- if(type==="loadFailed"){
-  if(adWatchPending)adFailWatch(adErrorText(adNativeStatus()));
-  return;}
- if(type==="earned"&&adWatchPending&&!adEarnedThisShow){
-  adEarnedThisShow=true;
-  a.count++;
-  a.lastAt=Date.now();a.lastShowAt=Date.now();a.declines=0;
-  pointsLedgerAdd(POINTS.ad,"إكمال إعلان مكافأة اختياري");
-  save();
-  const cards=document.querySelectorAll(".ad-card");
-  const card=cards[cards.length-1];
-  if(card)card.outerHTML=adCard("support")+
-   (_lessonGateProceed?'<button class="btn gold" style="margin-top:10px" onclick="gateRefresh()">عودة لفتح المحتوى برصيدك الجديد</button>':"");
-  toast("+30 نقطة تعلم 🪙 رصيدك "+pointsBalance());
-  const b=document.querySelector(".ad-card button");
-  if(b)b.focus({preventScroll:true});
- }else if(type==="dismissed"){
-  a.lastShowAt=Date.now();save();
-  adWatchPending=false;clearTimeout(adWatchTimer);adWatchTimer=null;
-  clearTimeout(adPollTimer);adPollTimer=null;
-  if(!adEarnedThisShow){
-   adResetWatchButton();
-   adSetMsg("أُغلق الإعلان قبل إكماله، فلم تُمنح نقاط ولم تُخصم نقاط. اكسب من التعلم والمراجعة المجانية.");
-   const cards=document.querySelectorAll(".ad-card");
-   const card=cards[cards.length-1];
-   if(card)card.scrollIntoView({block:"nearest"});
-  }
-  adEarnedThisShow=false;
-  /* لا تحميل مسبق بعد الإغلاق: كل تحميل بضغطة صريحة جديدة. */
- }else if(type==="failed"){
-  adFailWatch(adErrorText(adNativeStatus()));
- }};
 function supportSheet(){pointsWalletSheet();}
-const ad=()=>"";
 const allLessons=()=>TRACKS.flatMap(t=>t.units.flatMap(u=>u.lessons.map(l=>({...l,tid:t.id,uid:u.id,tcolor:t.color}))));
 const flatIndex=id=>allLessons().findIndex(l=>l.id===id);
 /* قفل الإتقان: العقدة تفتح بإنهاء سابقتها في المسار نفسه، وكل المحتوى مجاني */
@@ -588,11 +381,10 @@ function pushNav(label,restore){if(restoringNav)return;
  const top=navStack[navStack.length-1];
  if(top&&top.label===label){top.restore=restore;return;}
  navStack.push({label,restore});if(navStack.length>20)navStack.shift();}
-function show(v){stopSpeak();_lessonGateProceed=null;window._resultScreen=false;
+function show(v){stopSpeak();window._resultScreen=false;
  if(typeof quizCtx!=="undefined"&&quizCtx&&quizCtx.timer){clearInterval(quizCtx.timer);quizCtx.timer=null;saveQuizSession();}
  if(typeof oralTimer!=="undefined"&&oralTimer){clearInterval(oralTimer);oralTimer=null;}
  view=v;if(v!=="diagnostic")window._activeSession=null;
- try{prompt("context:"+((v==="home"&&state.onboarded)?"home":"busy"),"");}catch(e){}
  navStack.length=0;closeSheet();applySettings();
  document.querySelectorAll("#bottomNav button").forEach(b=>{const on=b.dataset.view===v||(v==="diagnostic"&&b.dataset.view==="exam");
   b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -668,11 +460,10 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
   <input type="time" id="reminderSetting" class="date-input" value="${esc(state.reminderTime||"")}" aria-label="وقت التذكير اليومي"></div>
   <button class="btn ghost" onclick="savePlanSettings()">حفظ الخطة</button>
  </section>
- <section class="settings-group" data-k="نقاط تقدم تصدير استيراد إعادة تعيين خصوصية إعلانات">
+ <section class="settings-group" data-k="نقاط تقدم تصدير استيراد إعادة تعيين خصوصية">
   <h3>النقاط والتقدم والخصوصية</h3>
-  <div class="settings-row"><button class="btn ghost" onclick="supportSheet()">نقاط التعلم وسجلها 🪙</button>
-  <button class="btn ghost" onclick="adPrivacyInfo()">خصوصية الإعلانات</button></div>
-  <p class="meta">تقدمك وأخطاؤك ونقاطك محفوظة على جهازك فقط ولا تُرسل إلى خادم، ولا حساب ولا تحليلات. يعرض التطبيق إعلانات Google AdMob: مكافأة اختيارية بضغطك تمنح +30 نقطة عند إكمالها (حد 5 يوميًا وفاصل 5 دقائق، ولا إعلان منبثق أو قسري في الإعدادات (بطاقة مكافأة اختيارية داخل محفظة النقاط فقط) ولا إعلانات أثناء الاختبار)، وإعلان فتح تطبيق أحيانًا بحد مرة كل 4 ساعات و3 يوميًا لا يظهر في أول فتح ولا فوق درس أو اختبار. عند طلب الإعلان قد تجمع Google وتشارك عنوان IP وموقعًا تقريبيًا ومعرّفات الجهاز والإعلان وتفاعلاتك وسجلات أعطال وتشخيصًا لعرضه وقياسه ومنع الاحتيال، مشفرة أثناء النقل. محتوى تعليمي تأهيلي مستقل: لا صفة رسمية له ولا ضمان للنجاح في المباراة.</p>
+  <div class="settings-row"><button class="btn ghost" onclick="supportSheet()">نقاط التعلم وسجلها 🪙</button></div>
+  <p class="meta">تقدمك وأخطاؤك ونقاطك محفوظة على جهازك فقط ولا تُرسل إلى خادم، ولا حساب ولا تحليلات. محتوى تعليمي تأهيلي مستقل: لا صفة رسمية له ولا ضمان للنجاح في المباراة.</p>
   <p>تقدمك المحلي</p><div class="settings-row">
   <button class="btn ghost" onclick="exportProgress()">تصدير التقدم</button>
   <button class="btn ghost" onclick="importProgress()">استيراد التقدم</button></div>
@@ -775,7 +566,6 @@ function setBackgroundInert(on){
  const phone=document.querySelector("#phone");
  if(phone){if(on)phone.setAttribute("inert","");else phone.removeAttribute("inert");}}
 function sheet(kind,title,body,btnLabel,onBtn){
- try{prompt("context:busy","");}catch(e){}
  if(!document.querySelector("#sheetRoot .sheet"))sheetReturnFocus=document.activeElement;
  window._sheetAction=(kind==="good"||kind==="bad")?onBtn:null;
  $("#sheetRoot").innerHTML=`<div class="sheet ${kind}" role="dialog" aria-modal="true" aria-label="${esc(String(title).replace(/<[^>]*>/g,""))}"><h3>${title}</h3><div>${body}</div>
@@ -788,8 +578,7 @@ function sheet(kind,title,body,btnLabel,onBtn){
 }
 function closeSheet(){$("#sheetRoot").innerHTML="";window._sheetAction=null;
  const safeHome=view==="home"&&state.onboarded&&!window._activeSession
-  &&!_lessonGateProceed&&!window._resultScreen;
- try{prompt("context:"+(safeHome?"home":"busy"),"");}catch(e){}
+  &&!window._resultScreen;
  if(!document.querySelector("#viewer"))setBackgroundInert(false);
  if(sheetReturnFocus&&sheetReturnFocus.focus&&document.contains(sheetReturnFocus))
   sheetReturnFocus.focus({preventScroll:true});
@@ -902,14 +691,13 @@ function home(){
  const total=allLessons().length,doneN=Object.keys(state.done).length;
  const due=Object.values(state.srs).filter(x=>x.due<=today()).length;
  const pct=Math.min(100,Math.round(state.todayXp/state.goal*100));
- let h=ad();
+ let h="";
  ensurePointsDay();
  h+=`<button class="card continue-card" onclick="pointsWalletSheet()">
   <span class="m-ico" style="background:#b98200">🪙</span>
   <span style="flex:1"><span class="card-title">نقاط التعلم: ${pointsBalance()}</span>
-  <span class="card-sub">درس جديد ${POINTS.lesson} · ورقة كاملة ${POINTS.paper} · المراجعة والأخطاء والكتاب مجانية. اضغط للسجل وطرق الكسب.</span></span>
+  <span class="card-sub">نقاط تحفيزية لا تقفل التعلم أبدًا. اضغط للسجل وطرق الكسب.</span></span>
   <b class="continue-go">السجل ←</b></button>`;
- h+=adCard("home");
  h+=`<div class="card today">
    <div class="ring" style="background:conic-gradient(var(--green2) ${pct*3.6}deg,#e8eee7 0)"><span>${pct}%</span></div>
    <div style="flex:1"><h3 style="margin:0">هدف اليوم: ${state.goal} نقطة خبرة</h3>
@@ -1033,53 +821,14 @@ function resumeSession(){const se=state.session;if(!se)return show("home");
   return;}
  state.session=null;save();show("home");}
 
-let _lessonGateProceed=null,_gateCost=0,_gateKey=null,_gateTitle="";
-const NO_ADS=true; /* نسخة بلا إعلانات: لا بوابات نقاط حتى لا ينفد الرصيد فيُقفل التعلم */
-function lessonAdGate(title,proceed,startLabel,cost,key){
- if(NO_ADS){proceed();return;}
- ensurePointsDay();save();
- cost=normalizePointsValue(cost);key=key||null;
- if(!cost||(key&&state.openedContent[key])){proceed();return;}
- _lessonGateProceed=proceed;_gateCost=cost;_gateKey=key;_gateTitle=title;
- try{prompt("context:busy","");}catch(e){}
- const balance=pointsBalance(),enough=balance>=cost;
- $("#app").innerHTML=`<div class="hero"><h1>${esc(title)}</h1>
-  <p>فتح هذا المحتوى الجديد يكلف <b>${cost} نقطة تعلم</b>. رصيدك <b>${balance}</b>${enough?`، وسيبقى بعد الفتح <b>${Math.max(0,balance-cost)}</b>. لا يُخصم شيء إلا بضغطك زر الفتح، وإعادة المحاولة في اليوم نفسه مجانية (المصغرة وتدريب الوحدة والتشخيصي تُفتح بنقاط من جديد في يوم آخر؛ الدرس والورقة المفتوحان مجانيان دائمًا).`:`، وينقصك <b>${Math.max(0,cost-balance)}</b>. اكسب أولًا من الطرق المجانية أو إعلان اختياري؛ لن يُخصم شيء الآن.`}</p></div>
-  ${enough?`<button class="btn gold" id="lessonStartBtn" onclick="lessonGateStart()">افتح بـ${cost} نقطة وابدأ</button>`:""}
-  <div class="card"><h3 style="margin-top:0">اكسب دون إعلان</h3>
-   <p>إجابة صحيحة +${POINTS.correct} حتى ${POINTS.correctCap} يوميًا · إكمال +${POINTS.lessonDone} · حد أدنى يومي ${POINTS.dailyFloor}. المراجعة وتدريب الأخطاء والكتاب والخرائط مجانية دائمًا.</p>
-   <div class="settings-row">
-    <button class="btn ghost" onclick="quiz('mistakes')">تدريب أخطائي مجانًا</button>
-    <button class="btn ghost" onclick="review()">المراجعة مجانًا</button>
-   </div>
-   <button class="btn ghost" style="margin-top:10px" onclick="pointsWalletSheet()">سجل نقاطي وطرق الكسب</button></div>
-  ${adCard("lesson")}
-  <button class="btn ghost" onclick="show('home')">عودة دون خصم</button>`;
- window.scrollTo(0,0);focusHeading();}
-function gateRefresh(){
- if(!_lessonGateProceed)return;
- const fn=_lessonGateProceed,title=_gateTitle,cost=_gateCost,key=_gateKey;
- _lessonGateProceed=null;closeSheet();
- lessonAdGate(title,fn,null,cost,key);}
-function lessonGateStart(){
- const fn=_lessonGateProceed,key=_gateKey;let cost=_gateCost;
- if(!fn)return;
- ensurePointsDay();
- cost=normalizePointsValue(cost);if(pointsBalance()<cost){toast("رصيدك لا يكفي بعد؛ اكسب نقاطًا أولًا");return;}
- _lessonGateProceed=null;
- pointsLedgerAdd(-cost,"فتح: "+_gateTitle);
- if(key)state.openedContent[key]=1;
- save();
- try{fn();}catch(e){
-  pointsLedgerAdd(cost,"استرداد: تعذر فتح المحتوى");
-  if(key)delete state.openedContent[key];
-  save();toast("تعذر الفتح فاستُردت نقاطك كاملة");}}
+/* كل المحتوى مفتوح دائمًا؛ النقاط تحفيزية لا بوابة. */
+function lessonGate(title,proceed){
+ if(typeof proceed==="function")proceed();}
 function lesson(tid,uid,lid){pushNav("lesson",()=>show("home"));
  const _t0=TRACKS.find(x=>x.id===tid),_u0=_t0.units.find(x=>x.id===uid),_l0=_u0.lessons.find(x=>x.id===lid);
- lessonAdGate(_l0.title,()=>startLessonNow(tid,uid,lid),null,
+ lessonGate(_l0.title,()=>startLessonNow(tid,uid,lid),null,
   state.done[lid]?0:POINTS.lesson,"lesson:"+lid);}
 function startLessonNow(tid,uid,lid){
- try{prompt("context:busy","");}catch(e){}
  const t=TRACKS.find(x=>x.id===tid),u=t.units.find(x=>x.id===uid),l=u.lessons.find(x=>x.id===lid);
  const qs=shuffle(QUESTIONS.filter(q=>q.unit===uid)).slice(0,3);
  /* شرائح: خطّاف، فقرات، مفاهيم، ثم ممارسة بأنواع متنوعة */
@@ -1285,8 +1034,7 @@ function finishLesson(){stopSpeak();window._resultScreen=true;state.session=null
   <p>${first?"فتحت العقدة التالية في المسار، وأنشأت بطاقات مراجعة متباعدة.":passed?"مراجعة موفقة — التكرار يثبّت الذاكرة.":"راجع الدرس وأصلح أخطاءك ثم حاول مجددًا؛ لا تُفتح العقدة التالية دون إتقان."}</p>
   <button class="btn" onclick="show('home')">${passed?"تابع المسار":"عودة إلى المسار"}</button>
   <button class="btn ghost" onclick="quiz('unit','${c.u.id}')">تدريب إضافي على الوحدة</button></div>`
-  +adCard("session");
- adState().sessionsDone++;save();
+ save();
  focusHeading();
 }
 
@@ -1494,7 +1242,7 @@ function quiz(kind,unit){
   ensurePointsDay();save();
   sheet("info","قبل بدء التدريب 🎯",
    `<p>${trainingDisclosure(kind,unit)}</p>
-    <p class="meta">مثال: رصيد 200 نقطة و40 خطأ = خصم 8 نقاط (4%). الكسب من الإجابات الصحيحة والإكمال يبقى كما هو، والمراجعة والكتاب والخرائط مجانية دائمًا حتى لا ينسد التعلم.</p>`,
+    <p class="meta">الكسب من الإجابات الصحيحة والإكمال والمراجعة، والكتاب والخرائط مفتوحة دائمًا.</p>`,
    "ابدأ التدريب",()=>{closeSheet();window._trainConfirmed=true;
     try{quiz(kind,unit);}finally{window._trainConfirmed=false;}});
   return;}
@@ -1507,11 +1255,10 @@ function quiz(kind,unit){
    :kind==="diag"?"quiz:diag:"+today()
    :kind==="mini"?"quiz:mini:"+today()
    :kind==="unit"?"quiz:unit:"+unit+":"+today():null;
-  lessonAdGate(titles[kind]||"اختبار جديد",()=>startQuizNow(kind,unit),null,cost,key);
+  lessonGate(titles[kind]||"اختبار جديد",()=>startQuizNow(kind,unit),null,cost,key);
   return;}
  startQuizNow(kind,unit);}
 function startQuizNow(kind,unit){
- try{prompt("context:busy","");}catch(e){}
  /* وجهة الرجوع تُلتقط عند الدخول لا عند الاستعادة: التشخيصي يُدخل من
     الرئيسية/التهيئة فالرجوع للرئيسية، وتدريب الوحدة من الرئيسية يعود إليها،
     وأوراق المحاكاة من صفحة الامتحان تعود إليها. قراءة view عند الاستعادة
@@ -1657,11 +1404,7 @@ function finishQuiz(){stopSpeak();window._resultScreen=true;const c=quizCtx;if(!
   <h2>${c.kind==="diag"?"مؤشرك الأولي":"نتيجتك"}</h2>
   <div class="big">${(score/5).toFixed(2)}/20</div>
   <p class="meta">${correct}/${c.qs.length} جوابًا صحيحًا · +${xpGain} ⚡${c.kind==="diag"?" · تقديري لا يضمن النجاح":""}</p>
-  ${trainDeductInfo?`<p class="meta">${trainDeductInfo.repeat
-   ?"إعادة محاولة اليوم نفسه: بلا خصم نقاط، وفاءً بوعد المجانية."
-   :trainDeductInfo.deduct>0
-    ?"خصم أخطاء التدريب: "+trainDeductInfo.errors+" خطأ ("+trainDeductInfo.pct+"% من رصيد بدء الجلسة) = خصم "+normalizePointsValue(trainDeductInfo.deduct)+" نقطة، مسجل في سجل النقاط. رصيدك الآن "+pointsBalance()+" نقطة."
-    :"لا خصم نقاط: "+trainDeductInfo.errors+" خطأ يعادل "+trainDeductInfo.pct+"% ويُقرَّب إلى صفر. رصيدك الآن "+pointsBalance()+" نقطة."}</p>`:""}
+  ${trainDeductInfo?`<p class="meta">لا خصم نقاط على الأخطاء؛ رصيدك الآن ${pointsBalance()} نقطة.</p>`:""}
   <div class="bar gold" role="progressbar" aria-label="نسبة التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.max(0,Math.min(100,Math.round(score)))}"><i style="width:${score}%"></i></div>
   <div class="row" style="align-items:flex-start;margin-top:14px">${mascot("sm")}<div class="speech">${esc(advice)}</div></div></div>
   <div class="card"><h3 style="margin-top:0">حسب الاختبار</h3>
@@ -1679,14 +1422,13 @@ function finishQuiz(){stopSpeak();window._resultScreen=true;const c=quizCtx;if(!
  h+=`${mistN?`<button class="btn gold" onclick="quiz('mistakes')">أصلح أخطاءك الآن (${mistN}) 🎯</button>`:""}
   <button class="btn" onclick="show('home')">تابع المسار</button>
   <button class="btn ghost" onclick="show('exam')">محاكاة جديدة</button></div>`;
- $("#app").innerHTML=h+adCard("session");
- adState().sessionsDone++;save();
+ $("#app").innerHTML=h;
+ save();
  window.scrollTo(0,0);focusHeading();
 }
 
 /* ---------- المراجعة المتباعدة ---------- */
-function review(){
- try{prompt("context:busy","");}catch(e){}pushNav("review",()=>show("home"));
+function review(){pushNav("review",()=>show("home"));
  const due=Object.entries(state.srs).filter(([,x])=>x.due<=today());
  if(!due.length){$("#app").innerHTML=`<div class="result">${mascot()}<h2>لا بطاقات مستحقة اليوم 🎉</h2>
   <p>أنهِ عقدة في المسار لتوليد بطاقات مراجعة.</p>
@@ -1985,7 +1727,7 @@ function library(){
    <button class="btn gold" onclick="openBookPage(+document.querySelector('#bookPageInput').value)">اذهب إلى الصفحة</button></div>
    <div class="tts-row"><button class="btn ghost" onclick="openBookPage(1)">من الصفحة الأولى</button>
    ${state.bookPage?`<button class="btn blue" onclick="openBookPage(${state.bookPage})">استأنف من صفحة ${state.bookPage}</button>`:""}</div></section>
-  ${ad()}`;
+  `;
  updateLibraryStatus();
 }
 
@@ -2096,10 +1838,9 @@ function deepQuestions(l){
 }
 let deepCtx=null;
 function deepLesson(i){pushNav("deep",()=>show("library"));
- lessonAdGate(DEEP_LESSONS[i].title,()=>startDeepLessonNow(i),null,
+ lessonGate(DEEP_LESSONS[i].title,()=>startDeepLessonNow(i),null,
   state.done[DEEP_LESSONS[i].id]?0:POINTS.deep,"deep:"+DEEP_LESSONS[i].id);}
 function startDeepLessonNow(i){
- try{prompt("context:busy","");}catch(e){}
  const l=DEEP_LESSONS[i];deepCtx={i,l,qs:deepQuestions(l),qi:0,correct:0,sel:null};
  $("#app").innerHTML=`<button class="btn ghost" onclick="show('library')">عودة إلى المكتبة</button>
   <article class="card deep-unit" id="deepUnit" style="margin-top:12px"><button class="btn ghost" data-full-btn="deepUnit" aria-pressed="false" onclick="fullEl('deepUnit')">⛶ ملء الشاشة</button><p class="q-kind">${esc(l.track)} · ${l.minutes||10} دقائق · ${esc(l.source||"")}</p>
@@ -2213,7 +1954,7 @@ function maps(){
    <input id="mapSearch" type="search" value="${esc(mapQuery)}" placeholder="مثال: سوس، الأطلس، المتوسط…" oninput="mapQuery=this.value;maps();const e=document.querySelector('#mapSearch');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></label>
    <p class="meta">${shown.length} خريطة · تقدم محفوظ لكل خريطة</p></div>
   ${shown.length?shown.map(({m,i})=>mapCard(m,i)).join(""):`<div class="card empty">لا خرائط مطابقة لبحثك.</div>`}
-  ${ad()}`;
+  `;
  bindPinchAll();
  if(mapTest){const i=mapTest.map;document.querySelector("#mapSvg"+i)?.classList.add("testing");
   setMapNamesHidden(i,true);renderMapTestQ("اختبار الموقع:");}
