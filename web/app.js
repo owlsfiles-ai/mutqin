@@ -471,7 +471,7 @@ function show(v,route){stopSpeak();window._resultScreen=false;
 document.querySelectorAll("#bottomNav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 document.querySelectorAll(".section-links a").forEach(a=>a.addEventListener("click",e=>{
  e.preventDefault();show(parseRoute(a.getAttribute("href")));}));
-window.addEventListener("hashchange",()=>{
+window.addEventListener("hashchange",()=>{if(location.hash==="#app")return;
  if(!_histReady)return;
  const r=parseRoute(location.hash);
  if(r.route===currentRoute&&r.view===view)return;
@@ -680,6 +680,7 @@ function sheet(kind,title,body,btnLabel,onBtn){
   if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
 }
 function closeSheet(){$("#sheetRoot").innerHTML="";window._sheetAction=null;
+ if(window._sheetCancelHook){const h=window._sheetCancelHook;window._sheetCancelHook=null;h();}
  const safeHome=view==="home"&&state.onboarded&&!window._activeSession
   &&!window._resultScreen;
  if(!document.querySelector("#viewer"))setBackgroundInert(false);
@@ -1459,7 +1460,11 @@ function extendQuizTimer(){if(!quizCtx)return;quizCtx.seconds+=60;const el=$("#t
 function saveQuizSession(){const c=quizCtx;if(!c||c.kind==="diag"||c.finished)return;
  try{state.session={kind:"quiz",quizKind:c.kind,unit:c.unit,from:c.from,token:c.token,
   qs:c.qs,i:c.i+(c.pendingNext?1:0),answers:c.answers,seconds:c.seconds,pointsAtStart:normalizePointsValue(c.pointsAtStart)};save();}catch(e){}}
-function exitQuiz(){stopSpeak();const c=quizCtx;clearInterval(c.timer);
+function exitQuiz(){stopSpeak();const c=quizCtx;clearInterval(c.timer);c.timer=null;
+ const _resumeTimer=()=>{if(quizCtx===c&&c.seconds>0&&!c.timer&&!c.finished){
+  c.timer=setInterval(()=>{if(c.paused)return;c.seconds--;const el=$("#timer");
+   if(el)el.textContent=fmt(c.seconds);if(c.seconds<=0)finishQuiz();},1000);}};
+ window._sheetCancelHook=_resumeTimer;
  if(c.i>0||c.answers.length)sheet("info","تخرج من المحاكاة؟",
   "إجاباتك ومؤقتك محفوظة؛ ستجد زر الاستئناف في الرئيسية.",
   "احفظ واخرج",()=>{saveQuizSession();closeSheet();show(c.from||"home");});
@@ -2862,7 +2867,8 @@ function closeTopLayer(){
   document.body.classList.remove("fs-open");syncFullButtons();return true;}
  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return true;}
  if(document.querySelector("#sheetRoot .sheet")){
-  stopSpeak();closeSheet();return true;}
+  stopSpeak();const act=window._sheetAction;
+  if(act){window._sheetAction=null;act();}else closeSheet();return true;}
  if(navStack.length){const top=navStack.pop();
   if(quizCtx&&quizCtx.timer)clearInterval(quizCtx.timer);
   restoringNav=true;try{top.restore();}finally{restoringNav=false;}return true;}
