@@ -1,4 +1,4 @@
-@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Regular.ttf);font-display:swap}@font-face{font-family:"Noto Kufi Arabic";src:url(fonts/NotoKufiArabic-Bold.ttf);font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-Regular.woff2) format("woff2"),url(fonts/NotoNaskhArabic-Regular.ttf) format("truetype");font-display:swap}@font-face{font-family:"Noto Kufi Arabic";src:url(fonts/NotoKufiArabic-Bold.woff2) format("woff2"),url(fonts/NotoKufiArabic-Bold.ttf) format("truetype");font-display:swap}
 :root{
  --green:#0b7a55;--green2:#12a56f;--green-dark:#075c40;--mint:#e7f7ef;
  --gold:#f5b301;--gold2:#ffd23f;--ink:#17352a;--muted:#4f6459;--surface:#fff;--surface2:#eef6f0;--read-size:18px;
@@ -563,3 +563,13 @@ html{scroll-padding-top:84px;scroll-padding-bottom:96px}
 .plate-card:focus-visible,.map-region:focus-visible{outline-color:#8a5a00}
 @media print{#hud,#bottomNav,.sheet,.viewer,#sheetRoot{display:none!important}body{background:#fff!important;color:#000!important}#app{padding:0!important}}
 @media(forced-colors:active){button,.card,.chip{border:1px solid ButtonText}.progress-fill{forced-color-adjust:none;background:Highlight}}
+
+.skip-link{position:fixed;inset-block-start:-100px;inset-inline-start:16px;z-index:9999;background:#075c40;color:#fff;padding:12px 18px;border-radius:0 0 14px 14px;font-weight:800}.skip-link:focus{inset-block-start:0;outline:3px solid #f5b301;outline-offset:2px}
+@media (prefers-reduced-data:reduce){*{scroll-behavior:auto!important}}
+
+#bookPageImg{display:block;width:100%;height:auto;background:#fff;border-radius:8px}.book-nav-visible{display:flex;gap:10px;margin:12px 0}.book-nav-visible .btn{flex:1;min-height:52px}#bookPageStatus{text-align:center;margin:8px 0}
+
+:root{--line:#8aa79a}.bar{background:#cfe0d6}.bar>i{background:#075c40}.bar.gold>i{background:#8a6100}button:disabled{color:#33463c!important;background:#d8e2da!important;opacity:1}
+
+.viewer-book .viewer-body img#bookPageImg{width:100%;height:auto;max-height:none;object-fit:contain}
+@media(min-width:720px){.viewer-book .viewer-body{max-width:860px;margin:auto;width:100%}}

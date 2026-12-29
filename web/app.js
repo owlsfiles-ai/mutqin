@@ -28,7 +28,7 @@ function mergeExtraContent(){
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_EDU")&&typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_EDU");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_SPEC")&&typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_SPEC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);}
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_SPEC")&&typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_SPEC");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);}
- if(!_mergedExtras.has("EXTRA_MAPS")&&typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"){_mergedExtras.add("EXTRA_MAPS");{EXTRA_MAPS.forEach(m=>{m.schematic=true;m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});MAPS.push(...EXTRA_MAPS);}}
+ if(!_mergedExtras.has("EXTRA_MAPS")&&typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"&&!MAPS._extraMerged){_mergedExtras.add("EXTRA_MAPS");{EXTRA_MAPS.forEach(m=>{m.schematic=true;m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});MAPS.push(...EXTRA_MAPS);MAPS._extraMerged=true;}}
 }
 const CONTENT_GROUPS={
  questions:["bank360.js","lessons-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
@@ -46,7 +46,7 @@ function contentLoading(what){$("#app").innerHTML=`<div class="result" role="sta
 const DEFAULT_STATE={xp:0,gems:0,hearts:5,done:{},diag:null,mistakes:{},srs:{},
  streak:0,lastDay:null,badges:[],goal:30,exams:0,onboarded:false,
  todayXp:0,todayDate:null,nodesToday:0,freezes:2,history:[],bookPage:null,
- mapSeen:{},mapScores:{},deepScores:{},awarded:{},theme:"light",readSize:18,voiceAuto:true,examDate:null,bookPos:null,bookmarks:[],bookRead:{},
+ mapSeen:{},mapScores:{},deepScores:{},awarded:{},theme:"auto",readSize:18,voiceAuto:false,examDate:null,bookPos:null,bookmarks:[],bookRead:{},
  activity:{},reviewsToday:0,fixesToday:0,session:null,streakSaved:null,reminderTime:null,flagged:{},
  points:null,pointsLedger:[],trainDeduct:{},deductDay:{date:null,total:0},pointsDay:{date:null,correct:0,grantDate:null,streakDate:null,completion:0},openedContent:{},voiceRate:1,
  voiceInTests:true,voiceInLessons:true,vibration:true,reduceMotion:false};
@@ -81,7 +81,7 @@ function sanitizeState(v){
  for(const k of["examDate","lastDay","todayDate"]){
   if(v[k]===undefined)continue;
   if(v[k]!==null&&!validDate(v[k]))return null;clean[k]=v[k];}
- if(v.theme!==undefined){if(v.theme!=="light"&&v.theme!=="dark")return null;clean.theme=v.theme;}
+ if(v.theme!==undefined){if(!["light","dark","auto"].includes(v.theme))return null;clean.theme=v.theme;}
  for(const k of["voiceAuto","onboarded","voiceInTests","voiceInLessons","vibration","reduceMotion"]){
   if(v[k]===undefined)continue;
   if(typeof v[k]!=="boolean")return null;clean[k]=v[k];}
@@ -236,7 +236,7 @@ for(const[id,c]of Object.entries(state.srs)){
  if(!c.front||!c.back){c.front="ما المفهوم المفتاحي الذي يلخص هذا الدرس؟";c.back=c.back||id;}
  c.step=c.step||0;
 }
-function applySettings(){document.body.classList.toggle("dark",state.theme==="dark");
+function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);
  document.body.classList.toggle("reduce-motion",!!state.reduceMotion);
  document.documentElement.style.setProperty("--read-size",(state.readSize||18)+"px");
  document.documentElement.style.setProperty("--ui-scale",String((state.readSize||18)/18));}
@@ -411,7 +411,7 @@ function show(v){stopSpeak();window._resultScreen=false;
  if(_histReady&&!restoringNav&&v!==view)histPush(v);
  if(typeof quizCtx!=="undefined"&&quizCtx&&quizCtx.timer){clearInterval(quizCtx.timer);quizCtx.timer=null;saveQuizSession();}
  if(typeof oralTimer!=="undefined"&&oralTimer){clearInterval(oralTimer);oralTimer=null;}
- view=v;if(v!=="diagnostic")window._activeSession=null;
+ view=v;document.title=({home:"مُتقِن لمباراة التعليم",exam:"التدريب — مُتقِن",oral:"الشفوي — مُتقِن",library:"المكتبة — مُتقِن",maps:"الخرائط — مُتقِن",diagnostic:"التشخيص — مُتقِن"})[v]||"مُتقِن لمباراة التعليم";if(v!=="diagnostic")window._activeSession=null;
  navStack.length=0;closeSheet();applySettings();
  document.querySelectorAll("#bottomNav button").forEach(b=>{const on=b.dataset.view===v||(v==="diagnostic"&&b.dataset.view==="exam");
   b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -440,7 +440,7 @@ function settingsToggle(label,on,fn){
 function refreshSettingsInPlace(){
  const vals={setVoiceInTests:state.voiceInTests!==false,
   setVoiceInLessons:state.voiceInLessons!==false,
-  setVoiceAuto:state.voiceAuto!==false,
+  setVoiceAuto:state.voiceAuto===true,
   setReduceMotion:!!state.reduceMotion,
   setVibration:state.vibration!==false};
  document.querySelectorAll("[data-toggle]").forEach(b=>{
@@ -462,15 +462,15 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
   <p><b>الصوت في الدروس</b> — مستقل تمامًا: إيقافه لا يؤثر في الاختبارات، وإيقاف صوت الاختبارات لا يؤثر في الدروس.</p>
   ${settingsToggle("الصوت في الدروس",state.voiceInLessons!==false,"setVoiceInLessons")}
   <p>قراءة السؤال تلقائيًا عند ظهوره (حيث الصوت مفعّل)</p>
-  ${settingsToggle("التشغيل التلقائي",state.voiceAuto!==false,"setVoiceAuto")}
+  ${settingsToggle("التشغيل التلقائي",state.voiceAuto===true,"setVoiceAuto")}
   <p>سرعة القراءة الافتراضية المحفوظة</p>
   <div class="settings-row" role="radiogroup" aria-label="سرعة القراءة">${VOICE_RATES.map((r,i,arr)=>`<button class="btn ${state.voiceRate===r?"gold":"ghost"}" role="radio" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" data-choice="voiceRate" data-val="${r}" aria-checked="${state.voiceRate===r}" onclick="setVoiceRate(${r})">×${r}</button>`).join("")}</div>
   <p class="meta">القراءة بصوت آلي من محرك نطق جهازك، لا صوت بشري. قد يعالج مزوّد محرك النطق نص السؤال وفق سياسته.</p>
  </section>
  <section class="settings-group" data-k="مظهر ليلي خط حركة اهتزاز وصولية">
   <h3>المظهر والوصولية</h3>
-  <div class="settings-row" role="radiogroup" aria-label="المظهر"><button class="btn ${state.theme!=="dark"?"gold":"ghost"}" role="radio" aria-posinset="1" aria-setsize="2" onkeydown="radioKeys(event)" data-choice="theme" data-val="light" aria-checked="${state.theme!=="dark"}" onclick="setTheme('light')">وضع فاتح</button>
-  <button class="btn ${state.theme==="dark"?"gold":"ghost"}" role="radio" aria-posinset="2" aria-setsize="2" onkeydown="radioKeys(event)" data-choice="theme" data-val="dark" aria-checked="${state.theme==="dark"}" onclick="setTheme('dark')">وضع ليلي أسود</button></div>
+  <div class="settings-row" role="radiogroup" aria-label="المظهر"><button class="btn ${state.theme!=="dark"&&state.theme!=="light"?"gold":"ghost"}" role="radio" aria-posinset="1" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="auto" aria-checked="${state.theme!=="dark"&&state.theme!=="light"}" onclick="setTheme('auto')">تلقائي</button><button class="btn ${state.theme==="light"?"gold":"ghost"}" role="radio" aria-posinset="2" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="light" aria-checked="${state.theme==="light"}" onclick="setTheme('light')">وضع فاتح</button>
+  <button class="btn ${state.theme==="dark"?"gold":"ghost"}" role="radio" aria-posinset="3" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="dark" aria-checked="${state.theme==="dark"}" onclick="setTheme('dark')">وضع ليلي أسود</button></div>
   <p>حجم خط القراءة</p><div class="settings-row" role="radiogroup" aria-label="حجم خط القراءة">
   ${[16,18,20,22,24].map((n,i,arr)=>`<button class="btn ${state.readSize===n?"gold":"ghost"}" role="radio" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" data-choice="readSize" data-val="${n}" aria-checked="${state.readSize===n}" aria-label="حجم خط القراءة ${n}" onclick="setReadSize(${n})">${n}</button>`).join("")}</div>
   <p>تقليل الحركة والرسوم المتحركة</p>
@@ -483,9 +483,14 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
   <p>هدفك اليومي (نقاط خبرة)</p><div class="settings-row" role="radiogroup" aria-label="الهدف اليومي">
   ${[10,20,30,50].map((m,i,arr)=>`<button class="btn ${state.goal===m?"gold":"ghost"}" role="radio" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" data-choice="goal" data-val="${m}" aria-checked="${state.goal===m}" onclick="setGoalSetting(${m})">${m} نقطة</button>`).join("")}</div>
   <p>تاريخ المباراة ووقت تذكير يومي داخل التطبيق فقط (لا إشعارات ولا إذن إشعارات؛ يظهر التنبيه أثناء استعمالك التطبيق في ذلك الوقت)</p>
-  <div class="settings-row"><input type="date" id="examDateSetting" class="date-input" value="${esc(state.examDate||"")}" aria-label="تاريخ المباراة">
-  <input type="time" id="reminderSetting" class="date-input" value="${esc(state.reminderTime||"")}" aria-label="وقت التذكير اليومي"></div>
+  <div class="settings-row"><label>تاريخ المباراة<input type="date" id="examDateSetting" class="date-input" value="${esc(state.examDate||"")}" aria-label="تاريخ المباراة"></label><label>وقت التذكير<input type="time" id="reminderSetting" class="date-input" value="${esc(state.reminderTime||"")}" aria-label="وقت التذكير اليومي"></label></div>
   <button class="btn ghost" onclick="savePlanSettings()">حفظ الخطة</button>
+ </section>
+ <section class="settings-group" data-k="تثبيت تطبيق دون إنترنت اتصال">
+  <h3>التثبيت ودون إنترنت</h3>
+  <p class="meta" id="installStatus">${window.matchMedia&&matchMedia("(display-mode: standalone)").matches?"مُتقِن يعمل الآن كتطبيق مثبّت.":window._installPrompt?"يمكنك تثبيت مُتقِن على جهازك لفتحه كتطبيق.":"إن لم يظهر زر التثبيت، استعمل «إضافة إلى الشاشة الرئيسية» من قائمة متصفحك."}</p>
+  <p class="meta">حالة الاتصال: <b id="onlineStatus">${navigator.onLine?"متصل":"دون إنترنت — المحتوى المحفوظ يعمل"}</b></p>
+  ${window._installPrompt?'<button class="btn" onclick="installApp()">تثبيت مُتقِن</button>':""}
  </section>
  <section class="settings-group" data-k="نقاط تقدم تصدير استيراد إعادة تعيين خصوصية">
   <h3>النقاط والتقدم والخصوصية</h3>
@@ -497,6 +502,13 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
   <button class="btn ghost" style="margin-top:10px" onclick="resetProgressConfirm()">إعادة تعيين التقدم…</button>
  </section>`,
  "تم",closeSheet);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._installPrompt=e;});
+window.addEventListener("appinstalled",()=>{window._installPrompt=null;toast("ثُبّت مُتقِن على جهازك");});
+async function installApp(){const p=window._installPrompt;if(!p)return toast("استعمل «إضافة إلى الشاشة الرئيسية» من قائمة متصفحك");
+ p.prompt();const r=await p.userChoice;window._installPrompt=null;
+ toast(r&&r.outcome==="accepted"?"جارٍ تثبيت مُتقِن":"أُلغي التثبيت");closeSheet();}
+window.addEventListener("offline",()=>toast("انقطع الاتصال — المحتوى المحفوظ يعمل دون إنترنت"));
+window.addEventListener("online",()=>toast("عاد الاتصال"));
 function filterSettings(q){
  q=String(q||"").trim();let visible=0;
  const nq=typeof normAr==="function"?normAr(q):q;
@@ -570,6 +582,7 @@ function importProgress(){closeSheet();
    if(typeof oralTimer!=="undefined"&&oralTimer)clearInterval(oralTimer);
    lessonCtx=null;quizCtx=null;save();closeSheet();show("home");}
   catch(e){sheet("info","نص غير صالح","تعذر قراءة نص التقدم؛ تحقق من نسخه كاملًا.","حسنًا",closeSheet);}});}
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(state.theme==="auto")applySettings();});
 function setTheme(theme){state.theme=theme;save();applySettings();refreshSettingsInPlace();}
 function setVoiceAuto(on){state.voiceAuto=on;if(!on)stopSpeak();save();refreshSettingsInPlace();}
 function setReadSize(n){state.readSize=n;save();applySettings();refreshSettingsInPlace();}
@@ -650,6 +663,7 @@ function onboarding(){
 }
 function radioKeys(e){const g=e.currentTarget.closest('[role=radiogroup]');if(!g)return;
  const items=[...g.querySelectorAll('[role=radio]:not(:disabled)')];const i=items.indexOf(e.currentTarget);
+ if(e.key==="Home"||e.key==="End"){e.preventDefault();const n=e.key==="Home"?items[0]:items[items.length-1];if(n){n.focus();n.click();}return;}
  let n=null;if(e.key==='ArrowDown'||e.key==='ArrowLeft')n=items[(i+1)%items.length];
  else if(e.key==='ArrowUp'||e.key==='ArrowRight')n=items[(i-1+items.length)%items.length];
  if(n){e.preventDefault();n.focus();n.click();}}
@@ -715,7 +729,7 @@ function openChest(uid){const key="chest:"+uid;
 function home(){
  if(!state.onboarded)return onboarding();
  touchDay();
- const total=allLessons().length,doneN=Object.keys(state.done).length;
+ const total=allLessons().length,doneN=allLessons().filter(l=>state.done[l.id]).length;
  const due=Object.values(state.srs).filter(x=>x.due<=today()).length;
  const pct=Math.min(100,Math.round(state.todayXp/state.goal*100));
  let h="";
@@ -1134,13 +1148,13 @@ function subOf(q){if(q.sub)return q.sub;
  if(q.unit==="hist")return"spec-hist";if(q.unit==="geo")return"spec-geo";return"spec-cit";}
 const allQuestions=()=>[...QUESTIONS,...(typeof BANK360!=="undefined"?BANK360:[])];
 let _questionsIndexed=false;
-function indexQuestions(){if(_questionsIndexed)return;_questionsIndexed=true;
+function indexQuestions(){_questionsIndexed=true;
  allQuestions().forEach(q=>{if(!q.sub)q.sub=subOf(q);});
- QUESTIONS.forEach((q,i)=>q.id="q"+i);
+ QUESTIONS.forEach((q,i)=>{q._legacy="q"+i;let h=5381;const t=q.q+"|"+(q.axis||"");for(let k=0;k<t.length;k++)h=((h<<5)+h+t.charCodeAt(k))>>>0;q.id="qh"+h.toString(36);});
  (typeof BANK360!=="undefined"?BANK360:[]).forEach(q=>q.id="b"+q.sim+"-"+q.n);
  for(const links of[(typeof LESSON_LINKS!=="undefined"?LESSON_LINKS:{}),EXTRA_LINKS])
   for(const[lid,ids]of Object.entries(links))
-   ids.forEach(id=>{const q=allQuestions().find(x=>x.id===id);if(!q)return;
+   ids.forEach(id=>{const q=allQuestions().find(x=>x.id===id||x._legacy===id);if(!q)return;
     q.lessons=q.lessons||[];if(!q.lessons.includes(lid))q.lessons.push(lid);});}
 /* ربط متعدد: السؤال الواحد قد يخدم درسين متقاربين دون أن يُنتزع من أحدهما،
    فلا تجوّع روابط الدروس الأصلية الدروسَ الإضافية ولا العكس. */
@@ -1776,7 +1790,7 @@ function library(){
    <div class="filter-row" role="group" aria-label="تصفية المكتبة">${subjects.map(s=>`<button class="filter-chip ${libraryFilter===s?"sel":""}" data-library-filter="${s}" aria-pressed="${libraryFilter===s}" onclick="librarySetFilter('${s}')">${s}</button>`).join("")}</div></div>
   <div id="libraryResults">${libraryResultsHtml()}</div>
   <section class="card library-book"><h2>الكتاب الوافي — داخل التطبيق</h2>
-   <p class="reading">577 صفحة مقسمة إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف.</p>
+   <p class="reading">نص الكتاب مقسم إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف.</p>
    ${state.bookPos?`<button class="btn gold" onclick="openChapter(${state.bookPos[0]},${state.bookPos[1]})">استأنف القراءة: ${esc(BOOK[state.bookPos[0]].chapters[state.bookPos[1]].t)}</button>`:""}
    <div class="word-card">
     <div><h3>نسخة Word للكتاب</h3>
@@ -1791,7 +1805,7 @@ function library(){
      <span class="grow"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${p.chapters.length} فصلًا · قرأت ${read}</span></span><span aria-hidden="true">‹</span></button>`;}).join("")}</div>
    ${state.bookmarks.length?`<h3>علاماتي</h3><div class="filter-row">${state.bookmarks.map(([pi,ci])=>`<button class="filter-chip" onclick="openChapter(${pi},${ci})">${esc(BOOK[pi].chapters[ci].t)}</button>`).join("")}</div>`:""}
    <p class="meta">طريقة الدراسة: اقرأ فصلًا، أجب عن أسئلته قبل قراءة التصحيح، اختم بمحاكاة مؤقتة، ثم أصلح أخطاءك بمراجعة متباعدة.</p></section>
-  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">594 صفحة داخل التطبيق. تُفتح الصفحة المطلوبة مباشرة في عارض الكتاب. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
+  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">594 صفحة مصورة داخل التطبيق بعرض داخلي خفيف يعمل على الهاتف دون عارض PDF خارجي، وكل صفحة تُحمّل وحدها عند فتحها. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
    <div class="tts-row"><label class="book-search" style="flex:1">رقم الصفحة (1–594)
     <input id="bookPageInput" type="number" min="1" max="594" inputmode="numeric" placeholder="مثال: 250" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
    <button class="btn gold" onclick="openBookPage(+document.querySelector('#bookPageInput').value)">اذهب إلى الصفحة</button></div>
@@ -1804,7 +1818,7 @@ function library(){
 /* ---------- قارئ الكتاب الداخلي ---------- */
 function mdLite(md){
  const lines=md.split("\n");let h="",inTable=false,inList=false;
- const inline=t=>esc(t).replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(m,a,u)=>`<img src="${u}" alt="${a}" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">`).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+ const inline=t=>esc(t).replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(m,a,u)=>/^(visual|maps-v2|plates|library)\/[\w./-]+\.(webp|png|jpg)$/.test(u)?`<img src="${u}" alt="${a}" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">`:"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
  for(const raw of lines){
   const line=raw.trim();
   if(line.startsWith("|")){
@@ -1898,6 +1912,11 @@ function deepQuestions(l){
     الخضراء وول ستريت. كل درس معمق له 6 أسئلة مرتبطة على الأقل،
     فيدور اختيار الخمسة فعلًا بين المحاولات والأيام. */
  const seen=new Set(),linked=[];
+ if(/^deep-wa-aud-\d+$/.test(l.id)){
+  const pool=allQuestions().filter(q=>q.lesson==="deep-wa-aud-01");
+  const idx=parseInt(l.id.slice(-2),10)-1;
+  return pool.filter((_,j)=>j%62===idx).slice(0,5);}
+ if(l.id==="deep-o1")return allQuestions().filter(q=>q.track==="education"||q.unit==="psy").slice(0,5);
  for(const q of allQuestions())
   if((q.lesson===l.id||(q.lessons&&q.lessons.includes(l.id)))&&!seen.has(q.id)){
    seen.add(q.id);linked.push(q);}
@@ -1962,7 +1981,7 @@ function answerDeep(){stopSpeak();
  const nb=document.querySelector("#deepNext");if(nb)nb.focus({preventScroll:true});
 }
 function finishDeep(){stopSpeak();
- const c=deepCtx,l=c.l,pct=Math.round(c.correct/c.qs.length*100);
+ const c=deepCtx,l=c.l,pct=c.qs.length?Math.round(c.correct/c.qs.length*100):0;
  state.deepScores[l.id]=pct;
  const first=!state.done[l.id]&&pct>=60;
  if(pct>=60){
@@ -1997,6 +2016,10 @@ function toggleMapLabels(i){
  const btn=document.querySelector(`[data-map-labels-btn="${i}"]`);
  if(btn){btn.setAttribute("aria-pressed",String(show));
   btn.textContent=show?"إخفاء التسميات":"إظهار التسميات";}}
+let _mapSearchTimer=null;
+function mapSearchInput(el){mapQuery=el.value;clearTimeout(_mapSearchTimer);
+ _mapSearchTimer=setTimeout(()=>{const pos=el.selectionStart;maps();
+  const e=document.querySelector("#mapSearch");if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(_){}}},220);}
 function maps(){
  if(typeof MAPS==="undefined"){
   $("#app").innerHTML=`<div class="result">${mascot()}<h2 tabindex="-1">جارٍ فتح الخرائط…</h2><p class="meta">خرائط تفاعلية بمصادر مفتوحة الترخيص.</p></div>`;
@@ -2016,12 +2039,12 @@ function maps(){
     maps();});});return;}
  const ms=(typeof MAPS!=="undefined")?MAPS:[];
  const q=mapQuery.trim();
- const shown=ms.map((m,i)=>({m,i})).filter(({m})=>!q||[m.title,m.desc,...m.regions.map(r=>r.name+" "+r.info)].join(" ").includes(q));
+ const nq=normAr(q);const shown=ms.map((m,i)=>({m,i})).filter(({m})=>!q||normAr([m.title,m.desc,...m.regions.map(r=>r.name+" "+r.info)].join(" ")).includes(nq));
  $("#app").innerHTML=`<div class="hero" style="padding-top:8px">${mascot()}
   <h1 style="font-size:28px">خرائط تفاعلية</h1>
   <p>اقرأ التسميات والمفتاح والمقياس والشمال، ثم اختبر موقعك. خرائط جغرافية متسقة مبسطة تعليميًا لا حدود رسمية مساحية.</p></div>
   <div class="searchbar"><label>ابحث في الخرائط والمناطق
-   <input id="mapSearch" type="search" value="${esc(mapQuery)}" placeholder="مثال: سوس، الأطلس، المتوسط…" oninput="mapQuery=this.value;maps();const e=document.querySelector('#mapSearch');e.focus();e.setSelectionRange(e.value.length,e.value.length)"></label>
+   <input id="mapSearch" type="search" value="${esc(mapQuery)}" placeholder="مثال: سوس، الأطلس، المتوسط…" oninput="mapSearchInput(this)"></label>
    <p class="meta">${shown.length} خريطة · تقدم محفوظ لكل خريطة</p></div>
   ${shown.length?shown.map(({m,i})=>mapCard(m,i)).join(""):`<div class="card empty">لا خرائط مطابقة لبحثك.</div>`}
   `;
@@ -2070,7 +2093,7 @@ function mapCard(m,i){
   <p class="meta">تقدمك: استكشفت ${Object.keys(state.mapSeen).filter(k=>k.startsWith(m.id+":")).length}/${m.regions.length} منطقة${state.mapScores[m.id]!==undefined?` · أفضل اختبار موقع ${state.mapScores[m.id]}%`:""}</p>
   <div class="map-tools"><span class="pinch-hint">مرّر الصفحة بإصبع فوق الخريطة · قرّب إصبعيك أو باعدهما للتكبير والتصغير · اسحب للتحريك بعد التكبير · نقرة مزدوجة للإعادة</span>
    <button class="btn ghost" data-map-labels-btn="${i}" aria-pressed="${showLabels}" onclick="toggleMapLabels(${i})">${showLabels?"إخفاء التسميات":"إظهار التسميات"}</button>
-   <button class="btn gold" onclick="startMapTest(${i})">اختبار الموقع</button><button class="btn ghost" data-full-btn="mapCard${i}" aria-pressed="false" onclick="fullEl('mapCard${i}')">⛶ ملء الشاشة</button><button class="btn blue" aria-label="مشاركة ${esc(m.title)} صورة بالأسماء" onclick="shareMap(${i},true)">↗ مشاركة بالأسماء</button><button class="btn ghost" aria-label="مشاركة ${esc(m.title)} صورة دون أسماء للاختبار الذاتي" onclick="shareMap(${i},false)">↗ مشاركة دون أسماء</button></div>
+   <button class="btn gold" onclick="startMapTest(${i})">اختبار الموقع</button><button class="btn ghost" data-full-btn="mapCard${i}" aria-pressed="false" onclick="fullEl('mapCard${i}')">⛶ ملء الشاشة</button><button class="btn blue" aria-label="تنزيل ${esc(m.title)} صورة بالأسماء" onclick="downloadMap(${i},true)">⬇ تنزيل بالأسماء</button><button class="btn ghost" aria-label="تنزيل ${esc(m.title)} صورة دون أسماء للاختبار الذاتي" onclick="downloadMap(${i},false)">⬇ تنزيل دون أسماء</button></div>
   <div id="mapTest${i}" aria-live="polite"></div>${m.image?`<details class="map-ref"><summary>الخريطة المرجعية المطبوعة (مفتاح ومقياس وشمال)</summary><figure class="map-figure pinch-surface" data-pinch><img class="plate-img pinch-target" style="object-fit:contain" src="${m.image}" alt="خريطة: ${esc(m.title)}" loading="lazy"><figcaption class="meta">${esc(m.source||"")}</figcaption></figure></details>`:""}
   <div class="map-wrap pinch-surface" data-pinch><svg class="map-svg pinch-target" id="mapSvg${i}" viewBox="${parts.join(" ")}" role="group" aria-label="${esc(m.title)}" onclick="mapTap(event,${i})">
    <rect class="${m.diagram?"map-diagram-bg":"map-sea"}" x="${parts[0]}" y="${parts[1]}" width="${parts[2]}" height="${parts[3]}"/>${m.arrows?`<defs><marker id="mapArrow${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#075c40"/></marker></defs>`:""}
@@ -2192,15 +2215,25 @@ function buildMapExportSvg(i,withNames){
   +`<text x="${W-pad}" y="${footY+srcLines.length*40+8}" text-anchor="end" font-size="29" font-weight="800" fill="#075c40">مُتقِن لمباراة التعليم · ${SHARE_RIGHTS}</text>`;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>${MAP_EXPORT_STYLE} text{font-family:sans-serif}</style><rect width="${W}" height="${H}" fill="#ffffff"/><rect width="${W}" height="${headH-18}" fill="#075c40"/><text x="${W-pad}" y="82" text-anchor="end" font-size="${titleSize}" font-weight="900" fill="#ffffff">${esc(m.title)}${withNames?"":" — دون أسماء"}</text><text x="${W-pad}" y="126" text-anchor="end" font-size="30" fill="#cde7d8">مُتقِن لمباراة التعليم · ${m.diagram?"لوحة تعليمية تفاعلية":m.schematic?"لوحة تخطيطية تعليمية":"خريطة تفاعلية"}</text>${inner}${legend}${foot}</svg>`;
  return {svg,W,H};}
-async function shareMap(i,withNames){
+async function downloadMap(i,withNames){
  const m=MAPS[i];
  try{
-  toast("جارٍ تجهيز صورة الخريطة…");
+  toast("جارٍ تجهيز صورة الخريطة للتنزيل…");
   const {svg,W,H}=buildMapExportSvg(i,withNames);
   const blob=await shareSvgToPng(svg,W,H);
-  await shareImageBlob(blob,m.title+(withNames?"":" دون أسماء"),
-   m.title+" — مُتقِن لمباراة التعليم. المصدر: "+(m.source||"")+" · "+SHARE_RIGHTS);
- }catch(e){if(e&&e.name!=="AbortError")toast("تعذرت مشاركة الخريطة الآن؛ حاول مجددًا");}}
+  const name=(m.title+(withNames?"-بالأسماء":"-دون-أسماء")).replace(/[\\/:*?"<>|\s]+/g,"-")+".png";
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.rel="noopener";
+  document.body.appendChild(a);a.click();a.remove();
+  /* iOS قد يفتح معاينة بدل التنزيل: رابط حفظ صريح بنقرة المستخدم */
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+   sheet("info","حفظ الخريطة",
+    `<p>اضغط الرابط لحفظ ملف PNG على جهازك:</p><p><a class="btn" href="${url}" download="${esc(name)}">⬇ حفظ ${esc(name)}</a></p>`,
+    "تم",closeSheet);
+  }else toast("نُزّلت الخريطة "+(withNames?"بالأسماء":"دون أسماء"));
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){toast("تعذر تنزيل الخريطة الآن؛ حاول مجددًا");}}
 async function sharePlate(i){
  const p=PLATE_LIST[i];
  try{
@@ -2627,9 +2660,11 @@ function openBookPage(n,keepSheet){
   else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و594.","حسنًا",closeSheet);
   return;}
  n=n|0;state.bookPage=n;save();
- const v=document.querySelector("#viewer"),img=v&&v.querySelector("#bookFrame");
+ const v=document.querySelector("#viewer"),img=v&&v.querySelector("#bookPageImg");
  if(v&&img&&v.dataset.book){ /* إعادة استعمال العارض: لا وميض ملء شاشة ولا فقدان بحث */
-  img.src="library/mubarat-education-book.pdf#page="+n+"&toolbar=0&navpanes=0&view=FitH";img.title="صفحة "+n+" من الكتاب";
+  img.src="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من الكتاب الوافي";
+  const st=v.querySelector("#bookPageStatus");if(st)st.textContent="جارٍ تحميل صفحة "+n+"…";
+  [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
   const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 594";
   const inp=v.querySelector("#viewerPageInput");if(inp)inp.value=n;
   const pg=v.querySelector("#bookSheetPage");if(pg)pg.textContent=n;
@@ -2639,13 +2674,20 @@ function openBookPage(n,keepSheet){
   const prev=v.querySelector("#bookPrev"),next=v.querySelector("#bookNext");
   if(prev){prev.disabled=n<=1;prev.onclick=()=>openBookPage(n-1,true);}
   if(next){next.disabled=n>=594;next.onclick=()=>openBookPage(n+1,true);}
+  const pv=v.querySelector("#bookPrevVisible"),nv=v.querySelector("#bookNextVisible");
+  if(pv){pv.disabled=n<=1;pv.onclick=()=>openBookPage(n-1,true);}
+  if(nv){nv.disabled=n>=594;nv.onclick=()=>openBookPage(n+1,true);}
+  img.onload=()=>{const st2=v.querySelector("#bookPageStatus");if(st2)st2.textContent="صفحة "+n+" من 594 — كبّر بإصبعيك أو بزر +";};
+  img.onerror=()=>{const st2=v.querySelector("#bookPageStatus");if(st2)st2.textContent="تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.";};
   /* القفز/البحث يغلق الورقة فتعود لشريطها ولا تحجب الصفحة؛
      السابق/التالي المتسلسل يبقيها مفتوحة حتى لا يعاد فتحها كل صفحة */
   if(!keepSheet)closeBookSheet();
   return;}
- const f="library/mubarat-education-book.pdf#page="+n+"&toolbar=0&navpanes=0&view=FitH";
+ const f="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";
  openViewer("الكتاب — صفحة "+n+" من 594",
-  `<iframe id="bookFrame" src="${f}" title="صفحة ${n} من الكتاب" style="width:100%;height:min(78dvh,1100px);border:0;background:#fff"></iframe><p class="meta">إن لم يظهر العارض في متصفحك، <a href="${f}" target="_blank" rel="noopener">افتح الصفحة ${n} في نافذة مستقلة</a>.</p>`+bookSheetHtml(n),"book");
+  `<p class="meta" id="bookPageStatus" role="status">جارٍ تحميل صفحة ${n}…</p><img id="bookPageImg" src="${f}" alt="صفحة ${n} من الكتاب الوافي" width="910" height="1287" decoding="async" fetchpriority="high" onload="document.querySelector('#bookPageStatus').textContent='صفحة ${n} من 594 — كبّر بإصبعيك أو بزر +'" onerror="document.querySelector('#bookPageStatus').textContent='تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.'">
+  <div class="book-nav book-nav-visible"><button id="bookPrevVisible" class="btn ghost" ${n<=1?"disabled":""} onclick="openBookPage(${n-1},true)">الصفحة السابقة</button><button id="bookNextVisible" class="btn gold" ${n>=594?"disabled":""} onclick="openBookPage(${n+1},true)">الصفحة التالية</button></div>`+bookSheetHtml(n),"book");
+ [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
  const vv=document.querySelector("#viewer");if(vv)vv.dataset.book="1";
  bindBookSheetSwipe();}
 function viewerBookSearch(q){clearTimeout(bookSearchTimer);
@@ -2694,8 +2736,10 @@ window.addEventListener("popstate",e=>{
  const target=e.state&&e.state.view;
  if(target&&target!==view){restoringNav=true;try{show(target);}finally{restoringNav=false;}}
  else if(view!=="home"){restoringNav=true;try{show("home");}finally{restoringNav=false;}}});
-applySettings();touchDay();save();show("home");
-try{history.replaceState({mutqin:1,view:"home"},"","#home");}catch(e){}
+applySettings();touchDay();save();
+const _initialView=["home","exam","oral","library","maps"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+show(_initialView);
+try{history.replaceState({mutqin:1,view:_initialView},"","#"+_initialView);}catch(e){}
 _histReady=true;
 
 /* لوحة المفاتيح: ورقة الكتاب تصعد فوقها ولا تُغطى */
@@ -2703,3 +2747,5 @@ _histReady=true;
  const upd=()=>{const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
   document.documentElement.style.setProperty("--kb",kb+"px");};
  vv.addEventListener("resize",upd);vv.addEventListener("scroll",upd);upd();})();
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
