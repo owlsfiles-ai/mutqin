@@ -2137,7 +2137,7 @@ async function sharePlate(i){
   toast("جارٍ تجهيز صورة اللوحة…");
   const img=new Image();
   await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;
-   img.src="plates-hires/"+p[0]+".webp";});
+   img.src="plates/"+p[0]+".webp";});
   const W=1600,pad=48,headH=150,footH=120;
   const imgW=W-pad*2,imgH=Math.round(imgW*img.naturalHeight/img.naturalWidth);
   const H=headH+imgH+footH;
@@ -2507,7 +2507,7 @@ document.addEventListener("fullscreenchange",()=>{
   document.body.classList.remove("fs-open");
  syncFullButtons();});
 function openPlate(i){const p=PLATE_LIST[i];const tasks=["حدّد الفكرة المحورية في اللوحة بجملة واحدة.","استخرج ثلاثة مفاهيم واربط كل مفهوم بمثال.","حوّل اللوحة إلى سؤال مباراة ثم أجب عنه دون نظر."];
- openViewer(p[1],`<img src="plates-hires/${p[0]}.webp" alt="لوحة تعليمية: ${p[1]}">
+ openViewer(p[1],`<img src="plates/${p[0]}.webp" alt="لوحة تعليمية: ${p[1]}">
  <details class="card viewer-controls"><summary>مهام تفاعلية — ${p[2]}</summary>${tasks.map((t,j)=>`<label class="chk"><input type="checkbox" onchange="this.parentElement.style.opacity=this.checked?.55:1"> ${j+1}. ${t}</label>`).join("")}
  <button class="btn blue" aria-label="مشاركة لوحة ${p[1]} صورة" onclick="sharePlate(${i})">↗ مشاركة اللوحة صورة</button> <button class="btn gold" onclick="closeViewer();show('exam')">اختبر نفسك الآن</button></details>`,"plate");}
 

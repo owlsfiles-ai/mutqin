@@ -14,5 +14,12 @@
    "type": "image/png",
    "purpose": "any maskable"
   }
- ]
+ ],
+ "id": "./",
+ "scope": "./",
+ "description": "دروس وخرائط وتدريب لمباراة التعليم بالمغرب",
+ "categories": [
+  "education"
+ ],
+ "orientation": "portrait"
 }
