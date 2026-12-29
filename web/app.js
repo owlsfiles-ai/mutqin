@@ -52,7 +52,7 @@ function mergeMapsData(){
  MAPS._extraMerged=true;}
 const CONTENT_GROUPS={
  questions:["bank360.js","lessons-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
- library:["lessons-deep.js","lessons-extra.js","boards-data.js","maps-data.js","maps-v3-data.js"],
+ library:["lessons-deep.js","lessons-extra.js","boards-data.js"],
  maps:["boards-data.js"]};
 const _readyGroups=new Set();
 function ensureContent(cb,group){group=group||"questions";
@@ -436,6 +436,9 @@ function applyRoute(r){
  else{const h=target.querySelector("summary,h1,h2,h3")||target;
   if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}}
 function histPush(v){if(!_histReady)return;try{history.pushState({mutqin:1,view:v,route:currentRoute},"","#"+currentRoute);}catch(e){}}
+let _layerSeq=0;
+function layerPush(){if(!_histReady)return;_layerSeq++;
+ try{history.pushState({mutqin:1,layer:_layerSeq,view:view,route:currentRoute},"","#"+currentRoute);}catch(e){}}
 function pushNav(label,restore){if(restoringNav)return;
  /* إعادة الدخول الذاتي (فصل تالٍ، بطاقة مراجعة تالية) لا تكدّس ضغطات
     رجوع ميتة: إدخال واحد لكل سياق، تُحدّث وجهته بأحدث حالة. */
@@ -666,7 +669,7 @@ function setBackgroundInert(on){
  const phone=document.querySelector("#shell");
  if(phone){if(on)phone.setAttribute("inert","");else phone.removeAttribute("inert");}}
 function sheet(kind,title,body,btnLabel,onBtn){
- if(!document.querySelector("#sheetRoot .sheet"))sheetReturnFocus=document.activeElement;
+ if(!document.querySelector("#sheetRoot .sheet")){sheetReturnFocus=document.activeElement;layerPush();}
  window._sheetAction=(kind==="good"||kind==="bad")?onBtn:null;
  $("#sheetRoot").innerHTML=`<div class="sheet ${kind}" role="dialog" aria-modal="true" aria-label="${esc(String(title).replace(/<[^>]*>/g,""))}"><h3>${title}</h3><div>${body}</div>
   <button class="btn ${kind==="bad"?"":"gold"}" id="sheetBtn">${btnLabel}</button>${kind==="good"||kind==="bad"?"":'<button class="btn ghost" id="sheetCancel">إلغاء</button>'}</div>`;
@@ -1772,7 +1775,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src;sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261229r";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
@@ -2671,7 +2674,7 @@ function bindPinch(el){
 function bindPinchAll(){document.querySelectorAll("[data-pinch]").forEach(bindPinch);}
 let viewerZoom=1;
 let lastFocus=null;
-function openViewer(title,html,kind){closeViewer();viewerZoom=1;lastFocus=document.activeElement;
+function openViewer(title,html,kind){const _hadViewer=!!document.querySelector("#viewer");closeViewer();if(!_hadViewer)layerPush();viewerZoom=1;lastFocus=document.activeElement;
  const d=document.createElement("div");d.className="viewer"+(kind?" viewer-"+kind:"");d.id="viewer";
  if(kind)d.dataset.kind=kind;
  document.body.classList.add("fs-open");
@@ -2888,7 +2891,8 @@ document.addEventListener("keydown",e=>{
  else if(!layer.contains(document.activeElement)){e.preventDefault();first.focus();}});
 window.addEventListener("popstate",e=>{
  const layer=document.querySelector("#viewer")||document.querySelector("#sheetRoot .sheet");
- if(layer){closeTopLayer();histPush(view);return;}
+ if(layer){closeTopLayer();return;}
+ if(e.state&&e.state.layer){try{history.back();}catch(err){}return;}
  if(navStack.length){closeTopLayer();return;}
  const r=parseRoute((e.state&&e.state.route)||location.hash);
  restoringNav=true;try{show(r);}finally{restoringNav=false;}});

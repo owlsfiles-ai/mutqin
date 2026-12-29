@@ -485,3 +485,13 @@ html[data-theme=dark] .paper-specialty{color:#5fd3a5}html[data-theme=dark] .pape
 @media(forced-colors:active){.opt.sel,.goal.sel,.filter-chip.sel,.opt.right,.opt.wrong{outline:3px solid Highlight}}
 
 h1:focus,h2:focus,h3:focus,[tabindex='-1']:focus{outline:none;box-shadow:none}
+
+/* شاشة سؤال هاتف: زر التحقق لاصق فوق التنقل لا يُدفن أسفل الخيارات */
+#checkBtn{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;
+ box-shadow:0 6px 18px rgba(0,0,0,.28)}
+@media(max-width:520px){
+ .lesson-top{gap:8px;margin-bottom:10px}
+ .lesson-top .bar{min-width:90px}
+ .q-text{margin:4px 0 12px;line-height:1.55}
+ .opt{min-height:52px;padding:12px 14px;margin:8px 0}
+ .timer-btn{padding:8px 10px;min-height:44px}}
