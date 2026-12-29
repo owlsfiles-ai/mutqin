@@ -4,12 +4,12 @@
 @font-face{font-family:"Noto Kufi Arabic";src:url(fonts/NotoKufiArabic-Bold.woff2) format("woff2"),url(fonts/NotoKufiArabic-Bold.ttf) format("truetype");font-display:swap}
 :root{
  color-scheme:light;
- --paper:#ffffff;--surface:#ffffff;--surface2:#f2f5f2;--ink:#1d2b24;--muted:#43564c;
+ --paper:#eef4ee;--surface:#ffffff;--surface2:#e4efe5;--ink:#12352a;--muted:#3d5548;
  --emerald:#075c40;--emerald-ink:#075c40;--copper:#8a4b12;--copper-ink:#8a4b12;
- --line:#67766c;--track:#d8cfb4;--mint:#e2efe4;--gold-bg:#f7e8c8;
+ --line:#71837a;--track:#cfdfd0;--mint:#dff0e2;--gold-bg:#f7e8c8;
  --red:#8c1d18;--red-bg:#fbe9e4;--good-bg:#e2efe4;--focus:#8a4b12;
- --radius:18px;--read-size:18px;--ui-scale:1;--sys-top:0px;--sys-bottom:0px;--kb:0px;
- --shadow:0 2px 0 rgba(29,43,36,.14),0 10px 26px rgba(29,43,36,.07);
+ --radius:20px;--read-size:18px;--ui-scale:1;--sys-top:0px;--sys-bottom:0px;--kb:0px;
+ --shadow:0 1px 0 rgba(18,53,42,.08),0 8px 22px rgba(18,53,42,.06);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:92px;scroll-padding-bottom:104px}
@@ -478,7 +478,7 @@ body.reduce-motion #bookPageImg.flip-next,body.reduce-motion #bookPageImg.flip-p
 
 .onb-cta{position:sticky;bottom:calc(84px + max(env(safe-area-inset-bottom),var(--sys-bottom)));z-index:5}
 
-html{background:#ffffff}html:has(body.dark){background:#000000}
+html{background:#eef4ee}html:has(body.dark){background:#000000}
 
 .paper-specialty{color:#075c40}.paper-didactics{color:#8a4b12}.paper-education{color:#0f4c4c}
 html[data-theme=dark] .paper-specialty{color:#5fd3a5}html[data-theme=dark] .paper-didactics{color:#f0b269}html[data-theme=dark] .paper-education{color:#6fd3d3}
@@ -516,3 +516,30 @@ body.dark .btn.gold:focus-visible,html[data-theme=dark] .btn.gold:focus-visible{
 /* safe-area أفقية للوضع الأفقي والنوتش */
 body{padding-inline:max(0px,env(safe-area-inset-left)) max(0px,env(safe-area-inset-right))}
 @media(max-height:500px){.hud{position:static}}
+
+
+/* نهاري كصورة حمزة: خلفية خضراء فاتحة جدًا، بطاقات بيضاء، نص أخضر داكن، أزرار حبوب — كل الشاشات */
+body:not(.dark) #hud{background:var(--paper);border-bottom:2px solid var(--track)}
+body:not(.dark) .hud-pill{background:#fff;border-color:var(--track);box-shadow:0 1px 0 rgba(18,53,42,.07)}
+body:not(.dark) #bottomNav{background:#fff;border-top:2px solid var(--track)}
+body:not(.dark) #bottomNav button.active{background:var(--mint);border-color:transparent;border-radius:16px;color:var(--emerald-ink)}
+body:not(.dark) .card,body:not(.dark) .searchbar{background:#fff;border:1.5px solid var(--track);border-radius:20px}
+body:not(.dark) .btn{border-radius:999px}
+body:not(.dark) .btn.ghost{background:#fff;color:var(--emerald-ink);border:1.5px solid var(--track);box-shadow:0 1px 0 rgba(18,53,42,.07)}
+body:not(.dark) .lesson-row,body:not(.dark) .opt,body:not(.dark) .goal,body:not(.dark) .tf,
+body:not(.dark) .match-item,body:not(.dark) .stat,body:not(.dark) label.chk,
+body:not(.dark) .filter-chip,body:not(.dark) .x-btn{background:#fff;border:1.5px solid var(--track)}
+body:not(.dark) .lesson-row{border-radius:20px;box-shadow:var(--shadow)}
+body:not(.dark) .opt,body:not(.dark) .goal,body:not(.dark) .tf,body:not(.dark) .match-item{border-radius:20px}
+body:not(.dark) .lesson-row.current,body:not(.dark) .opt.sel,body:not(.dark) .goal.sel,
+body:not(.dark) .tf.sel,body:not(.dark) .match-item.sel{background:var(--mint);border-color:var(--emerald)}
+body:not(.dark) .status-dot{background:var(--mint);border-color:var(--track);color:var(--emerald-ink)}
+body:not(.dark) .status-dot.done{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+body:not(.dark) input.ask,body:not(.dark) select.ask,body:not(.dark) .date-input,
+body:not(.dark) .recall,body:not(.dark) .searchbar input,body:not(.dark) .book-search input,
+body:not(.dark) .rub input{background:#fff;border:1.5px solid var(--line);border-radius:16px}
+body:not(.dark) .sheet{background:#fff}
+body:not(.dark) .sheet.good{background:var(--good-bg)}
+body:not(.dark) .sheet.bad{background:var(--red-bg)}
+body:not(.dark) #sideNav{background:#fff}
+@media(min-width:1024px){body:not(.dark) #sideNav{border-inline-end:2px solid var(--track)}}
