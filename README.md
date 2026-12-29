@@ -10,8 +10,9 @@
 
 | النسخة | التحميل المباشر | طريقة التثبيت |
 |---|---|---|
-| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-noads.apk) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
-| ويندوز محمولة | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4.apk) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
+| ويندوز محمولة 64-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
 | ويندوز مثبت | [x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-x64.exe) · [ia32](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-ia32.exe) | شغّل المثبت واتبع الخطوات، وينشئ اختصارًا وأداة إلغاء تثبيت |
 | لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
 | كل المنصات | [حزمة المنصات ZIP](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mutqin-platforms-2026-12-28.zip) | حزمة جامعة للنسخ المتاحة |
@@ -19,7 +20,7 @@
 | التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/SHA256SUMS.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/owlsfiles-ai/mutqin/releases) | أحدث إصدار دائمًا في الأعلى |
 
-ملحوظة صدق: المثبتات غير موقعة بعد، فقد يظهر تحذير نظام عند أول تشغيل. نسخة ماك الأصلية غير متاحة بعد وتُستخدم نسخة الويب على ماك وiOS من المتصفح مع التثبيت على الشاشة الرئيسية.
+ملحوظة صدق: APK أندرويد موقّع توقيع إصدار حقيقيًا. مثبتات الحاسوب غير موقعة بعد، فقد يظهر تحذير نظام عند أول تشغيل. نسخة ماك الأصلية غير متاحة بعد وتُستخدم نسخة الويب على ماك وiOS من المتصفح مع التثبيت على الشاشة الرئيسية.
 
 ## صور من التطبيق المحدّث
 
@@ -30,6 +31,10 @@
 | نسخة الويب والحاسوب | نسخة اللوحي | نسخة التلفاز |
 |---|---|---|
 | ![الويب والحاسوب](screenshots/05-web-desktop.png) | ![اللوحي](screenshots/06-tablet.png) | ![التلفاز](screenshots/07-tv.png) |
+
+| نسخة لينكس |
+|---|
+| ![لينكس](screenshots/08-linux.png) |
 
 ## ماذا يحتوي؟
 
