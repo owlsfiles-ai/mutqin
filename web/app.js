@@ -1968,7 +1968,7 @@ function bookHits(q){const nq=normSearch(q);if(nq.length<2)return[];
  const hits=[];
  for(const x of _bookSearchIndex){
   const i=x.nb.indexOf(firstTok);
-  if(searchMatch(x.ct+" "+x.body,q))
+  if(nq.split(" ").every(t=>x.nt.includes(t)||x.nb.includes(t)))
    hits.push([x.pi,x.ci,x.pt,x.ct,i>=0?x.body.slice(Math.max(0,i-40),i+90).replace(/\s+/g," "):""]);
   if(hits.length>=60)break;}
  return hits;}

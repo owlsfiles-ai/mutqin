@@ -1,8 +1,8 @@
 /* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
    (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
-const C='mutqin-v10-20261229';
-const SHELL=['./','./index.html','./app.js?v=20261229m','./style.css?v=20261229m',
- './platforms.css?v=20261229m','./manifest.webmanifest','./data.js','./tv-remote.js',
+const C='mutqin-v11-20261229';
+const SHELL=['./','./index.html','./app.js?v=20261229n','./style.css?v=20261229n',
+ './platforms.css?v=20261229n','./manifest.webmanifest','./data.js','./tv-remote.js',
  './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
  './library/app-icon-192.png'];
 const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
@@ -14,12 +14,12 @@ self.addEventListener('activate',e=>e.waitUntil(
   .then(()=>self.clients.claim())));
 async function putBounded(req,res){
   if(!res||res.status!==200)return res;
-  const cl=res.clone(),c=await caches.open(C);
-  await c.put(req,cl);
+  try{const cl=res.clone(),c=await caches.open(C);
   const keys=await c.keys();
   const runtime=keys.filter(k=>!SHELL_PATHS.has(new URL(k.url).pathname));
-  if(runtime.length>MAX_RUNTIME)
-    await Promise.all(runtime.slice(0,runtime.length-MAX_RUNTIME).map(k=>c.delete(k)));
+  if(runtime.length>=MAX_RUNTIME)
+    await Promise.all(runtime.slice(0,runtime.length-MAX_RUNTIME+1).map(k=>c.delete(k)));
+  await c.put(req,cl);}catch(e){}
   return res;}
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||e.request.headers.has('range')||
