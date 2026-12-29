@@ -1,22 +1,37 @@
-const C='mutqin-v6-20261229';
+/* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
+   (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
+const C='mutqin-v7-20261229';
+const SHELL=['./','./index.html','./app.js?v=20261229f','./style.css?v=20261229f',
+ './platforms.css?v=20261229f','./manifest.webmanifest','./data.js','./tv-remote.js',
+ './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
+ './library/app-icon-192.png'];
+const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
+const MAX_RUNTIME=160;
 self.addEventListener('install',e=>e.waitUntil(
-  caches.open(C).then(c=>c.addAll(['./','./index.html','./app.js?v=20261229e','./style.css','./platforms.css','./manifest.webmanifest','./data.js','./fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2','./library/app-icon-192.png']))
-  .then(()=>self.skipWaiting())));
+  caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))
   .then(()=>self.clients.claim())));
+async function putBounded(req,res){
+  if(!res||res.status!==200)return res;
+  const cl=res.clone(),c=await caches.open(C);
+  await c.put(req,cl);
+  const keys=await c.keys();
+  const runtime=keys.filter(k=>!SHELL_PATHS.has(new URL(k.url).pathname));
+  if(runtime.length>MAX_RUNTIME)
+    await Promise.all(runtime.slice(0,runtime.length-MAX_RUNTIME).map(k=>c.delete(k)));
+  return res;}
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||e.request.headers.has('range')||/\.(pdf|docx)$/i.test(new URL(e.request.url).pathname))return;
+  if(e.request.method!=='GET'||e.request.headers.has('range')||
+     /\.(pdf|docx)$/i.test(new URL(e.request.url).pathname))return;
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return;
-  const put=(req,res)=>{if(res&&res.status===200){const cl=res.clone();caches.open(C).then(async c=>{await c.put(req,cl);const ks=await c.keys();if(ks.length>220)await Promise.all(ks.slice(0,ks.length-220).map(k=>c.delete(k)));});}return res;};
-  if(e.request.mode==='navigate'||/\/(app\.js|data\.js|tv-remote\.js|index\.html|style\.css|platforms\.css|manifest\.webmanifest)$/.test(u.pathname)){
-    e.respondWith(fetch(e.request).then(r=>put(e.request,r))
-      .catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));
-    return;
-  }
+  if(e.request.mode==='navigate'||
+     /\/(app\.js|data\.js|tv-remote\.js|index\.html|style\.css|platforms\.css|manifest\.webmanifest)$/.test(u.pathname)){
+    e.respondWith(fetch(e.request).then(r=>putBounded(e.request,r))
+      .catch(()=>caches.match(e.request,{ignoreSearch:true})
+        .then(r=>r||caches.match('./index.html'))));
+    return;}
   e.respondWith(caches.match(e.request).then(r=>{
-    const net=fetch(e.request).then(n=>put(e.request,n)).catch(()=>r);
-    return r||net;
-  }));
-});
+    const net=fetch(e.request).then(n=>putBounded(e.request,n)).catch(()=>r);
+    return r||net;}));});
