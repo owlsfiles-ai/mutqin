@@ -477,3 +477,9 @@ body.reduce-motion #bookPageImg.flip-next,body.reduce-motion #bookPageImg.flip-p
 .onb-cta{position:sticky;bottom:calc(84px + max(env(safe-area-inset-bottom),var(--sys-bottom)));z-index:5}
 
 html{background:#ffffff}html:has(body.dark){background:#000000}
+
+.paper-specialty{color:#075c40}.paper-didactics{color:#8a4b12}.paper-education{color:#0f4c4c}
+html[data-theme=dark] .paper-specialty{color:#5fd3a5}html[data-theme=dark] .paper-didactics{color:#f0b269}html[data-theme=dark] .paper-education{color:#6fd3d3}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .paper-specialty{color:#5fd3a5}html:not([data-theme=light]) .paper-didactics{color:#f0b269}html:not([data-theme=light]) .paper-education{color:#6fd3d3}}
+.opt.sel,.goal.sel,.filter-chip.sel{outline:2px solid currentColor;outline-offset:-2px}
+@media(forced-colors:active){.opt.sel,.goal.sel,.filter-chip.sel,.opt.right,.opt.wrong{outline:3px solid Highlight}}

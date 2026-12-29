@@ -669,8 +669,8 @@ function sheet(kind,title,body,btnLabel,onBtn){
  if(!document.querySelector("#sheetRoot .sheet"))sheetReturnFocus=document.activeElement;
  window._sheetAction=(kind==="good"||kind==="bad")?onBtn:null;
  $("#sheetRoot").innerHTML=`<div class="sheet ${kind}" role="dialog" aria-modal="true" aria-label="${esc(String(title).replace(/<[^>]*>/g,""))}"><h3>${title}</h3><div>${body}</div>
-  <button class="btn ${kind==="bad"?"":"gold"}" id="sheetBtn">${btnLabel}</button></div>`;
- $("#sheetBtn").onclick=onBtn;
+  <button class="btn ${kind==="bad"?"":"gold"}" id="sheetBtn">${btnLabel}</button>${kind==="good"||kind==="bad"?"":'<button class="btn ghost" id="sheetCancel">إلغاء</button>'}</div>`;
+ $("#sheetBtn").onclick=onBtn;const _sc=$("#sheetCancel");if(_sc)_sc.onclick=()=>closeSheet();
  setBackgroundInert(true);
  const sh=document.querySelector("#sheetRoot .sheet");
  if(sh){sh.scrollTop=0;const h=sh.querySelector("h3");
@@ -1257,7 +1257,7 @@ function examHome(){
   <p class="meta">بنك ${allQuestions().length} سؤالًا بصيغة المباراة: خمسة اختيارات آخرها «جميع الاختيارات المقترحة خاطئة» — وهي الصحيحة في نحو خمس أسئلة كل نموذج، فلا تتعلّم تجنّبها. محاكيات تدريبية بأوزان التوصيف، لا نسخة من موضوع المباراة الرسمي.</p></div>${brandMark()}</div>
   <h2 class="section-title">أوراق المباراة الثلاث</h2>
   <div class="papers-grid">${Object.entries(PAPERS).map(([k,P])=>`<section class="card paper-card">
-    <p class="q-kind" style="color:${P.col}">معامل ${P.coef} · ${P.mins/60} ساعات · 60 سؤالًا</p>
+    <p class="q-kind paper-${k}">معامل ${P.coef} · ${P.mins/60} ساعات · 60 سؤالًا</p>
     <h3>${P.t}</h3>
     <ul class="paper-parts">${P.parts.map(([,t,w,n])=>`<li><span>${t}</span><b>${w}% · ${n}</b></li>`).join("")}</ul>
     <div class="row">${[0,1,2].map(v=>`<button class="btn ${v?"ghost":""}" onclick="quiz('paper','${k}:${v}')">نموذج ${"أبج"[v]}</button>`).join("")}</div>
@@ -2859,8 +2859,7 @@ function closeTopLayer(){
   document.body.classList.remove("fs-open");syncFullButtons();return true;}
  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return true;}
  if(document.querySelector("#sheetRoot .sheet")){
-  const act=window._sheetAction;stopSpeak();
-  if(act){act();}else closeSheet();return true;}
+  stopSpeak();closeSheet();return true;}
  if(navStack.length){const top=navStack.pop();
   if(quizCtx&&quizCtx.timer)clearInterval(quizCtx.timer);
   restoringNav=true;try{top.restore();}finally{restoringNav=false;}return true;}
