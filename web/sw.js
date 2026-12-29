@@ -1,12 +1,12 @@
 /* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
    (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
-const C='mutqin-v8-20261229';
-const SHELL=['./','./index.html','./app.js?v=20261229h','./style.css?v=20261229h',
- './platforms.css?v=20261229h','./manifest.webmanifest','./data.js','./tv-remote.js',
+const C='mutqin-v9-20261229';
+const SHELL=['./','./index.html','./app.js?v=20261229i','./style.css?v=20261229i',
+ './platforms.css?v=20261229i','./manifest.webmanifest','./data.js','./tv-remote.js',
  './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
  './library/app-icon-192.png'];
 const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
-const MAX_RUNTIME=160;
+const MAX_RUNTIME=700;
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(

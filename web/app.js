@@ -2904,5 +2904,5 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.add
 /* تحميل مسبق هادئ لبيانات الخرائط عند الخمول فقط، لا ينافس البدء */
 if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.connection.saveData)){
  const warm=()=>{if(typeof MAPS==="undefined"){loadScriptOnce("maps-data.js",()=>{});loadScriptOnce("maps-v3-data.js",()=>{});}};
- if("requestIdleCallback" in window)requestIdleCallback(warm,{timeout:8000});
- else setTimeout(warm,6000);}
+ document.querySelector('[data-view="maps"]')?.addEventListener("pointerenter",warm,{once:true});document.querySelector('[data-view="maps"]')?.addEventListener("focus",warm,{once:true});
+}
