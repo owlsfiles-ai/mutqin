@@ -51,16 +51,16 @@ function mergeMapsData(){
   MAPS.push(m);});
  MAPS._extraMerged=true;}
 const CONTENT_GROUPS={
- questions:["bank360.js","lessons-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
- library:["lessons-deep.js","lessons-extra.js","boards-data.js"],
- maps:["boards-data.js"]};
+ questions:["bank360.js","questions-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
+ library:["lessons-deep.js","lessons-extra-deep.js","maps-index.js"],
+ maps:["maps-index.js"]};
 const _readyGroups=new Set();
 function ensureContent(cb,group){group=group||"questions";
  if(_readyGroups.has(group))return cb(true);
  const scripts=CONTENT_GROUPS[group];let left=scripts.length,okAll=true;
  scripts.forEach(src=>loadScriptOnce(src,ok=>{if(!ok)okAll=false;
   if(--left===0){mergeExtraContent();indexQuestions();
-   if(okAll)_readyGroups.add(group);cb(okAll);}}));}
+   if(okAll)_readyGroups.add(group);_libraryIndex=null;cb(okAll);}}));}
 function contentLoading(what){$("#app").innerHTML=`<div class="result" role="status">${brandMark()}<h2 tabindex="-1">جارٍ فتح ${what}…</h2><p class="meta">يُحمّل المحتوى مرة واحدة ثم يعمل من ذاكرة الجهاز.</p></div>`;}
 
 const DEFAULT_STATE={xp:0,gems:0,hearts:5,done:{},diag:null,mistakes:{},srs:{},
@@ -548,6 +548,9 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
   <p class="meta" id="installStatus">${window.matchMedia&&matchMedia("(display-mode: standalone)").matches?"مُتقِن يعمل الآن كتطبيق مثبّت.":window._installPrompt?"يمكنك تثبيت مُتقِن على جهازك لفتحه كتطبيق.":"إن لم يظهر زر التثبيت، استعمل «إضافة إلى الشاشة الرئيسية» من قائمة متصفحك."}</p>
   <p class="meta">حالة الاتصال: <b id="onlineStatus">${navigator.onLine?"متصل":"دون إنترنت — المحتوى المحفوظ يعمل"}</b></p>
   ${window._installPrompt?'<button class="btn" onclick="installApp()">تثبيت مُتقِن</button>':""}
+  <p class="meta">حزمة دون اتصال: الأسئلة والدروس والخرائط ونص الكتاب كاملًا (نحو 1MB مضغوطًا و4MB على الجهاز)، دون الصفحات المصورة الثقيلة. تُحفظ على جهازك فقط.</p>
+  <button class="btn ghost" id="offlinePackBtn" onclick="downloadOfflinePack()">تنزيل حزمة دون اتصال</button>
+  <p class="meta" id="offlinePackStatus" role="status" aria-live="polite"></p>
  </section>
  <section class="settings-group" data-k="نقاط تقدم تصدير استيراد إعادة تعيين خصوصية">
   <h3>النقاط والتقدم والخصوصية</h3>
@@ -561,6 +564,19 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
  "تم",closeSheet);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._installPrompt=e;});
 window.addEventListener("appinstalled",()=>{window._installPrompt=null;toast("ثُبّت مُتقِن على جهازك");});
+async function downloadOfflinePack(){
+ const btn=document.querySelector("#offlinePackBtn"),st=document.querySelector("#offlinePackStatus");
+ const files=[...new Set([...CONTENT_GROUPS.questions,...CONTENT_GROUPS.library,...CONTENT_GROUPS.maps,...Array.from({length:12},(_,i)=>"maps-map-"+i+".js"),"book-index.js",...Array.from({length:9},(_,i)=>"book-part-"+i+".js")])];
+ if(btn)btn.disabled=true;let done=0,failed=0;
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
+ let cursor=0;
+ const worker=async()=>{while(cursor<files.length){const f=files[cursor++];
+  try{const r=await fetch(f+"?v=20261229t");if(!r.ok)throw 0;await r.arrayBuffer();
+   if(window.caches){const hit=await caches.match(f+"?v=20261229t");if(!hit)throw 0;}}catch(e){failed++;}
+  done++;if(st)st.textContent="حُفظ وتُحقق "+done+" من "+files.length+" ملفًا"+(failed?" ("+failed+" تعذر)":"")+"…";}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ if(st)st.textContent=failed?("اكتمل جزئيًا: تعذر التحقق من "+failed+" من "+files.length+". أعد المحاولة متصلًا."):("اكتملت حزمة دون اتصال وتُحقق منها: "+files.length+" ملفًا محفوظة على جهازك.");
+ if(btn)btn.disabled=false;toast(failed?"حزمة دون اتصال جزئية":"حزمة دون اتصال جاهزة");}
 async function installApp(){const p=window._installPrompt;if(!p)return toast("استعمل «إضافة إلى الشاشة الرئيسية» من قائمة متصفحك");
  p.prompt();const r=await p.userChoice;window._installPrompt=null;
  toast(r&&r.outcome==="accepted"?"جارٍ تثبيت مُتقِن":"أُلغي التثبيت");closeSheet();}
@@ -1780,7 +1796,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261229s";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261229t";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
@@ -1870,7 +1886,7 @@ function library(){
  const head=`<div class="page-head"><div><h1>المكتبة</h1>
   <p class="meta">الكتاب الوافي أولًا، ثم الدروس المعمقة والخرائط واللوحات ببحث واحد.</p></div>${brandMark()}</div>`;
  if(typeof BOOK==="undefined"){
-  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2><p class="reading">9 أقسام و509 فصول و594 صفحة مصورة. يُحمّل نص الكتاب عند فتحه فقط، لا عند دخول المكتبة.</p><div class="row"><button class="btn primary-cta" onclick="loadBook()">افتح الكتاب</button><button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div></section>`+searchHtml;
+  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2><p class="reading">9 أقسام و509 فصول و594 صفحة مصورة. يُحمّل فهرس الكتاب أولًا، ونص كل قسم عند فتحه فقط.</p><div class="row"><button class="btn primary-cta" onclick="loadBook()">افتح الكتاب</button><button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div></section>`+searchHtml;
   updateLibraryStatus();return;}
  const chapters=BOOK.reduce((n,p)=>n+p.chapters.length,0);
  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2>
@@ -1927,7 +1943,7 @@ function mdLite(md){
  if(inTable)h+="</table></div>";if(inList)h+="</ul>";
  return h;
 }
-function openPart(pi){pushNav("part",()=>show("library"));
+function openPart(pi){if(typeof BOOK==="undefined"){ensureBookIndex(ok=>ok?openPart(pi):lazyFail("الكتاب","library()"));return;}pushNav("part",()=>show("library"));
  const p=BOOK[pi];
  $("#app").innerHTML=`<button class="btn ghost" onclick="show('library')">عودة إلى المكتبة</button>
   <h1 style="font-size:27px">${esc(p.title)}</h1>
@@ -1938,8 +1954,11 @@ function openPart(pi){pushNav("part",()=>show("library"));
     <span class="grow"><span class="card-title">${esc(c.t)}</span></span><span aria-hidden="true">‹</span></button>`).join("")}</div>`;
  window.scrollTo(0,0);focusHeading();
 }
-function loadBook(){loadScriptOnce("book-data.js",ok=>{if(view!=="library")return;if(ok)library();else lazyFail("الكتاب","library()")});}
-function openChapter(pi,ci){if(typeof BOOK==="undefined"){loadScriptOnce("book-data.js",ok=>ok?openChapter(pi,ci):lazyFail("الكتاب","library()"));return;}pushNav("chapter",()=>openPart(pi));
+function ensureBookIndex(cb){if(typeof BOOK!=="undefined")return cb(true);loadScriptOnce("book-index.js",cb);}
+function ensureBookPart(pi,cb){ensureBookIndex(ok=>{if(!ok)return cb(false);if(BOOK_LOADED_PARTS.has(pi))return cb(true);loadScriptOnce("book-part-"+pi+".js",cb);});}
+function ensureAllBook(cb){ensureBookIndex(ok=>{if(!ok)return cb(false);let left=BOOK.length,done=0,all=true;BOOK.forEach((_,pi)=>ensureBookPart(pi,good=>{if(!good)all=false;if(++done===left)cb(all);}));});}
+function loadBook(){ensureBookIndex(ok=>{if(view!=="library")return;if(ok)library();else lazyFail("الكتاب","library()")});}
+function openChapter(pi,ci){if(typeof BOOK==="undefined"||!BOOK_LOADED_PARTS.has(pi)){contentLoading("الفصل");ensureBookPart(pi,ok=>ok?openChapter(pi,ci):lazyFail("الكتاب","library()"));return;}pushNav("chapter",()=>openPart(pi));
  const p=BOOK[pi],c=p.chapters[ci];
  state.bookPos=[pi,ci];state.bookRead[pi+"-"+ci]=true;save();
  const marked=state.bookmarks.some(([a,b])=>a===pi&&b===ci);
@@ -1980,7 +1999,9 @@ function bookHits(q){const nq=normSearch(q);if(nq.length<2)return[];
  return hits;}
 function bookSearch(q){clearTimeout(bookSearchTimer);
  bookSearchTimer=setTimeout(()=>{const box=$("#bookResults");if(!box)return;
+  if(q.trim().length>=2&&(typeof BOOK==="undefined"||BOOK_LOADED_PARTS.size<BOOK.length)){box.innerHTML='<p class="meta" role="status">جارٍ تجهيز بحث الكتاب كاملًا…</p>';ensureAllBook(ok=>{if(ok)bookSearch(q);else box.innerHTML='<p class="meta">تعذر تجهيز البحث. حاول مجددًا.</p>';});return;}
   if(q.trim().length<2){box.innerHTML="";return;}
+  if(typeof BOOK==="undefined"||BOOK_LOADED_PARTS.size<BOOK.length){box.innerHTML='<p class="meta" role="status">جارٍ تجهيز بحث الكتاب كاملًا…</p>';ensureAllBook(ok=>{if(ok)viewerBookSearch(q);else box.innerHTML='<p class="meta">تعذر تجهيز البحث.</p>';});return;}
   const hits=bookHits(q);
   box.innerHTML=hits.length?`<p class="meta">${hits.length} نتيجة</p>`+hits.slice(0,30).map(([pi,ci,pt,ct,sn])=>
    `<button class="card list-card" onclick="openChapter(${pi},${ci})"><span class="grow"><span class="card-title">${esc(ct)}</span><span class="card-sub">${esc(pt)}${sn?" — …"+esc(sn)+"…":""}</span></span><span aria-hidden="true">‹</span></button>`).join("")
@@ -2088,7 +2109,7 @@ function finishDeep(){stopSpeak();
 
 /* ---------- الخرائط التفاعلية واختبار الموقع ---------- */
 const MAP_COLORS=["#7fc8a9","#f2c14e","#7fb3d5","#e5989b","#b8a9d9","#8ac6a9","#f0a868","#6fb7b2","#d9a05b","#93b8d8","#c9d17a","#d98cb3","#7fc8a9","#f2c14e","#7fb3d5","#e5989b"];
-let mapQuery="",mapTest=null,mapZoom={},mapLabels={};
+let mapQuery="",mapTest=null,mapZoom={},mapLabels={},mapLimit=4;
 function openBoard(i){show("maps/"+i);
  setTimeout(()=>{const el=document.querySelector("#mapCard"+i);
   if(el)el.scrollIntoView?.({behavior:"smooth",block:"start"});},60);}
@@ -2109,32 +2130,15 @@ function toggleMapLabels(i){
  if(btn){btn.setAttribute("aria-pressed",String(show));
   btn.textContent=show?"إخفاء التسميات":"إظهار التسميات";}}
 let _mapSearchTimer=null;
-function mapSearchInput(el){mapQuery=el.value;clearTimeout(_mapSearchTimer);
+function mapSearchInput(el){mapQuery=el.value;mapLimit=4;clearTimeout(_mapSearchTimer);
  _mapSearchTimer=setTimeout(()=>{const pos=el.selectionStart;maps();
   const e=document.querySelector("#mapSearch");if(e){e.focus();try{e.setSelectionRange(pos,pos);}catch(_){}}},220);}
+function openMap(i){if(MAP_LOADED.has(i))return;const b=document.querySelector('[data-open-map="'+i+'"]');if(b){b.disabled=true;b.textContent="جارٍ فتح الخريطة…";}
+ loadScriptOnce("maps-map-"+i+".js",ok=>{if(!ok){toast("تعذر فتح الخريطة");maps();return;}maps();setTimeout(()=>document.querySelector("#mapCard"+i)?.scrollIntoView({block:"start"}),60);});}
 function maps(){
  if(typeof MAPS==="undefined"){
-  $("#app").innerHTML=`<div class="result">${brandMark()}<h2 tabindex="-1" role="status" aria-busy="true">جارٍ فتح الخرائط…</h2><p class="meta" id="mapsProgress" role="status">خرائط تفاعلية بمصادر مفتوحة الترخيص. تُحمّل بياناتها مرة واحدة…</p></div>`;
-  let _mapsDone=0,_mapsOk=true,_mapsOk3=false;
-  const _mapsStep=(good,is3)=>{if(is3)_mapsOk3=good;else _mapsOk=good;
-   if(++_mapsDone<2){const el=document.querySelector("#mapsProgress");
-    if(el)el.textContent="حُمّل جزء من بيانات الخرائط…";return;}
-   const ok=_mapsOk,ok3=_mapsOk3;
-   if(!ok)return lazyFail("الخرائط","maps()");
-    if(typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"&&!MAPS._extraMerged){
-     const ov={};if(ok3&&typeof MAP_OVERRIDES!=="undefined")MAP_OVERRIDES.forEach(o=>{
-      if(o.partial){const t=MAPS.find(m=>m.id===o.id);
-       if(t){t.labelSize=o.labelSize;o.regions.forEach((r,j)=>Object.assign(t.regions[j],r));}}
-      else ov[o.id]=o;});
-     EXTRA_MAPS.forEach(m=>{const o=ov[m.id];
-      if(o){const info=m.regions.map(r=>r.info);
-       Object.assign(m,o);m.regions.forEach((r,j)=>{r.info=info[j]||r.info;});}
-      else m.schematic=true;
-      m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});
-     MAPS.push(...EXTRA_MAPS);MAPS._extraMerged=true;}
-    maps();};
-  loadScriptOnce("maps-data.js",ok=>_mapsStep(ok,false));
-  loadScriptOnce("maps-v3-data.js",ok=>_mapsStep(ok,true));
+  $("#app").innerHTML=`<div class="result">${brandMark()}<h2 tabindex="-1" role="status" aria-busy="true">جارٍ فتح الخرائط…</h2><p class="meta" role="status">فهرس خفيف أولًا، ومسارات كل خريطة عند فتحها.</p></div>`;
+  loadScriptOnce("maps-index.js",ok=>ok?maps():lazyFail("الخرائط","maps()"));
   return;}
  const ms=(typeof MAPS!=="undefined")?MAPS:[];
  const shown=ms.map((m,i)=>({m,i})).filter(({m})=>searchMatch([m.title,m.desc,...m.regions.map(r=>r.name+" "+r.info)].join(" "),mapQuery));
@@ -2143,13 +2147,14 @@ function maps(){
   <div class="searchbar"><label>ابحث في الخرائط والمناطق (كل الكلمات)
    <input id="mapSearch" type="search" value="${esc(mapQuery)}" placeholder="مثال: سوس ماسة، الأطلس الكبير…" aria-controls="mapsGrid" oninput="mapSearchInput(this)"></label>
    <p class="meta" role="status">${shown.length} خريطة · تقدم محفوظ لكل خريطة</p></div>
-  <div class="maps-grid" id="mapsGrid">${shown.length?shown.map(({m,i})=>mapCard(m,i)).join(""):`<div class="card empty">لا خرائط مطابقة لبحثك.</div>`}</div>
+  <div class="maps-grid" id="mapsGrid">${shown.length?shown.slice(0,mapLimit).map(({m,i})=>mapCard(m,i)).join(""):`<div class="card empty">لا خرائط مطابقة لبحثك.</div>`}</div>${shown.length>mapLimit?`<button class="btn" onclick="mapLimit+=4;maps()">عرض خرائط أخرى (${shown.length-mapLimit} متبقية)</button>`:""}
   `;
  bindPinchAll();
  if(mapTest){const i=mapTest.map;document.querySelector("#mapSvg"+i)?.classList.add("testing");
   setMapNamesHidden(i,true);lockMapTestControls(i,true);renderMapTestQ("اختبار الموقع:");}
 }
 function mapCard(m,i){
+ if(!MAP_LOADED.has(i))return `<section class="card map-card" id="mapCard${i}" aria-labelledby="mapTitle${i}"><h2 id="mapTitle${i}" style="margin:0">${esc(m.title)}</h2><p class="meta">${esc(m.desc)}</p><p class="meta">${m.regions.length} منطقة · استكشفت ${Object.keys(state.mapSeen).filter(k=>k.startsWith(m.id+":")).length}/${m.regions.length}</p><button class="btn gold" data-open-map="${i}" onclick="openMap(${i})">افتح الخريطة التفاعلية</button></section>`;
  const parts=(m.viewBox||"0 0 400 300").split(/\s+/).map(Number);
  const labelSize=m.labelSize||(m.diagram?25:Math.max(30,parts[2]/26));
  const showLabels=mapLabels[i]!==false;
@@ -2851,6 +2856,7 @@ function openBookPage(n,keepSheet){
 function viewerBookSearch(q){clearTimeout(bookSearchTimer);
  bookSearchTimer=setTimeout(()=>{const box=document.querySelector("#viewerBookResults");if(!box)return;
   if(q.trim().length<2){box.innerHTML="";return;}
+  if(typeof BOOK==="undefined"||BOOK_LOADED_PARTS.size<BOOK.length){box.innerHTML='<p class="meta" role="status">جارٍ تجهيز بحث الكتاب كاملًا…</p>';ensureAllBook(ok=>{if(ok)viewerBookSearch(q);else box.innerHTML='<p class="meta">تعذر تجهيز البحث.</p>';});return;}
   const hits=bookHits(q);
   box.innerHTML=hits.length?`<p class="meta">${hits.length} نتيجة في الكتاب</p>`+hits.slice(0,20).map(([pi,ci,pt,ct,sn])=>
    `<button class="card list-card" onclick="closeViewer();openChapter(${pi},${ci})"><span class="grow"><span class="card-title">${esc(ct)}</span><span class="card-sub">${esc(pt)}${sn?" — …"+esc(sn)+"…":""}</span></span><span aria-hidden="true">‹</span></button>`).join("")
@@ -2916,7 +2922,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.add
 
 /* تحميل مسبق هادئ لبيانات الخرائط عند الخمول فقط، لا ينافس البدء */
 if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.connection.saveData)){
- const warm=()=>{if(typeof MAPS==="undefined"){loadScriptOnce("maps-data.js",()=>{});loadScriptOnce("maps-v3-data.js",()=>{});}};
+ const warm=()=>{if(typeof MAPS==="undefined")loadScriptOnce("maps-index.js",()=>{});};
  document.querySelector('[data-view="maps"]')?.addEventListener("pointerenter",warm,{once:true});document.querySelector('[data-view="maps"]')?.addEventListener("focus",warm,{once:true});
 }
 
