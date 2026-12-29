@@ -497,3 +497,12 @@ h1:focus,h2:focus,h3:focus,[tabindex='-1']:focus{outline:none;box-shadow:none}
  .timer-btn{padding:8px 10px;min-height:44px}}
 .timer-btn{width:auto;flex:none}
 .opt,.q-text{overflow-wrap:anywhere}
+
+/* إتاحة 9.7: تركيز مرئي، أهداف لمس، تباين مستبعد */
+.sheet h2:focus,.sheet h3:focus{outline:3px solid var(--focus,#b08a3c);outline-offset:4px}
+.sheet{scroll-padding-block:16px 96px}.opt,.filter-chip{scroll-margin-bottom:96px}
+.filter-row{padding-block:12px}
+.opt.hinted-out{opacity:.68}
+.site-footer a,.section-links a{min-height:48px;display:inline-flex;align-items:center;padding-block:12px}
+.hud-pill,.timer-btn{min-height:48px}
+.btn.gold:focus-visible{outline:3px solid #1a1206;outline-offset:2px;box-shadow:0 0 0 5px var(--surface,#fff)}

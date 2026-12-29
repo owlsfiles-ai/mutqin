@@ -727,13 +727,13 @@ function onboarding(){
 }
 function radioKeys(e){const g=e.currentTarget.closest('[role=radiogroup]');if(!g)return;
  const items=[...g.querySelectorAll('[role=radio]:not(:disabled)')];const i=items.indexOf(e.currentTarget);
- if(e.key==="Home"||e.key==="End"){e.preventDefault();const n=e.key==="Home"?items[0]:items[items.length-1];if(n){n.focus();n.click();}return;}
+ if(e.key==="Home"||e.key==="End"){e.preventDefault();const n=e.key==="Home"?items[0]:items[items.length-1];if(n){n.focus();if(!g.dataset.manual)n.click();}return;}
  let n=null;if(e.key==='ArrowDown'||e.key==='ArrowLeft')n=items[(i+1)%items.length];
  else if(e.key==='ArrowUp'||e.key==='ArrowRight')n=items[(i-1+items.length)%items.length];
- if(n){e.preventDefault();n.focus();n.click();}}
+ if(n){e.preventDefault();n.focus();if(!g.dataset.manual)n.click();}}
 function onbQuick(){const box=document.querySelector("#onbQuiz");if(!box)return;
  box.innerHTML=`<p class="q-text" style="font-size:19px">في أي سنة وقعت معركة الزلاقة التي انتصر فيها المرابطون؟</p>
- <div role="radiogroup" aria-label="خيارات الإجابة">${["1086م","1147م","1212م"].map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="onbAnswer(${i},this)"><span class="letter">${"أبج"[i]}</span>${o}</button>`).join("")}</div>
+ <div role="radiogroup" data-manual="1" aria-label="خيارات الإجابة">${["1086م","1147م","1212م"].map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="onbAnswer(${i},this)"><span class="letter">${"أبج"[i]}</span>${o}</button>`).join("")}</div>
  <p class="meta" id="onbMsg" aria-live="polite"></p>`;}
 function onbAnswer(i,el){const ok=i===0;
  document.querySelectorAll("#onbQuiz .opt").forEach((b,j)=>{b.disabled=true;b.setAttribute("aria-checked",String(j===i));
@@ -1009,7 +1009,7 @@ function renderQuestion(rawQ,asTF){
   lessonShell(`<p class="q-kind">صواب أم خطأ؟ · ${esc(q.part||q.axis||"")}</p>
    ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
    ${ttsRow(q.q,[claim,"صواب","خطأ"],q,claimOrig)}<div class="card" style="text-align:center;font-size:20px;font-weight:800">«${esc(claim)}»</div>
-   <div class="tf-row" role="radiogroup" aria-label="صواب أم خطأ">
+   <div class="tf-row" role="radiogroup" data-manual="1" aria-label="صواب أم خطأ">
     <button class="tf" id="tfT" role="radio" aria-checked="false" aria-posinset="1" aria-setsize="2" onkeydown="radioKeys(event)" onclick="pickTF(true)">صواب</button>
     <button class="tf" id="tfF" role="radio" aria-checked="false" aria-posinset="2" aria-setsize="2" onkeydown="radioKeys(event)" onclick="pickTF(false)">× خطأ</button></div>
    <button class="btn" id="checkBtn" disabled style="margin-top:16px" onclick="checkTF()">تحقق</button>`);
@@ -1017,7 +1017,7 @@ function renderQuestion(rawQ,asTF){
  }else{
   lessonShell(`<p class="q-kind">اختر الجواب الصحيح · ${esc(q.part||q.axis||"")}</p>
    ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
-   ${ttsRow(q.q,q.opts,q)}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickOpt(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
+   ${ttsRow(q.q,q.opts,q)}<div role="radiogroup" data-manual="1" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickOpt(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
    <button class="btn ghost" id="hintBtn" style="margin-top:8px" onclick="hintOpt()"> تلميح: احذف بديلًا خاطئًا</button>
    <button class="btn" id="checkBtn" disabled style="margin-top:8px" onclick="checkMCQ()">تحقق</button>`);
   focusHeading();autoVoice(q,questionText(q.q,q.opts),null,"lesson");
@@ -1480,7 +1480,7 @@ function renderQ(){
    ${c.seconds?`<span class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">${fmt(c.seconds)}</span><button class="btn ghost timer-btn" id="timerPause" aria-pressed="${c.paused?"true":"false"}" onclick="toggleQuizTimer()">${c.paused?"استئناف المؤقت":"إيقاف المؤقت"}</button><button class="btn ghost timer-btn" aria-label="+دقيقة تمديد المؤقت" onclick="extendQuizTimer()">+دقيقة</button>`:""}</div>
   <p class="q-kind">${title} · السؤال ${c.i+1}/${c.qs.length} · ${esc(q.part||q.axis||"")}</p>
   ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
-  ${ttsRow(q.q,q.opts,q,null,"test")}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickQuiz(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
+  ${ttsRow(q.q,q.opts,q,null,"test")}<div role="radiogroup" data-manual="1" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickQuiz(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
   <button class="btn ghost" id="flagBtn" aria-pressed="${state.flagged[qKey(q)]?"true":"false"}" style="margin-top:8px" onclick="flagQuestion()">${state.flagged[qKey(q)]?" معلّم للمراجعة — اضغط للإلغاء":" علّم هذا السؤال لمراجعته لاحقًا"}</button>
   <button class="btn" id="checkBtn" disabled style="margin-top:8px" onclick="answerQuiz()">${instant?"تحقق":"التالي"}</button>${instant?"":'<button class="btn ghost" onclick="quizCtx.sel=-1;answerQuiz()">ترك السؤال</button>'}`;
  focusHeading();autoVoice(q,questionText(q.q,q.opts),null,"test");
@@ -1780,7 +1780,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261229r";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261229s";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
@@ -2049,7 +2049,7 @@ function renderDeepQ(){
  const q=withFifthOption(q0);c.curQ=q;c.sel=null;
  $("#deepQuiz").innerHTML=`<div class="card"><p class="q-kind">تقويم الدرس · ${c.qi+1}/${c.qs.length} · ${esc(q.axis)}</p>
   ${q.doc?`<p class="meta">وثيقة: ${esc(q.doc)}</p>`:""}<h3 class="q-text">${esc(q.q)}</h3>
-  ${ttsRow(q.q,q.opts,q)}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickDeep(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
+  ${ttsRow(q.q,q.opts,q)}<div role="radiogroup" data-manual="1" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickDeep(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
   <button class="btn" id="deepCheck" disabled onclick="answerDeep()">تحقق</button>
   <div id="deepFeedback" aria-live="polite"></div></div>`;
  focusHeading();autoVoice(q,questionText(q.q,q.opts),null,"lesson");
@@ -2921,3 +2921,7 @@ if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.
  const warm=()=>{if(typeof MAPS==="undefined"){loadScriptOnce("maps-data.js",()=>{});loadScriptOnce("maps-v3-data.js",()=>{});}};
  document.querySelector('[data-view="maps"]')?.addEventListener("pointerenter",warm,{once:true});document.querySelector('[data-view="maps"]')?.addEventListener("focus",warm,{once:true});
 }
+
+/* Roving tabindex: محطة Tab واحدة لكل مجموعة راديو */
+(function(){const fix=root=>{(root.querySelectorAll?root.querySelectorAll('[role=radiogroup]'):[]).forEach(g=>{const items=[...g.querySelectorAll('[role=radio]:not(:disabled)')];if(!items.length)return;const cur=items.find(i=>i.getAttribute('aria-checked')==='true')||items[0];items.forEach(i=>i.tabIndex=i===cur?0:-1);});};
+fix(document);let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>fix(document),30);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','disabled']});})();
