@@ -393,15 +393,17 @@ const LESSON_ICONS=["📖","⭐","🧩","🏆","🔑","🌟","🎓","💎"];
 
 let view="home";const navStack=[];let restoringNav=false;let _histReady=false;
 function histPush(v){if(!_histReady)return;try{history.pushState({mutqin:1,view:v},"","#"+v);}catch(e){}}
-function pushNav(label,restore){if(restoringNav)return;histPush(view);
+function pushNav(label,restore){if(restoringNav)return;
  /* إعادة الدخول الذاتي (فصل تالٍ، بطاقة مراجعة تالية) لا تكدّس ضغطات
     رجوع ميتة: إدخال واحد لكل سياق، تُحدّث وجهته بأحدث حالة. */
  const top=navStack[navStack.length-1];
  if(top&&top.label===label){top.restore=restore;return;}
+ histPush(view);
  navStack.push({label,restore});if(navStack.length>20)navStack.shift();}
 function show(v){stopSpeak();window._resultScreen=false;
  const _group=v==="library"?"library":v==="maps"?"maps":"questions";
  if(["exam","library","maps","diagnostic"].includes(v)&&!_readyGroups.has(_group)){
+  if(_histReady&&!restoringNav&&v!==view)histPush(v);
   view=v;contentLoading(v==="library"?"المكتبة":v==="maps"?"الخرائط":"التدريب");
   ensureContent(ok=>{if(view!==v)return;
    if(!ok)return lazyFail("المحتوى","show('"+v+"')");
@@ -2687,8 +2689,8 @@ document.addEventListener("keydown",e=>{
  else if(!layer.contains(document.activeElement)){e.preventDefault();first.focus();}});
 window.addEventListener("popstate",e=>{
  const layer=document.querySelector("#viewer")||document.querySelector("#sheetRoot .sheet");
- if(layer||navStack.length){const hadNav=navStack.length>0;closeTopLayer();
-  if(!hadNav)histPush(view);return;}
+ if(layer){closeTopLayer();histPush(view);return;}
+ if(navStack.length){closeTopLayer();return;}
  const target=e.state&&e.state.view;
  if(target&&target!==view){restoringNav=true;try{show(target);}finally{restoringNav=false;}}
  else if(view!=="home"){restoringNav=true;try{show("home");}finally{restoringNav=false;}}});
