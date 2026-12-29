@@ -1027,7 +1027,7 @@ function finishLesson(){stopSpeak();window._resultScreen=true;state.session=null
  $("#app").innerHTML=`<div class="result">${mascot()}
   <h2>${passed?"أنهيت العقدة! 🏆":"لم تُجتز العقدة بعد — الإتقان 60% على الأقل"}</h2><p class="meta">${c.l.title}</p>
   <div class="stat-grid">
-   <div class="stat"><b style="color:var(--gold)">${xpGain?"+":""}${xpGain} ⚡</b><small>نقاط خبرة</small></div>
+   <div class="stat"><b class="xp-gold">${xpGain?"+":""}${xpGain} ⚡</b><small>نقاط خبرة</small></div>
    <div class="stat"><b>${c.asked?Math.round(c.correct/c.asked*100):100}%</b><small>الدقة</small></div>
    <div class="stat"><b style="color:var(--red)">${heartGain?"+"+heartGain+" · ":""}${state.hearts} ❤️</b><small>القلوب</small></div>
   </div>
@@ -1685,12 +1685,7 @@ function librarySetFilter(value){
   b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false");});
  libraryRefreshResults();}
 function exportBookWord(){
- try{
-  const r=prompt("word:export","");
-  if(r==="started")toast("اختر مكان حفظ نسخة Word من الكتاب");
-  else if(r==="shared")toast("نسخة Word جاهزة للمشاركة أو الفتح");
-  else toast("تعذر تصدير Word الآن؛ الكتاب كامل داخل التطبيق");
- }catch(e){toast("تصدير Word متاح في تطبيق أندرويد؛ الكتاب كامل هنا");}}
+ const a=document.createElement("a");a.href="library/mubarat-education-book.docx";a.download="alwafi-book.docx";document.body.appendChild(a);a.click();a.remove();toast("جارٍ تنزيل نسخة Word من الكتاب");}
 function library(){
  if(typeof BOOK==="undefined"){
   $("#app").innerHTML=`<div class="result">${mascot()}<h2 tabindex="-1">جارٍ فتح المكتبة…</h2><p class="meta">الكتاب والدروس واللوحات داخل التطبيق دون اتصال.</p></div>`;
