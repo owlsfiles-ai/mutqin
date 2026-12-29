@@ -234,6 +234,10 @@ if(!cleanSaved&&savedState&&typeof savedState==="object"&&!Array.isArray(savedSt
    cleanSaved[k]=kept;}}}
 const cloneDefault=()=>JSON.parse(JSON.stringify(DEFAULT_STATE));
 let state={...cloneDefault(),...(cleanSaved||{})};
+/* المظهر مفتاح مستقل صغير: فشل حفظ التقدم أو تبويب قديم لا يقتل اختيار النهاري */
+try{const _th=String(localStorage.getItem("mutqin.theme")||"").trim().toLowerCase();
+ if(["light","dark","auto"].includes(_th))state.theme=_th;
+ else if(state.theme)localStorage.setItem("mutqin.theme",state.theme);}catch(e){}
 for(const k of ["done","mistakes","srs","mapSeen","mapScores","deepScores","awarded","bookRead"])state[k]=state[k]||{};state.bookmarks=state.bookmarks||[];
 state.history=state.history||[];state.activity=state.activity||{};state.flagged=state.flagged||{};
 state.pointsLedger=state.pointsLedger||[];state.openedContent=state.openedContent||{};normalizePointsState();
@@ -571,8 +575,8 @@ async function downloadOfflinePack(){
  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
  let cursor=0;
  const worker=async()=>{while(cursor<files.length){const f=files[cursor++];
-  try{const r=await fetch(f+"?v=20261229v");if(!r.ok)throw 0;await r.arrayBuffer();
-   if(window.caches){const hit=await caches.match(f+"?v=20261229v");if(!hit)throw 0;}}catch(e){failed++;}
+  try{const r=await fetch(f+"?v=20261229w");if(!r.ok)throw 0;await r.arrayBuffer();
+   if(window.caches){const hit=await caches.match(f+"?v=20261229w");if(!hit)throw 0;}}catch(e){failed++;}
   done++;if(st)st.textContent="حُفظ وتُحقق "+done+" من "+files.length+" ملفًا"+(failed?" ("+failed+" تعذر)":"")+"…";}};
  await Promise.all([worker(),worker(),worker(),worker()]);
  if(st)st.textContent=failed?("اكتمل جزئيًا: تعذر التحقق من "+failed+" من "+files.length+". أعد المحاولة متصلًا."):("اكتملت حزمة دون اتصال وتُحقق منها: "+files.length+" ملفًا محفوظة على جهازك.");
@@ -662,7 +666,13 @@ function importProgress(){closeSheet();
    lessonCtx=null;quizCtx=null;save();closeSheet();show("home");}
   catch(e){sheet("info","نص غير صالح","تعذر قراءة نص التقدم؛ تحقق من نسخه كاملًا.","حسنًا",closeSheet);}});}
 if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(state.theme==="auto")applySettings();});
-function setTheme(theme){state.theme=theme;save();applySettings();refreshSettingsInPlace();}
+function setTheme(theme){state.theme=theme;applySettings();
+ try{localStorage.setItem("mutqin.theme",theme);}catch(e){}
+ save();refreshSettingsInPlace();}
+window.addEventListener("storage",e=>{if(e.key!=="mutqin.theme")return;
+ const t=String(e.newValue||"").trim().toLowerCase();
+ if(["light","dark","auto"].includes(t)&&t!==state.theme){state.theme=t;applySettings();
+  if(typeof refreshSettingsInPlace==="function")refreshSettingsInPlace();}});
 function setVoiceAuto(on){state.voiceAuto=on;if(!on)stopSpeak();save();refreshSettingsInPlace();}
 function setReadSize(n){state.readSize=n;save();applySettings();refreshSettingsInPlace();}
 function setGoalSetting(m){state.goal=m;save();refreshSettingsInPlace();}
@@ -1796,7 +1806,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261229v";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261229w";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];

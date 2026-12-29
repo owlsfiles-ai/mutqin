@@ -3,8 +3,8 @@
    المُصدَّر بـ?v= يُخدَم من الكاش بمطابقة دقيقة للرابط الكامل،
    وغير المُصدَّر (HTML) من الشبكة أولًا مع إعادة تحقق، وكل حفظ
    خلفي محمي بـwaitUntil حتى لا يُقتل قبل أن يصل الكاش. */
-const C='mutqin-v15-20261229';
-const V='20261229v';
+const C='mutqin-v16-20261229';
+const V='20261229w';
 const SHELL_CRITICAL=['./index.html','./app.js?v='+V,'./style.css?v='+V,
  './platforms.css?v='+V,'./data.js?v='+V,'./tv-remote.js?v='+V];
 const SHELL_EXTRA=['./manifest.webmanifest',
