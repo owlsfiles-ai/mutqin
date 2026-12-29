@@ -4,7 +4,7 @@
 @font-face{font-family:"Noto Kufi Arabic";src:url(fonts/NotoKufiArabic-Bold.woff2) format("woff2"),url(fonts/NotoKufiArabic-Bold.ttf) format("truetype");font-display:swap}
 :root{
  color-scheme:light;
- --paper:#faf6ec;--surface:#fffdf6;--surface2:#f3ecd9;--ink:#1d2b24;--muted:#43564c;
+ --paper:#ffffff;--surface:#ffffff;--surface2:#f2f5f2;--ink:#1d2b24;--muted:#43564c;
  --emerald:#075c40;--emerald-ink:#075c40;--copper:#8a4b12;--copper-ink:#8a4b12;
  --line:#67766c;--track:#d8cfb4;--mint:#e2efe4;--gold-bg:#f7e8c8;
  --red:#8c1d18;--red-bg:#fbe9e4;--good-bg:#e2efe4;--focus:#8a4b12;

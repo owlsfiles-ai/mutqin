@@ -256,7 +256,7 @@ for(const[id,c]of Object.entries(state.srs)){
  if(!c.front||!c.back){c.front="ما المفهوم المفتاحي الذي يلخص هذا الدرس؟";c.back=c.back||id;}
  c.step=c.step||0;
 }
-function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);
+function applySettings(){const dark=state.theme==="dark"||(state.theme!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?"#000000":"#ffffff");
  document.body.classList.toggle("reduce-motion",!!state.reduceMotion);
  document.documentElement.style.setProperty("--read-size",(state.readSize||18)+"px");
  document.documentElement.style.setProperty("--ui-scale",String((state.readSize||18)/18));}
@@ -523,7 +523,7 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
  </section>
  <section class="settings-group" data-k="مظهر ليلي خط حركة اهتزاز وصولية">
   <h3>المظهر والوصولية</h3>
-  <div class="settings-row" role="radiogroup" aria-label="المظهر"><button class="btn ${state.theme!=="dark"&&state.theme!=="light"?"gold":"ghost"}" role="radio" aria-posinset="1" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="auto" aria-checked="${state.theme!=="dark"&&state.theme!=="light"}" onclick="setTheme('auto')">تلقائي</button><button class="btn ${state.theme==="light"?"gold":"ghost"}" role="radio" aria-posinset="2" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="light" aria-checked="${state.theme==="light"}" onclick="setTheme('light')">وضع فاتح</button>
+  <div class="settings-row" role="radiogroup" aria-label="المظهر"><button class="btn ${state.theme!=="dark"&&state.theme!=="light"?"gold":"ghost"}" role="radio" aria-posinset="1" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="auto" aria-checked="${state.theme!=="dark"&&state.theme!=="light"}" onclick="setTheme('auto')">تلقائي</button><button class="btn ${state.theme==="light"?"gold":"ghost"}" role="radio" aria-posinset="2" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="light" aria-checked="${state.theme==="light"}" onclick="setTheme('light')">نهاري أبيض</button>
   <button class="btn ${state.theme==="dark"?"gold":"ghost"}" role="radio" aria-posinset="3" aria-setsize="3" onkeydown="radioKeys(event)" data-choice="theme" data-val="dark" aria-checked="${state.theme==="dark"}" onclick="setTheme('dark')">وضع ليلي أسود</button></div>
   <p>حجم خط القراءة</p><div class="settings-row" role="radiogroup" aria-label="حجم خط القراءة">
   ${[16,18,20,22,24].map((n,i,arr)=>`<button class="btn ${state.readSize===n?"gold":"ghost"}" role="radio" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" data-choice="readSize" data-val="${n}" aria-checked="${state.readSize===n}" aria-label="حجم خط القراءة ${n}" onclick="setReadSize(${n})">${n}</button>`).join("")}</div>
