@@ -52,7 +52,7 @@ function mergeMapsData(){
  MAPS._extraMerged=true;}
 const CONTENT_GROUPS={
  questions:["bank360.js","lessons-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js"],
- library:["lessons-deep.js","lessons-extra.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","boards-data.js","maps-data.js","maps-v3-data.js"],
+ library:["lessons-deep.js","lessons-extra.js","boards-data.js","maps-data.js","maps-v3-data.js"],
  maps:["boards-data.js"]};
 const _readyGroups=new Set();
 function ensureContent(cb,group){group=group||"questions";
@@ -916,7 +916,7 @@ function resumeSession(){if(!_readyGroups.has("questions")){contentLoading("جل
   window._activeSession="quiz";
   if(quizCtx.i>=quizCtx.qs.length)return finishQuiz();
   renderQ();
-  if(quizCtx.seconds)quizCtx.timer=setInterval(()=>{quizCtx.seconds--;
+  if(quizCtx.seconds)quizCtx.timer=setInterval(()=>{if(quizCtx.paused)return;quizCtx.seconds--;
    const el=$("#timer");if(el)el.textContent=fmt(quizCtx.seconds);
   if(quizCtx.seconds===60)announceLive("تبقّت دقيقة واحدة");
    if(quizCtx.seconds===30)announceLive("تبقّت 30 ثانية");
@@ -1442,7 +1442,7 @@ function startQuizNow(kind,unit){
   pointsAtStart:pointsBalance()};
  window._activeSession="quiz";
  renderQ();
- if(quizCtx.seconds)quizCtx.timer=setInterval(()=>{quizCtx.seconds--;
+ if(quizCtx.seconds)quizCtx.timer=setInterval(()=>{if(quizCtx.paused)return;quizCtx.seconds--;
   const el=$("#timer");if(el)el.textContent=fmt(quizCtx.seconds);
   if(quizCtx.seconds===60)announceLive("تبقّت دقيقة واحدة");
   if(quizCtx.seconds===30)announceLive("تبقّت 30 ثانية");
@@ -1451,6 +1451,8 @@ function startQuizNow(kind,unit){
   if(quizCtx.seconds<=0)finishQuiz();},1000);
 }
 const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function toggleQuizTimer(){if(!quizCtx)return;quizCtx.paused=!quizCtx.paused;const b=$("#timerPause");if(b){b.textContent=quizCtx.paused?"استئناف المؤقت":"إيقاف المؤقت";b.setAttribute("aria-pressed",quizCtx.paused?"true":"false");}announceLive(quizCtx.paused?"أُوقف المؤقت":"استُؤنف المؤقت");saveQuizSession();}
+function extendQuizTimer(){if(!quizCtx)return;quizCtx.seconds+=60;const el=$("#timer");if(el)el.textContent=fmt(quizCtx.seconds);announceLive("مُدّد المؤقت دقيقة");saveQuizSession();}
 function saveQuizSession(){const c=quizCtx;if(!c||c.kind==="diag"||c.finished)return;
  try{state.session={kind:"quiz",quizKind:c.kind,unit:c.unit,from:c.from,token:c.token,
   qs:c.qs,i:c.i+(c.pendingNext?1:0),answers:c.answers,seconds:c.seconds,pointsAtStart:normalizePointsValue(c.pointsAtStart)};save();}catch(e){}}
@@ -1467,7 +1469,7 @@ function renderQ(){
  $("#app").innerHTML=`<div class="lesson-top">
    <button class="x-btn" onclick="exitQuiz()" aria-label="خروج">×</button>
    <div class="bar" role="progressbar" aria-label="نسبة التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.max(0,Math.min(100,Math.round(c.i/c.qs.length*100)))}"><i style="width:${c.i/c.qs.length*100}%"></i></div>
-   ${c.seconds?`<span class="timer" id="timer" aria-hidden="true">${fmt(c.seconds)}</span>`:""}</div>
+   ${c.seconds?`<span class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">${fmt(c.seconds)}</span><button class="btn ghost timer-btn" id="timerPause" aria-pressed="${c.paused?"true":"false"}" onclick="toggleQuizTimer()">${c.paused?"استئناف المؤقت":"إيقاف المؤقت"}</button><button class="btn ghost timer-btn" onclick="extendQuizTimer()">+دقيقة</button>`:""}</div>
   <p class="q-kind">${title} · السؤال ${c.i+1}/${c.qs.length} · ${esc(q.part||q.axis||"")}</p>
   ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
   ${ttsRow(q.q,q.opts,q,null,"test")}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickQuiz(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
@@ -1687,7 +1689,7 @@ function oralPaper(){
    <button class="btn" onclick="oralPhase('تحضير ورقة الشفوي',3600)">تحضير 60د</button>
    <button class="btn blue" onclick="oralPhase('عرض ورقة الشفوي',1200)">عرض 20د</button>
    <button class="btn gold" onclick="oralPhase('مناقشة ورقة الشفوي',1800)">مناقشة 30د</button>
-  </div><p class="timer" id="oralTimer" style="text-align:center;font-size:34px"></p>
+  </div><p class="timer" id="oralTimer" role="timer" style="text-align:center;font-size:34px"></p><div class="row" id="oralTimerCtl"></div>
   <h4>شبكة تقويم ذاتي — 80 نقطة</h4>
   <div class="rub">
    <label>المقطع /48<input type="number" min="0" max="48" value="0" id="rub1"></label>
@@ -1708,7 +1710,7 @@ function drawOral(){window._oralPhaseDone=false;
    <button class="btn blue" onclick="oralPhase('عرض رسمي',1200)">عرض 20د</button>
    <button class="btn gold" onclick="oralPhase('مناقشة رسمية',1800)">مناقشة 30د</button>
   </div>
-  <p class="timer" id="oralTimer" style="text-align:center;font-size:34px"></p>
+  <p class="timer" id="oralTimer" role="timer" style="text-align:center;font-size:34px"></p><div class="row" id="oralTimerCtl"></div>
   <h3>شبكة تقييم ذاتي — 80 نقطة</h3>
   <div class="rub">
    <label>المقطع /48<input type="number" min="0" max="48" value="0" id="rub1"></label>
@@ -1739,10 +1741,14 @@ function calcRub(){
  const t=clamp($("#rub1").value,48)+clamp($("#rub2").value,20)+clamp($("#rub3").value,12);
  $("#rubOut").textContent=`المجموع: ${t}/80 = ${(t/4).toFixed(2)}/20`;
 }
+let _oralState=null;
+function toggleOralTimer(){if(!_oralState)return;_oralState.paused=!_oralState.paused;const b=$("#oralPause");if(b){b.textContent=_oralState.paused?"استئناف المؤقت":"إيقاف المؤقت";b.setAttribute("aria-pressed",_oralState.paused?"true":"false");}announceLive(_oralState.paused?"أُوقف مؤقت الشفوي":"استُؤنف مؤقت الشفوي");}
+function extendOralTimer(){if(!_oralState)return;_oralState.s+=60;const el=$("#oralTimer");if(el)el.textContent=_oralState.name+" · "+fmt(_oralState.s);announceLive("مُدّد مؤقت الشفوي دقيقة");}
 function oralPhase(name,sec){
- clearInterval(oralTimer);let s=sec;const el=$("#oralTimer");
+ clearInterval(oralTimer);let s=sec;const el=$("#oralTimer");_oralState={name,s,paused:false};
+ const box=$("#oralTimerCtl");if(box)box.innerHTML='<button class="btn ghost" id="oralPause" aria-pressed="false" onclick="toggleOralTimer()">إيقاف المؤقت</button><button class="btn ghost" onclick="extendOralTimer()">+دقيقة</button>';
  el.textContent=name+" · "+fmt(s);
- oralTimer=setInterval(()=>{s--;el.textContent=name+" · "+fmt(Math.max(0,s));
+ oralTimer=setInterval(()=>{if(_oralState&&_oralState.paused)return;if(_oralState)s=_oralState.s;s--;if(_oralState)_oralState.s=s;el.textContent=name+" · "+fmt(Math.max(0,s));
   if(s===60)announceLive(name+": تبقّت دقيقة واحدة");
   if(s<=0){clearInterval(oralTimer);window._oralPhaseDone=true;buzz(80);
    el.textContent=name+" · انتهى الوقت ";announceLive(name+": انتهى الوقت");}},1000);
@@ -1867,7 +1873,7 @@ function library(){
    <div class="row">
    ${state.bookPos?`<button class="btn primary-cta" onclick="openChapter(${state.bookPos[0]},${state.bookPos[1]})">استأنف القراءة: ${esc(BOOK[state.bookPos[0]].chapters[state.bookPos[1]].t)}</button>`
     :`<button class="btn primary-cta" onclick="openPart(0)">ابدأ قراءة الكتاب</button>`}
-   ${state.bookPage?`<button class="btn ghost" onclick="openBookPage(${state.bookPage})">استأنف الصفحة المصورة ${state.bookPage}</button>`:""}
+   ${state.bookPage?`<button class="btn ghost" onclick="openBookPage(${state.bookPage})">استأنف الصفحة المصورة ${state.bookPage}</button>`:""}<button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button>
    </div>
    <label class="book-search">ابحث في الكتاب كاملًا (كل الكلمات)
     <input id="bookSearch" type="search" placeholder="مثال: الحماية ١٩١٢، بياجيه مراحل…" autocomplete="off" aria-controls="bookResults" oninput="bookSearch(this.value)"></label>
@@ -1882,7 +1888,7 @@ function library(){
     <input id="bookPageInput" type="text" inputmode="numeric" placeholder="مثال: ٢٥٠" onkeydown="if(event.key==='Enter')openBookPage(parseArInt(this.value))"></label>
    <button class="btn gold" onclick="openBookPage(parseArInt(document.querySelector('#bookPageInput').value))">اذهب إلى الصفحة</button></div>
    <div class="tts-row"><button class="btn ghost" onclick="openBookPage(1)">من الصفحة الأولى</button>
-   <button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (3.8MB)</button></div>
+   <button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div>
    <p class="meta">نسخة Word عربية كاملة من اليمين إلى اليسار، بأقسام مستقلة وفهرس عناوين وخرائط موثقة المصدر، دون PDF.</p></details>
    <p class="meta">طريقة الدراسة: اقرأ فصلًا، أجب عن أسئلته قبل قراءة التصحيح، اختم بمحاكاة مؤقتة، ثم أصلح أخطاءك بمراجعة متباعدة.</p></section>`
   +searchHtml;
@@ -2000,7 +2006,7 @@ function deepQuestions(l){
  return Array.from({length:5},(_,k)=>linked[(off+k)%linked.length]);
 }
 let deepCtx=null;
-function deepLesson(i){pushNav("deep",()=>show("library"));
+function deepLesson(i){if(!_readyGroups.has("questions")){contentLoading("الدرس المعمق");ensureContent(ok=>ok?deepLesson(i):lazyFail("الدرس المعمق","show('library')"));return;}pushNav("deep",()=>show("library"));
  lessonGate(DEEP_LESSONS[i].title,()=>startDeepLessonNow(i),null,
   state.done[DEEP_LESSONS[i].id]?0:POINTS.deep,"deep:"+DEEP_LESSONS[i].id);}
 function startDeepLessonNow(i){
@@ -2139,14 +2145,14 @@ function maps(){
 }
 function mapCard(m,i){
  const parts=(m.viewBox||"0 0 400 300").split(/\s+/).map(Number);
- const labelSize=m.labelSize||(m.diagram?25:Math.max(26,parts[2]/30));
+ const labelSize=m.labelSize||(m.diagram?25:Math.max(30,parts[2]/26));
  const showLabels=mapLabels[i]!==false;
  /* إزاحة تسميات متقاربة عموديًا لتقليل التصادم */
  const placed=[];
  const shortName=n=>n.replace(/\s*\([^)]*\)/g,"").split(":")[0].trim();
  const labelPos=m.regions.map(r=>{
   if(r.labelY!==undefined)return r.labelY;
-  const base=r.y+Math.max(r.r||16,20)+labelSize*.95;
+  const base=r.y+Math.max(r.r||16,24)+labelSize*.95;
   const wEst=shortName(r.name).length*labelSize*.5;
   let best=null;
   for(const dy of[0,1.15,-2.6,2.3,-3.8,3.45]){
@@ -2160,7 +2166,7 @@ function mapCard(m,i){
   return r.path?`<path class="map-region" data-map="${i}" data-region="${j}" d="${r.path}" fill="${fill}" aria-hidden="true" onclick="mapInfo(${i},${j})"></path>`:"";}).join("");
  const dotLayer=m.regions.map((r,j)=>{
   const fill=MAP_COLORS[j%MAP_COLORS.length];
-  return `<circle class="map-region map-dot" data-map="${i}" data-region="${j}" cx="${r.x}" cy="${r.y}" r="${Math.max(r.r||16,20)}" fill="${fill}" fill-opacity="${r.path?.25:.9}" tabindex="${j===0?0:-1}" role="button" aria-label="${esc(r.name)}" onclick="mapInfo(${i},${j})" onkeydown="mapKey(event,${i},${j})"><title>${esc(r.name)}</title></circle>`;}).join("");
+  return `<circle class="map-region map-dot" data-map="${i}" data-region="${j}" cx="${r.x}" cy="${r.y}" r="${Math.max(r.r||16,24)}" fill="${fill}" fill-opacity="${r.path?.25:.9}" tabindex="${j===0?0:-1}" role="button" aria-label="${esc(r.name)}" onclick="mapInfo(${i},${j})" onkeydown="mapKey(event,${i},${j})"><title>${esc(r.name)}</title></circle>`;}).join("");
  const numLayer=m.regions.map((r,j)=>
   `<text class="map-num" aria-hidden="true" data-region="${j}" x="${r.x}" y="${r.y+labelSize*.36}" text-anchor="middle" font-size="${labelSize}">${j+1}</text>`).join("");
  const labelLayer=m.regions.map((r,j)=>{
@@ -2739,7 +2745,7 @@ function bookSheetHtml(n){
    <div class="book-jump"><label class="book-search">انتقل إلى صفحة<input id="viewerPageInput" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" value="${n}" onkeydown="if(event.key==='Enter')openBookPage(parseArInt(this.value))"></label>
    <button class="btn blue" onclick="openBookPage(parseArInt(document.querySelector('#viewerPageInput').value))">اذهب</button></div>
    <label class="book-search">ابحث في نص الكتاب<input type="search" placeholder="مثال: الحماية، بياجيه، الحضارة…" oninput="viewerBookSearch(this.value)"></label>
-   <div id="viewerBookResults"></div>
+   <p class="meta">الصفحة المصورة صورة؛ بديلها النصي الكامل في فصول الكتاب النصية القابلة للقراءة بقارئ الشاشة والبحث.</p><button class="btn ghost" onclick="closeViewer();show('library','library/book')">افتح النص المقابل للكتاب</button><div id="viewerBookResults"></div>
   </div></div>`;}
 function toggleBookSheet(force){
  const tog=document.querySelector("#bookSheetToggle"),
@@ -2814,7 +2820,7 @@ function openBookPage(n,keepSheet){
   const pg=v.querySelector("#bookSheetPage");if(pg)pg.textContent=n;
   const bt=v.querySelector("#bookSheetTitle");if(bt)bt.textContent="تنقل وبحث · صفحة "+n+"/594";
   const surf=v.querySelector(".viewer-pinch");
-  if(surf&&surf._pinchReset)surf._pinchReset();
+  /* يبقى التكبير عند قلب الصفحة */
   const body=v.querySelector("#viewerBody");if(body)body.scrollTop=0;
   const prev=v.querySelector("#bookPrev"),next=v.querySelector("#bookNext");
   if(prev){prev.disabled=n<=1;prev.onclick=()=>openBookPage(n-1,true);}
@@ -2830,7 +2836,7 @@ function openBookPage(n,keepSheet){
   return;}
  const f="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";
  openViewer("الكتاب — صفحة "+n+" من 594",
-  `<p class="meta" id="bookPageStatus" role="status">جارٍ تحميل صفحة ${n}…</p><img id="bookPageImg" src="${f}" alt="صفحة ${n} من الكتاب الوافي" width="910" height="1287" decoding="async" fetchpriority="high" onload="document.querySelector('#bookPageStatus').textContent='صفحة ${n} من 594 — كبّر بإصبعيك أو بزر +'" onerror="document.querySelector('#bookPageStatus').textContent='تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.'">
+  `<p class="meta" id="bookPageStatus" role="status">جارٍ تحميل صفحة ${n}…</p><img id="bookPageImg" src="${f}" alt="صفحة ${n} من 594 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية" width="910" height="1287" decoding="async" fetchpriority="high" onload="document.querySelector('#bookPageStatus').textContent='صفحة ${n} من 594 — كبّر بإصبعيك أو بزر +'" onerror="document.querySelector('#bookPageStatus').textContent='تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.'">
   `+bookArrowsHtml(n)+bookSheetHtml(n),"book");
  [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
  const vv=document.querySelector("#viewer");

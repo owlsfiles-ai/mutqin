@@ -1,8 +1,8 @@
 /* قشرة التطبيق محمية: الإخلاء عند الامتلاء يمس المحتوى المتغير
    (صفحات الكتاب والصور) فقط، ولا يطرد القشرة أبدًا. */
-const C='mutqin-v9-20261229';
-const SHELL=['./','./index.html','./app.js?v=20261229j','./style.css?v=20261229j',
- './platforms.css?v=20261229j','./manifest.webmanifest','./data.js','./tv-remote.js',
+const C='mutqin-v10-20261229';
+const SHELL=['./','./index.html','./app.js?v=20261229k','./style.css?v=20261229k',
+ './platforms.css?v=20261229k','./manifest.webmanifest','./data.js','./tv-remote.js',
  './fonts/NotoNaskhArabic-Regular.woff2','./fonts/NotoKufiArabic-Bold.woff2',
  './library/app-icon-192.png'];
 const SHELL_PATHS=new Set(SHELL.map(p=>new URL(p,self.location.href).pathname));
