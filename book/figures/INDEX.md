@@ -20,7 +20,7 @@
 | هرم بلوم للأهداف التربوية: التصنيف المنقح | ديداكتيك | `maps/23` (edu-bloom-taxonomy) | `book/figures/edu-bloom-taxonomy.svg` · `book/figures/edu-bloom-taxonomy.png` | — | — |
 | المثلث الديداكتيكي | ديداكتيك | `maps/24` (edu-didactic-triangle) | `book/figures/edu-didactic-triangle.svg` · `book/figures/edu-didactic-triangle.png` | — | — |
 | الدولة العلوية: من 1041 إلى 1311هـ · من 1631 إلى 1894م | تاريخ | `maps/25` (hist-alaouite-state) | `book/figures/hist-alaouite-state.svg` · `book/figures/hist-alaouite-state.png` | deep-h1 | الجزء 1، الفصل 8 |
-| المقاومة المسلحة وجيش التحرير: من 1907 إلى 1958م | تاريخ | `maps/26` (hist-resistance-liberation-army) | `book/figures/hist-resistance-liberation-army.svg` · `book/figures/hist-resistance-liberation-army.png` | deep-h3, deep-h4 | الجزء 1، الفصل 11 |
+| المقاومة المسلحة وجيش التحرير: من 1907 إلى 1958م | تاريخ | `maps/26` (hist-resistance-liberation-army) | `book/figures/hist-resistance-liberation-army.svg` · `book/figures/hist-resistance-liberation-army.png` | deep-h4 | الجزء 1، الفصل 11 |
 | مراحل استكمال الوحدة الترابية للمغرب: من 1956 إلى 1979م | تاريخ | `maps/27` (hist-territorial-unity-1956-1979) | `book/figures/hist-territorial-unity-1956-1979.svg` · `book/figures/hist-territorial-unity-1956-1979.png` | deep-h4, deep-h6 | الجزء 1، الفصل 14؛ الجزء 1، الفصل 15 |
 | المسيرة الخضراء سنة 1975م | تاريخ | `maps/28` (hist-green-march-1975) | `book/figures/hist-green-march-1975.svg` · `book/figures/hist-green-march-1975.png` | deep-h6 | الجزء 1، الفصل 15 |
 | طرق التجارة الصحراوية والبحرية للمغرب | تاريخ | `maps/29` (hist-saharan-maritime-trade-routes) | `book/figures/hist-saharan-maritime-trade-routes.svg` · `book/figures/hist-saharan-maritime-trade-routes.png` | deep-h1 | الجزء 1، الفصل 6 |
