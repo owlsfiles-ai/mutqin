@@ -44,6 +44,7 @@ if(typeof EXTRA_DEEP_LESSONS_ISLAMIC!=="undefined"&&typeof DEEP_LESSONS!=="undef
 if(typeof EXTRA_QUESTIONS_ISLAMIC!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_ISLAMIC);
 if(typeof EXTRA_DEEP_LESSONS_ARCH!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_ARCH);
 if(typeof EXTRA_QUESTIONS_ARCH!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_ARCH);
+if(typeof EXTRA_DEEP_LESSONS_GAPS!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAPS);
 if(typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"){EXTRA_MAPS.forEach(m=>{m.schematic=true;m.regions.forEach(r=>{if(r.x===undefined)r.x=r.cx;if(r.y===undefined)r.y=r.cy;});});MAPS.push(...EXTRA_MAPS);}
 
 const DEFAULT_STATE={xp:0,gems:0,hearts:5,done:{},diag:null,mistakes:{},srs:{},
