@@ -544,3 +544,11 @@ body:not(.dark) .sheet.good{background:var(--good-bg)}
 body:not(.dark) .sheet.bad{background:var(--red-bg)}
 body:not(.dark) #sideNav{background:#fff}
 @media(min-width:1024px){body:not(.dark) #sideNav{border-inline-end:2px solid var(--track)}}
+/* خرائط الدفعة الجديدة: خلفية الرسم التعليمي ومناطق شفافة قابلة للنقر */
+.map-svg.map-overlay .map-region{stroke:transparent}
+.map-svg.map-overlay .map-region:hover,.map-svg.map-overlay .map-region:focus-visible,.map-svg.map-overlay .map-region.selected{stroke:var(--copper);stroke-width:5}
+.map-svg.map-overlay .map-dot{stroke:transparent}
+.map-svg.map-overlay .map-dot:focus-visible{stroke:var(--copper)}
+
+.map-leader{stroke:#3b2a1a;stroke-width:2;stroke-linecap:round;opacity:.8}
+body.dark .map-leader{stroke:#e8dcc0}
