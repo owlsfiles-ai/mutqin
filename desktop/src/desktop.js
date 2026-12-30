@@ -305,7 +305,7 @@
    سهم السابق وسهم التالي متعاكسان، مكان رقم الصفحة، ومكان البحث.
    لا ورقة سفلية ثابتة داخل الصفحة تحجبها (خطأ فادح صححه حمزة). */
 (function () {
-  var TOTAL = 594;
+  var TOTAL = 756;
   function pad(n) { return String(n).padStart(3, '0'); }
   function syncBar(n) {
     var v = document.querySelector('#viewer'); if (!v) return;

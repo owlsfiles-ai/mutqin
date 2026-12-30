@@ -118,7 +118,7 @@ function sanitizeState(v){
  if(v.goal!==undefined){if(!intIn(v.goal,1,1000))return null;clean.goal=v.goal;}
  if(v.readSize!==undefined){if(![16,18,20,22,24].includes(v.readSize))return null;clean.readSize=v.readSize;}
  if(v.bookPage!==undefined){
-  if(v.bookPage!==null&&!intIn(v.bookPage,1,594))return null;
+  if(v.bookPage!==null&&!intIn(v.bookPage,1,756))return null;
   clean.bookPage=v.bookPage;}
  for(const k of["examDate","lastDay","todayDate"]){
   if(v[k]===undefined)continue;
@@ -1936,11 +1936,11 @@ function library(){
  const head=`<div class="page-head"><div><h1>المكتبة</h1>
   <p class="meta">الكتاب الوافي أولًا، ثم الدروس المعمقة والخرائط واللوحات ببحث واحد.</p></div>${brandMark()}</div>`;
  if(typeof BOOK==="undefined"){
-  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2><p class="reading">9 أقسام و509 فصول و594 صفحة مصورة. يُحمّل فهرس الكتاب أولًا، ونص كل قسم عند فتحه فقط.</p><div class="row"><button class="btn primary-cta" onclick="loadBook()">افتح الكتاب</button><button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div></section>`+searchHtml;
+  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2><p class="reading">9 أقسام و545 فصلًا و756 صفحة مصورة. يُحمّل فهرس الكتاب أولًا، ونص كل قسم عند فتحه فقط.</p><div class="row"><button class="btn primary-cta" onclick="loadBook()">افتح الكتاب</button><button class="btn ghost" onclick="exportBookWord()">تنزيل الكتاب Word (4.3MB)</button></div></section>`+searchHtml;
   updateLibraryStatus();return;}
  const chapters=BOOK.reduce((n,p)=>n+p.chapters.length,0);
  $("#app").innerHTML=head+`<section class="card library-book" id="libraryBook"><h2>الكتاب الوافي — داخل التطبيق</h2>
-   <p class="reading">نص الكتاب مقسم إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف. و594 صفحة مصورة بعارض داخلي دون PDF خارجي.</p>
+   <p class="reading">نص الكتاب مقسم إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف. و756 صفحة مصورة بعارض داخلي دون PDF خارجي.</p>
    <div class="row">
    ${state.bookPos?`<button class="btn primary-cta" onclick="openChapter(${state.bookPos[0]},${state.bookPos[1]})">استأنف القراءة: ${esc(BOOK[state.bookPos[0]].chapters[state.bookPos[1]].t)}</button>`
     :`<button class="btn primary-cta" onclick="openPart(0)">ابدأ قراءة الكتاب</button>`}
@@ -1955,7 +1955,7 @@ function library(){
    ${state.bookmarks.length?`<h3>علاماتي</h3><div class="filter-row">${state.bookmarks.map(([pi,ci])=>`<button class="filter-chip" onclick="openChapter(${pi},${ci})">${esc(BOOK[pi].chapters[ci].t)}</button>`).join("")}</div>`:""}
    <details class="book-extra"><summary><span class="card-title">الكتاب مصورًا ونسخة Word</span></summary>
    <p class="meta">كل صفحة مصورة تُحمّل وحدها عند فتحها. أدخل رقم الصفحة (الأرقام المشرقية مقبولة) للانتقال المباشر.</p>
-   <div class="tts-row"><label class="book-search grow">رقم الصفحة (1–594)
+   <div class="tts-row"><label class="book-search grow">رقم الصفحة (1–756)
     <input id="bookPageInput" type="text" inputmode="numeric" placeholder="مثال: ٢٥٠" onkeydown="if(event.key==='Enter')openBookPage(parseArInt(this.value))"></label>
    <button class="btn gold" onclick="openBookPage(parseArInt(document.querySelector('#bookPageInput').value))">اذهب إلى الصفحة</button></div>
    <div class="tts-row"><button class="btn ghost" onclick="openBookPage(1)">من الصفحة الأولى</button>
@@ -2786,23 +2786,23 @@ function openPlate(i){const p=PLATE_LIST[i];const tasks=["حدّد الفكرة 
 function bookArrowsHtml(n){
  return `<button class="book-arrow book-arrow-prev" id="bookPrevArrow" ${n<=1?"disabled":""}
    aria-label="الصفحة السابقة" title="الصفحة السابقة (سهم يمين)" onclick="bookTurn(-1)"><span aria-hidden="true">›</span></button>
-  <button class="book-arrow book-arrow-next" id="bookNextArrow" ${n>=594?"disabled":""}
+  <button class="book-arrow book-arrow-next" id="bookNextArrow" ${n>=756?"disabled":""}
    aria-label="الصفحة التالية" title="الصفحة التالية (سهم يسار)" onclick="bookTurn(1)"><span aria-hidden="true">‹</span></button>
   <button class="book-sheet-fab" id="bookSheetToggle" aria-expanded="false" aria-controls="bookSheet"
-   onclick="toggleBookSheet()">صفحة <span id="bookSheetPage">${n}</span>/594 · تنقل وبحث</button>`;}
+   onclick="toggleBookSheet()">صفحة <span id="bookSheetPage">${n}</span>/756 · تنقل وبحث</button>`;}
 function bookTurn(dir){
  const cur=state.bookPage||1,next=cur+dir;
- if(next<1||next>594)return;
+ if(next<1||next>756)return;
  openBookPage(next,true);}
 function bookSheetHtml(n){
  return `<div class="book-sheet" id="bookSheet" hidden role="dialog" aria-label="تنقل وبحث في الكتاب">
   <div class="book-sheet-bar">
-   <b id="bookSheetTitle">تنقل وبحث · صفحة ${n}/594</b>
+   <b id="bookSheetTitle">تنقل وبحث · صفحة ${n}/756</b>
    <button class="btn ghost book-sheet-close" id="bookSheetClose" aria-label="إغلاق لوحة التنقل والبحث" onclick="closeBookSheet()">× إغلاق</button>
   </div>
   <div class="book-sheet-body" id="bookSheetBody">
    <div class="book-nav"><button class="btn ghost" id="bookPrev" ${n<=1?"disabled":""} onclick="openBookPage(${n-1},true)">الصفحة السابقة</button>
-   <button class="btn gold" id="bookNext" ${n>=594?"disabled":""} onclick="openBookPage(${n+1},true)">الصفحة التالية</button></div>
+   <button class="btn gold" id="bookNext" ${n>=756?"disabled":""} onclick="openBookPage(${n+1},true)">الصفحة التالية</button></div>
    <div class="book-jump"><label class="book-search">انتقل إلى صفحة<input id="viewerPageInput" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" value="${n}" onkeydown="if(event.key==='Enter')openBookPage(parseArInt(this.value))"></label>
    <button class="btn blue" onclick="openBookPage(parseArInt(document.querySelector('#viewerPageInput').value))">اذهب</button></div>
    <label class="book-search">ابحث في نص الكتاب<input type="search" placeholder="مثال: الحماية، بياجيه، الحضارة…" oninput="viewerBookSearch(this.value)"></label>
@@ -2859,10 +2859,10 @@ function bindBookSheetSwipe(){
  sheetEl.addEventListener("pointercancel",()=>{startY=null;});}
 function openBookPage(n,keepSheet){
  n=parseArInt(n);
- if(!n||isNaN(n)||n<1||n>594){
+ if(!n||isNaN(n)||n<1||n>756){
   const box=document.querySelector("#viewerBookResults");
-  if(box)box.innerHTML='<p class="meta">رقم صفحة غير صالح: أدخل رقمًا بين 1 و594.</p>';
-  else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و594.","حسنًا",closeSheet);
+  if(box)box.innerHTML='<p class="meta">رقم صفحة غير صالح: أدخل رقمًا بين 1 و756.</p>';
+  else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و756.","حسنًا",closeSheet);
   return;}
  n=n|0;state.bookPage=n;save();
  const v=document.querySelector("#viewer"),img=v&&v.querySelector("#bookPageImg");
@@ -2873,33 +2873,33 @@ function openBookPage(n,keepSheet){
   void img.offsetWidth;
   if(prevPage&&prevPage!==n&&!state.reduceMotion)
    img.classList.add(n>prevPage?"flip-next":"flip-prev");
-  img.src="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من 594 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية";
+  img.src="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من 756 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية";
   const st=v.querySelector("#bookPageStatus");if(st)st.textContent="جارٍ تحميل صفحة "+n+"…";
-  [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
-  const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 594";
+  [n-1,n+1].filter(x=>x>=1&&x<=756).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
+  const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 756";
   const inp=v.querySelector("#viewerPageInput");if(inp)inp.value=n;
   const pg=v.querySelector("#bookSheetPage");if(pg)pg.textContent=n;
-  const bt=v.querySelector("#bookSheetTitle");if(bt)bt.textContent="تنقل وبحث · صفحة "+n+"/594";
+  const bt=v.querySelector("#bookSheetTitle");if(bt)bt.textContent="تنقل وبحث · صفحة "+n+"/756";
   const surf=v.querySelector(".viewer-pinch");
   /* يبقى التكبير عند قلب الصفحة */
   const body=v.querySelector("#viewerBody");if(body)body.scrollTop=0;
   const prev=v.querySelector("#bookPrev"),next=v.querySelector("#bookNext");
   if(prev){prev.disabled=n<=1;prev.onclick=()=>openBookPage(n-1,true);}
-  if(next){next.disabled=n>=594;next.onclick=()=>openBookPage(n+1,true);}
+  if(next){next.disabled=n>=756;next.onclick=()=>openBookPage(n+1,true);}
   const pv=v.querySelector("#bookPrevArrow"),nv=v.querySelector("#bookNextArrow");
   if(pv)pv.disabled=n<=1;
-  if(nv)nv.disabled=n>=594;
-  img.onload=()=>{const st2=v.querySelector("#bookPageStatus");if(st2)st2.textContent="صفحة "+n+" من 594 — اسحب أو استعمل الأسهم الجانبية أو عجلة الفأرة";};
+  if(nv)nv.disabled=n>=756;
+  img.onload=()=>{const st2=v.querySelector("#bookPageStatus");if(st2)st2.textContent="صفحة "+n+" من 756 — اسحب أو استعمل الأسهم الجانبية أو عجلة الفأرة";};
   img.onerror=()=>{const st2=v.querySelector("#bookPageStatus");if(st2)st2.textContent="تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.";};
   /* القفز/البحث يغلق الورقة فتعود لشريطها ولا تحجب الصفحة؛
      السابق/التالي المتسلسل يبقيها مفتوحة حتى لا يعاد فتحها كل صفحة */
   if(!keepSheet)closeBookSheet();
   return;}
  const f="library/book-pages/p-"+String(n).padStart(3,"0")+".webp";
- openViewer("الكتاب — صفحة "+n+" من 594",
-  `<p class="meta" id="bookPageStatus" role="status">جارٍ تحميل صفحة ${n}…</p><img id="bookPageImg" src="${f}" alt="صفحة ${n} من 594 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية" width="910" height="1287" decoding="async" fetchpriority="high" onload="document.querySelector('#bookPageStatus').textContent='صفحة ${n} من 594 — كبّر بإصبعيك أو بزر +'" onerror="document.querySelector('#bookPageStatus').textContent='تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.'">
+ openViewer("الكتاب — صفحة "+n+" من 756",
+  `<p class="meta" id="bookPageStatus" role="status">جارٍ تحميل صفحة ${n}…</p><img id="bookPageImg" src="${f}" alt="صفحة ${n} من 756 من الكتاب الوافي، صورة صفحة مطبوعة؛ النص الكامل في فصول الكتاب النصية" width="910" height="1287" decoding="async" fetchpriority="high" onload="document.querySelector('#bookPageStatus').textContent='صفحة ${n} من 756 — كبّر بإصبعيك أو بزر +'" onerror="document.querySelector('#bookPageStatus').textContent='تعذر تحميل الصفحة؛ تحقق من الاتصال ثم أعد المحاولة.'">
   `+bookArrowsHtml(n)+bookSheetHtml(n),"book");
- [n-1,n+1].filter(x=>x>=1&&x<=594).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
+ [n-1,n+1].filter(x=>x>=1&&x<=756).forEach(x=>{const im=new Image();im.src="library/book-pages/p-"+String(x).padStart(3,"0")+".webp";});
  const vv=document.querySelector("#viewer");
  if(vv){vv.dataset.book="1";vv.dataset.page=n;bindBookGestures(vv);}
  bindBookSheetSwipe();}
@@ -2935,7 +2935,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft"||e.key==="PageDown"){e.preventDefault();bookTurn(1);return;}
   if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();bookTurn(-1);return;}
   if(e.key==="Home"){e.preventDefault();openBookPage(1,true);return;}
-  if(e.key==="End"){e.preventDefault();openBookPage(594,true);return;}}
+  if(e.key==="End"){e.preventDefault();openBookPage(756,true);return;}}
  if(e.key!=="Tab")return;
  /* حبس التركيز داخل الطبقة العليا (عارض أو ورقة) لقارئ الشاشة ولوحة المفاتيح */
  const layer=document.querySelector("#viewer")||document.querySelector("#sheetRoot .sheet");

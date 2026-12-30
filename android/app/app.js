@@ -81,7 +81,7 @@ function sanitizeState(v){
  if(v.goal!==undefined){if(!intIn(v.goal,1,1000))return null;clean.goal=v.goal;}
  if(v.readSize!==undefined){if(![16,18,20,22,24].includes(v.readSize))return null;clean.readSize=v.readSize;}
  if(v.bookPage!==undefined){
-  if(v.bookPage!==null&&!intIn(v.bookPage,1,594))return null;
+  if(v.bookPage!==null&&!intIn(v.bookPage,1,756))return null;
   clean.bookPage=v.bookPage;}
  for(const k of["examDate","lastDay","todayDate"]){
   if(v[k]===undefined)continue;
@@ -1748,9 +1748,9 @@ function library(){
      <span class="grow"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${p.chapters.length} فصلًا · قرأت ${read}</span></span><span aria-hidden="true">‹</span></button>`;}).join("")}</div>
    ${state.bookmarks.length?`<h3>علاماتي</h3><div class="filter-row">${state.bookmarks.map(([pi,ci])=>`<button class="filter-chip" onclick="openChapter(${pi},${ci})">${esc(BOOK[pi].chapters[ci].t)}</button>`).join("")}</div>`:""}
    <p class="meta">طريقة الدراسة: اقرأ فصلًا، أجب عن أسئلته قبل قراءة التصحيح، اختم بمحاكاة مؤقتة، ثم أصلح أخطاءك بمراجعة متباعدة.</p></section>
-  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">594 صفحة مصورة داخل التطبيق دون اتصال. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
-   <div class="tts-row"><label class="book-search" style="flex:1">رقم الصفحة (1–594)
-    <input id="bookPageInput" type="number" min="1" max="594" inputmode="numeric" placeholder="مثال: 250" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
+  <section class="card"><h2>الكتاب مصورًا بملء الشاشة</h2><p class="reading">756 صفحة مصورة داخل التطبيق دون اتصال. أدخل رقم الصفحة للانتقال المباشر دون تمرير، أو ابحث في نص الكتاب أعلاه لتصل إلى الفصل مباشرة.</p>
+   <div class="tts-row"><label class="book-search" style="flex:1">رقم الصفحة (1–756)
+    <input id="bookPageInput" type="number" min="1" max="756" inputmode="numeric" placeholder="مثال: 250" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
    <button class="btn gold" onclick="openBookPage(+document.querySelector('#bookPageInput').value)">اذهب إلى الصفحة</button></div>
    <div class="tts-row"><button class="btn ghost" onclick="openBookPage(1)">من الصفحة الأولى</button>
    ${state.bookPage?`<button class="btn blue" onclick="openBookPage(${state.bookPage})">استأنف من صفحة ${state.bookPage}</button>`:""}</div></section>
@@ -2541,13 +2541,13 @@ function openPlate(i){const p=PLATE_LIST[i];const tasks=["حدّد الفكرة 
 function bookSheetHtml(n){
  return `<div class="book-sheet" id="bookSheet">
   <div class="book-sheet-bar">
-   <button class="btn ghost book-sheet-toggle" id="bookSheetToggle" aria-expanded="false" aria-controls="bookSheetBody" onclick="toggleBookSheet()">تنقل وبحث في الكتاب · صفحة <span id="bookSheetPage">${n}</span>/594</button>
+   <button class="btn ghost book-sheet-toggle" id="bookSheetToggle" aria-expanded="false" aria-controls="bookSheetBody" onclick="toggleBookSheet()">تنقل وبحث في الكتاب · صفحة <span id="bookSheetPage">${n}</span>/756</button>
    <button class="btn ghost book-sheet-close" id="bookSheetClose" aria-label="إغلاق ورقة التنقل والبحث" onclick="closeBookSheet()">✕ إغلاق</button>
   </div>
   <div class="book-sheet-body" id="bookSheetBody" hidden>
    <div class="book-nav"><button class="btn ghost" id="bookPrev" ${n<=1?"disabled":""} onclick="openBookPage(${n-1},true)">الصفحة السابقة</button>
-   <button class="btn gold" id="bookNext" ${n>=594?"disabled":""} onclick="openBookPage(${n+1},true)">الصفحة التالية</button></div>
-   <div class="book-jump"><label class="book-search">انتقل إلى صفحة<input id="viewerPageInput" type="number" min="1" max="594" inputmode="numeric" value="${n}" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
+   <button class="btn gold" id="bookNext" ${n>=756?"disabled":""} onclick="openBookPage(${n+1},true)">الصفحة التالية</button></div>
+   <div class="book-jump"><label class="book-search">انتقل إلى صفحة<input id="viewerPageInput" type="number" min="1" max="756" inputmode="numeric" value="${n}" onkeydown="if(event.key==='Enter')openBookPage(+this.value)"></label>
    <button class="btn blue" onclick="openBookPage(+document.querySelector('#viewerPageInput').value)">اذهب</button></div>
    <label class="book-search">ابحث في نص الكتاب<input type="search" placeholder="مثال: الحماية، بياجيه، الحضارة…" oninput="viewerBookSearch(this.value)"></label>
    <div id="viewerBookResults"></div>
@@ -2578,16 +2578,16 @@ function bindBookSheetSwipe(){
   else if(dy<-56)toggleBookSheet(true);});
  sheetEl.addEventListener("pointercancel",()=>{startY=null;});}
 function openBookPage(n,keepSheet){
- if(!n||isNaN(n)||n<1||n>594){
+ if(!n||isNaN(n)||n<1||n>756){
   const box=document.querySelector("#viewerBookResults");
-  if(box)box.innerHTML='<p class="meta">رقم صفحة غير صالح: أدخل رقمًا بين 1 و594.</p>';
-  else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و594.","حسنًا",closeSheet);
+  if(box)box.innerHTML='<p class="meta">رقم صفحة غير صالح: أدخل رقمًا بين 1 و756.</p>';
+  else sheet("info","رقم صفحة غير صالح","أدخل رقم صفحة بين 1 و756.","حسنًا",closeSheet);
   return;}
  n=n|0;state.bookPage=n;save();
  const v=document.querySelector("#viewer"),img=v&&v.querySelector("#viewerBody img");
  if(v&&img&&v.dataset.book){ /* إعادة استعمال العارض: لا وميض ملء شاشة ولا فقدان بحث */
   img.src="book-pages/p-"+String(n).padStart(3,"0")+".webp";img.alt="صفحة "+n+" من الكتاب";
-  const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 594";
+  const t=v.querySelector("#viewerTitle");if(t)t.textContent="الكتاب — صفحة "+n+" من 756";
   const inp=v.querySelector("#viewerPageInput");if(inp)inp.value=n;
   const pg=v.querySelector("#bookSheetPage");if(pg)pg.textContent=n;
   const surf=v.querySelector(".viewer-pinch");
@@ -2595,13 +2595,13 @@ function openBookPage(n,keepSheet){
   const body=v.querySelector("#viewerBody");if(body)body.scrollTop=0;
   const prev=v.querySelector("#bookPrev"),next=v.querySelector("#bookNext");
   if(prev){prev.disabled=n<=1;prev.onclick=()=>openBookPage(n-1,true);}
-  if(next){next.disabled=n>=594;next.onclick=()=>openBookPage(n+1,true);}
+  if(next){next.disabled=n>=756;next.onclick=()=>openBookPage(n+1,true);}
   /* القفز/البحث يغلق الورقة فتعود لشريطها ولا تحجب الصفحة؛
      السابق/التالي المتسلسل يبقيها مفتوحة حتى لا يعاد فتحها كل صفحة */
   if(!keepSheet)closeBookSheet();
   return;}
  const f="book-pages/p-"+String(n).padStart(3,"0")+".webp";
- openViewer("الكتاب — صفحة "+n+" من 594",
+ openViewer("الكتاب — صفحة "+n+" من 756",
   `<img src="${f}" alt="صفحة ${n} من الكتاب">`+bookSheetHtml(n),"book");
  const vv=document.querySelector("#viewer");if(vv)vv.dataset.book="1";
  bindBookSheetSwipe();}
