@@ -590,7 +590,7 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
  "تم",closeSheet);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._installPrompt=e;});
 window.addEventListener("appinstalled",()=>{window._installPrompt=null;toast("ثُبّت مُتقِن على جهازك");});
-const MAP_SHARDS=25; /* عدد ملفات maps-map-N.js: خريطة لكل مدخل في MAPS */
+const MAP_SHARDS=37; /* عدد ملفات maps-map-N.js: خريطة لكل مدخل في MAPS */
 async function downloadOfflinePack(){
  const btn=document.querySelector("#offlinePackBtn"),st=document.querySelector("#offlinePackStatus");
  const files=[...new Set([...CONTENT_GROUPS.questions,...CONTENT_GROUPS.library,...CONTENT_GROUPS.maps,...Array.from({length:MAP_SHARDS},(_,i)=>"maps-map-"+i+".js"),"book-index.js",...Array.from({length:9},(_,i)=>"book-part-"+i+".js")])];
