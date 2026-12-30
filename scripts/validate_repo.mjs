@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WEB = path.join(REPO, "web");
@@ -246,6 +247,11 @@ const oralSits = getVar("ORAL_SITUATIONS") || [];
 const oralRaez = getVar("ORAL_RAEZ") || [];
 if (oralSits.length < 37) fail(`Expected >=37 ORAL_SITUATIONS, got ${oralSits.length}`);
 if (oralRaez.length < 55) fail(`Expected >=55 ORAL_RAEZ, got ${oralRaez.length}`);
+
+// Verify fact-check records and synchronization of supplementary content.
+const factcheck = spawnSync(process.execPath, [path.join(REPO, "scripts", "validate_factcheck.mjs")], { encoding: "utf8" });
+if (factcheck.status !== 0) fail("Fact-check validation failed:\n" + (factcheck.stderr || factcheck.stdout || factcheck.error));
+else console.log(factcheck.stdout.trim());
 
 if (errors.length) {
   console.error("Errors:", errors.length);
