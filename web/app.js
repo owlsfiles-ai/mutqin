@@ -33,6 +33,8 @@ function mergeExtraContent(){
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_EDU")&&typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_EDU");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_SPEC")&&typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_SPEC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);}
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_SPEC")&&typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_SPEC");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_NON_MCQ")&&typeof EXTRA_DEEP_LESSONS_NON_MCQ!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_NON_MCQ");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_NON_MCQ);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_DOC")&&typeof EXTRA_QUESTIONS_DOC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_DOC");QUESTIONS.push(...EXTRA_QUESTIONS_DOC);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_SPEC_DET")&&typeof EXTRA_DEEP_LESSONS_SPEC_DET!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_SPEC_DET");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_SPEC_DET);}
  if(!_mergedExtras.has("EXTRA_QUESTIONS_SPEC_DET")&&typeof EXTRA_QUESTIONS_SPEC_DET!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_SPEC_DET");QUESTIONS.push(...EXTRA_QUESTIONS_SPEC_DET);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_EDU_GAPS")&&typeof EXTRA_DEEP_LESSONS_EDU_GAPS!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_EDU_GAPS");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_EDU_GAPS);}
@@ -69,8 +71,8 @@ function mergeMapsData(){
   MAPS.push(m);});
  MAPS._extraMerged=true;}
 const CONTENT_GROUPS={
- questions:["bank360.js","questions-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","questions-spec-details.js","questions-edu-gaps.js","questions-did-rebalance.js","questions-did-pma.js","questions-reform.js","questions-world-geo.js","questions-identity.js","questions-islamic.js","questions-arch.js"],
- library:["lessons-deep.js","lessons-extra-deep.js","maps-index.js","questions-spec-details.js","questions-edu-gaps.js","questions-did-rebalance.js","questions-did-pma.js","questions-reform.js","questions-world-geo.js","questions-identity.js","questions-islamic.js","questions-arch.js"],
+ questions:["bank360.js","questions-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","questions-non-mcq.js","questions-spec-details.js","questions-edu-gaps.js","questions-did-rebalance.js","questions-did-pma.js","questions-reform.js","questions-world-geo.js","questions-identity.js","questions-islamic.js","questions-arch.js"],
+ library:["lessons-deep.js","lessons-extra-deep.js","maps-index.js","questions-non-mcq.js","questions-spec-details.js","questions-edu-gaps.js","questions-did-rebalance.js","questions-did-pma.js","questions-reform.js","questions-world-geo.js","questions-identity.js","questions-islamic.js","questions-arch.js"],
  maps:["maps-index.js"]};
 const _readyGroups=new Set();
 function ensureContent(cb,group){group=group||"questions";
@@ -1318,6 +1320,15 @@ function examHome(){
   <button class="card mode-card" onclick="quiz('mini')">
    <span class="m-ico" aria-hidden="true">10</span>
    <span class="grow"><span class="card-title">محاكاة مصغرة متوازنة بالمعاملات</span><span class="card-sub">10 أسئلة: تخصص 5 · ديداكتيك 3 · علوم تربية 2 — 15 دقيقة</span></span></button>
+  <button class="card mode-card" onclick="quiz('docs')">
+   <span class="m-ico" aria-hidden="true">وث</span>
+   <span class="grow"><span class="card-title">تدريب الاشتغال على الوثائق</span><span class="card-sub">15 سؤالًا وثائقيًا (نصوص تاريخية وجغرافية ودستورية وديداكتيكية)</span></span></button>
+  <button class="card mode-card" onclick="openEssays()">
+   <span class="m-ico" aria-hidden="true">مق</span>
+   <span class="grow"><span class="card-title">ورشة المواضيع المقالية (20 موضوعًا)</span><span class="card-sub">مواضيع مقالية بنماذج إجابة وشبكات تصحيح رسمية (2 / 7 / 1)</span></span></button>
+  <button class="card mode-card" onclick="openCases()">
+   <span class="m-ico" aria-hidden="true">حا</span>
+   <span class="grow"><span class="card-title">دراسات الحالة المهنية والديداكتيكية (15 حالة)</span><span class="card-sub">وضعيات صفية ومهنية مع تحليل نموذجي ومعايير تقويم</span></span></button>
   <button class="card mode-card" onclick="confidenceStart()">
    <span class="m-ico" aria-hidden="true">؟</span>
    <span class="grow"><span class="card-title">تحدي الثقة</span><span class="card-sub">10 أسئلة: أجب وصرّح بثقتك، واكتشف ما تظن أنك تعرفه وأنت مخطئ</span></span></button>
@@ -1484,6 +1495,7 @@ function startQuizNow(kind,unit){
   seconds=PAPERS[paper].mins*60;}
  else if(kind==="unit")qs=pick(QUESTIONS.filter(q=>q.unit===unit),12);
  else if(kind==="mixed"){qs=shuffle([...bySub("spec-hist",12),...bySub("spec-geo",12),...bySub("spec-cit",6),...bySub("did-general",3),...bySub("did-hist",6),...bySub("did-geo",6),...bySub("did-cit",3),...bySub("psycho",5),...bySub("approaches",4),...bySub("socio",3)]);seconds=90*60;}
+ else if(kind==="docs"){qs=pick(allQuestions().filter(q=>q.doc),15);seconds=25*60;}
  else if(kind==="mini"){qs=shuffle([...bySub("spec-hist",2),...bySub("spec-geo",2),...bySub("spec-cit",1),
    ...bySub("did-hist",1),...bySub("did-geo",1),...bySub("did-general",1),
    ...bySub("psycho",1),...bySub("socio",1)]);seconds=15*60;}
@@ -2974,3 +2986,48 @@ if(location.protocol.startsWith("http")&&!("connection" in navigator&&navigator.
 /* Roving tabindex: محطة Tab واحدة لكل مجموعة راديو */
 (function(){const fix=root=>{(root.querySelectorAll?root.querySelectorAll('[role=radiogroup]'):[]).forEach(g=>{const items=[...g.querySelectorAll('[role=radio]:not(:disabled)')];if(!items.length)return;const cur=items.find(i=>i.getAttribute('aria-checked')==='true')||items[0];items.forEach(i=>i.tabIndex=i===cur?0:-1);});};
 fix(document);let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>fix(document),30);}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','disabled']});})();
+
+
+function openEssays(trackFilter){
+ if(typeof ensureContent==="function"&&typeof ESSAY_PROMPTS==="undefined"){
+  contentLoading("ورشة المواضيع المقالية");return ensureContent(()=>openEssays(trackFilter),"questions");}
+ const list=(typeof ESSAY_PROMPTS!=="undefined"?ESSAY_PROMPTS:[]);
+ const tracks=["الكل",...new Set(list.map(e=>e.track))];
+ const cur=trackFilter&&trackFilter!=="الكل"?list.filter(e=>e.track===trackFilter):list;
+ $("#app").innerHTML=`<div class="page-head"><div><h1>ورشة المواضيع المقالية (${list.length} موضوعًا)</h1>
+  <p class="meta">درّب نفسك على كتابة الموضوع المقالي وفق الأطر المرجعية (الجانب المنهجي 2ن · المعرفي 7ن · الشكلي 1ن)، ثم قارن مسودتك بشبكة التصحيح والنموذج المنظم.</p></div>${brandMark()}</div>
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${tracks.map(t=>`<button class="btn ${(trackFilter||"الكل")===t?"":"ghost"}" onclick="openEssays('${t}')">${esc(t)}</button>`).join("")}
+  <button class="btn ghost" onclick="show('exam')">عودة للتدريب</button></div>
+  ${cur.map(e=>`<article class="card" style="margin-bottom:14px">
+   <p class="q-kind">${esc(e.track)} · ${esc(e.axis)} · ${e.minutes} دقيقة</p>
+   <h3>${esc(e.title)}</h3>
+   <p>${esc(e.prompt)}</p>
+   <label class="meta" style="display:block;margin:8px 0 4px">مسودتك أو تصميمك المقترح (مقدمة + محاور العرض + خاتمة):</label>
+   <textarea rows="4" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit" placeholder="اكتب تصميمك وإشكاليتك وأبرز الأفكار قبل كشف النموذج..."></textarea>
+   <details style="margin-top:8px"><summary><b>شبكة التصحيح الرسمية (10 نقط)</b></summary><ul>${e.rubric.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>
+   <details style="margin-top:6px"><summary><b>نموذج إجابة منظَّم</b></summary><p style="white-space:pre-line">${esc(e.modelAnswer)}</p><p class="meta">المصدر: ${esc(e.source)}</p></details>
+  </article>`).join("")}`;
+}
+function openCases(trackFilter){
+ if(typeof ensureContent==="function"&&typeof CASE_STUDIES==="undefined"){
+  contentLoading("دراسات الحالة المهنية والديداكتيكية");return ensureContent(()=>openCases(trackFilter),"questions");}
+ const list=(typeof CASE_STUDIES!=="undefined"?CASE_STUDIES:[]);
+ const tracks=["الكل",...new Set(list.map(c=>c.track))];
+ const cur=trackFilter&&trackFilter!=="الكل"?list.filter(c=>c.track===trackFilter):list;
+ $("#app").innerHTML=`<div class="page-head"><div><h1>دراسات الحالة المهنية والديداكتيكية (${list.length} حالة)</h1>
+  <p class="meta">وضعيات صفية ومهنية حقيقية لتحليل العوائق وتخطيط التدخلات وتفعيل النهج الديداكتيكي والتشريع المدرسي.</p></div>${brandMark()}</div>
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${tracks.map(t=>`<button class="btn ${(trackFilter||"الكل")===t?"":"ghost"}" onclick="openCases('${t}')">${esc(t)}</button>`).join("")}
+  <button class="btn ghost" onclick="show('exam')">عودة للتدريب</button></div>
+  ${cur.map(c=>`<article class="card" style="margin-bottom:14px">
+   <p class="q-kind">${esc(c.track)} · ${esc(c.axis)}</p>
+   <h3>${esc(c.title)}</h3>
+   <p><b>الوضعية:</b> ${esc(c.scenario)}</p>
+   <ol>${c.tasks.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+   <textarea rows="4" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit" placeholder="دوّن تشخيصك وخطة تدخلك قبل الاطلاع على التحليل النموذجي..."></textarea>
+   <details style="margin-top:8px"><summary><b>التحليل النموذجي ومعايير التقويم</b></summary>
+    <p style="white-space:pre-line">${esc(c.modelAnalysis)}</p>
+    <ul>${c.rubric.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+    <p class="meta">المصدر: ${esc(c.source)}</p>
+   </details>
+  </article>`).join("")}`;
+}

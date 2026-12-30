@@ -63,6 +63,7 @@ const qFiles = [
   ["questions-gap-did.js", "EXTRA_QUESTIONS_GAP_DID"],
   ["questions-gap-edu.js", "EXTRA_QUESTIONS_GAP_EDU"],
   ["questions-gap-spec.js", "EXTRA_QUESTIONS_GAP_SPEC"],
+  ["questions-non-mcq.js", "EXTRA_QUESTIONS_DOC"],
   ["questions-spec-details.js", "EXTRA_QUESTIONS_SPEC_DET"],
   ["questions-edu-gaps.js", "EXTRA_QUESTIONS_EDU_GAPS"],
   ["questions-did-rebalance.js", "EXTRA_QUESTIONS_DID_REB"],
@@ -224,6 +225,21 @@ if (warnings.length) {
   console.warn("Warnings:", warnings.length);
   for (const w of warnings) console.warn("  WARN:", w);
 }
+
+// Validate non-MCQ ESSAY_PROMPTS and CASE_STUDIES
+const essays = getVar("ESSAY_PROMPTS") || [];
+const cases = getVar("CASE_STUDIES") || [];
+if (essays.length < 20) fail(`Expected >=20 ESSAY_PROMPTS, got ${essays.length}`);
+for (const e of essays) {
+  if (!e.id || !e.title || !e.prompt || !Array.isArray(e.rubric) || !e.modelAnswer || !e.source)
+    fail(`Invalid essay prompt: ${e && e.id}`);
+}
+if (cases.length < 15) fail(`Expected >=15 CASE_STUDIES, got ${cases.length}`);
+for (const c of cases) {
+  if (!c.id || !c.title || !c.scenario || !Array.isArray(c.tasks) || !c.modelAnalysis || !c.source)
+    fail(`Invalid case study: ${c && c.id}`);
+}
+
 if (errors.length) {
   console.error("Errors:", errors.length);
   for (const e of errors) console.error("  ERROR:", e);
