@@ -31,5 +31,17 @@
 | الأحواض المائية والسدود الكبرى في المغرب | جغرافيا | `maps/34` (geo-morocco-water-basins-dams) | `book/figures/geo-morocco-water-basins-dams.svg` · `book/figures/geo-morocco-water-basins-dams.png` | deep-g1, deep-gapcov-g3 | الجزء 3، الفصل 167 |
 | الموانئ والمراكز اللوجستية في المغرب | جغرافيا | `maps/35` (geo-morocco-ports-logistics) | `book/figures/geo-morocco-ports-logistics.svg` · `book/figures/geo-morocco-ports-logistics.png` | deep-gapcov-g1 | الجزء 3، الفصل 87 |
 | المجالات الفلاحية في المغرب | جغرافيا | `maps/36` (geo-morocco-agriculture-zones) | `book/figures/geo-morocco-agriculture-zones.svg` · `book/figures/geo-morocco-agriculture-zones.png` | deep-g2 | الجزء 3، الفصل 22 |
+| نظريات التعلم: من السلوكية إلى السوسيوبنائية | علوم التربية | `maps/37` (edu-learning-theories) | `book/figures/edu-learning-theories.svg` · `book/figures/edu-learning-theories.png` | deep-e4 | الجزء 5، الفصل 7 |
+| أنواع التقويم حسب التوقيت والوظيفة | علوم التربية | `maps/38` (edu-assessment-types) | `book/figures/edu-assessment-types.svg` · `book/figures/edu-assessment-types.png` | deep-e5, deep-d2 | الجزء 4، الفصل 40؛ الجزء 5، الفصل 43 |
+| المقاربة بالكفايات وبيداغوجيا الإدماج | ديداكتيك | `maps/39` (edu-competency-based-approach) | `book/figures/edu-competency-based-approach.svg` · `book/figures/edu-competency-based-approach.png` | deep-d4, deep-d2 | الجزء 4، الفصل 10؛ الجزء 5، الفصل 23 |
+| البيداغوجيا الفارقية والتمايز | علوم التربية | `maps/40` (edu-pedagogical-differentiation) | `book/figures/edu-pedagogical-differentiation.svg` · `book/figures/edu-pedagogical-differentiation.png` | deep-e2 | الجزء 4، الفصل 10؛ الجزء 5، الفصل 27 |
+| بنية جذاذة الدرس أو المقطع التعلمي | ديداكتيك | `maps/41` (edu-lesson-plan-structure) | `book/figures/edu-lesson-plan-structure.svg` · `book/figures/edu-lesson-plan-structure.png` | deep-d4, deep-e5 | الجزء 4، الفصل 35 |
+| مراحل النمو المعرفي عند بياجيه | علوم التربية | `maps/42` (edu-piaget-cognitive-stages) | `book/figures/edu-piaget-cognitive-stages.svg` · `book/figures/edu-piaget-cognitive-stages.png` | deep-e4, deep-e1 | الجزء 5، الفصل 15 |
+| منطقة النمو القريب عند فيغوتسكي | علوم التربية | `maps/43` (edu-vygotsky-zpd) | `book/figures/edu-vygotsky-zpd.svg` · `book/figures/edu-vygotsky-zpd.png` | deep-e4 | الجزء 5، الفصل 7 |
+| الأحداث التعليمية التسعة عند غانييه | علوم التربية | `maps/44` (edu-gagne-events) | `book/figures/edu-gagne-events.svg` · `book/figures/edu-gagne-events.png` | deep-e4 | — |
+| الدافعية في التعلم | علوم التربية | `maps/45` (edu-learning-motivation) | `book/figures/edu-learning-motivation.svg` · `book/figures/edu-learning-motivation.png` | deep-e1 | الجزء 5، الفصل 12 |
+| النقل الديداكتيكي | ديداكتيك | `maps/46` (edu-didactic-transposition) | `book/figures/edu-didactic-transposition.svg` · `book/figures/edu-didactic-transposition.png` | deep-d4 | الجزء 4، الفصل 5 |
+| الوضعية المشكلة ومراحل تدبيرها | ديداكتيك | `maps/47` (edu-problem-situation) | `book/figures/edu-problem-situation.svg` · `book/figures/edu-problem-situation.png` | deep-d4 | — |
+| مقارنات بين نماذج بيداغوجية | ديداكتيك | `maps/48` (edu-pedagogical-models) | `book/figures/edu-pedagogical-models.svg` · `book/figures/edu-pedagogical-models.png` | deep-d4, deep-d2, deep-e2, deep-e5 | الجزء 4، الفصل 10؛ الجزء 5، الفصل 23 |
 
 المصادر والتراخيص: حدود البلدان من Natural Earth (ملك عام)؛ حدود الجهات من geoBoundaries عبر OpenStreetMap (ODbL 1.0، © OpenStreetMap contributors)؛ المجالات التاريخية والوحدات التضاريسية والمخططات رسوم تعليمية أصلية تقريبية.
