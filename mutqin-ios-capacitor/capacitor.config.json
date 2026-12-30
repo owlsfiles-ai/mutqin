@@ -1,8 +1,8 @@
 {
- "appId": "ma.mubarati.app",
- "appName": "مُتقِن لمباراة التعليم",
- "webDir": "../mutqin-noads-web",
- "ios": {
-  "contentInset": "always"
- }
+  "appId": "ma.mubarati.app",
+  "appName": "مُتقِن لمباراة التعليم",
+  "webDir": "../web",
+  "ios": {
+    "contentInset": "always"
+  }
 }

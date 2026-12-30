@@ -1,3 +1,8 @@
 node_modules/
 *.keystore
 local.properties
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

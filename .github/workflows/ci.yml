@@ -1,0 +1,25 @@
+name: Validate Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run repository validator
+        run: node scripts/validate_repo.mjs
+
+      - name: Syntax-check Python scripts
+        run: python3 -m py_compile blog/build_blog.py blogger/make_icon_khatam.py web/visual/generate_visuals.py
