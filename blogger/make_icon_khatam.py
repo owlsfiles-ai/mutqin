@@ -2,7 +2,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, math, os
 from scipy import ndimage
 
-SRC="/home/hatch/workspace/user/media_library/image"
+# أصول الهوية يزوّدها الباني محليًا: ضع صورتي الميم في مجلد ومرّره
+# عبر متغير البيئة MUTQIN_IDENTITY_SRC أو عدّل المسار أدناه.
+SRC=os.environ.get("MUTQIN_IDENTITY_SRC","identity-src")
 A=f"{SRC}/meem-khatam-A-black-on-white-a9ce5019.png"
 B=f"{SRC}/meem-khatam-B-gold-on-green-c3843ecd.png"
 OUT="/tmp/meem-icon/out"; os.makedirs(OUT,exist_ok=True)
@@ -82,7 +84,7 @@ def emblem_disc(size):
     e.putalpha(m.resize((size,size),Image.LANCZOS))
     return e
 
-AMIRI="/home/hatch/workspace/diwani-font/src/Amiri-Bold.ttf"
+AMIRI=os.environ.get("AMIRI_BOLD_TTF","Amiri-Bold.ttf")
 def text_img(txt,px,color):
     f=ImageFont.truetype(AMIRI,px)
     tmp=Image.new("RGBA",(10,10)); bb=ImageDraw.Draw(tmp).textbbox((0,0),txt,font=f)

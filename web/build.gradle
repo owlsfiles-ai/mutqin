@@ -14,8 +14,6 @@ android{
 }
 tasks.register('syncWebAssets',Sync){from('../app'){exclude 'build.gradle','proguard-rules.pro','README.md','maps-hires/**','**/*.py','library/mubarat-education-book.pdf','library/educational-plates.pdf','library/maps-highres/**','library/book-cover-a4.png','book-pages/*.jpg','plates/*.png','plates-hires/*.jpg','visual/*.png','maps-v2/*.png','maps-v2/*.svg','maps-v2/*.md','maps-v2/data/**','maps-v2/03-*','maps-v2/04-*'}; into 'build/generated/assets'}
 preBuild.dependsOn 'syncWebAssets'
-// أُزيلت تبعيتا play-services-ads وuser-messaging-platform لأن النسخة الحالية خالية من الإعلانات
-// وتنص سياسة الخصوصية على عدم وجود أي مكوّنات إعلانية أو جمع لمعرّف الإعلانات (AD_ID).
 dependencies{
 }
 
