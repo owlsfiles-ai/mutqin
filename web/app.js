@@ -575,8 +575,8 @@ async function downloadOfflinePack(){
  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
  let cursor=0;
  const worker=async()=>{while(cursor<files.length){const f=files[cursor++];
-  try{const r=await fetch(f+"?v=20261230a");if(!r.ok)throw 0;await r.arrayBuffer();
-   if(window.caches){let hit=null;for(let t=0;t<6&&!hit;t++){hit=await caches.match(f+"?v=20261230a");if(!hit)await new Promise(ok=>setTimeout(ok,50));}if(!hit)throw 0;}}catch(e){failed++;}
+  try{const r=await fetch(f+"?v=20261230b");if(!r.ok)throw 0;await r.arrayBuffer();
+   if(window.caches){let hit=null;for(let t=0;t<6&&!hit;t++){hit=await caches.match(f+"?v=20261230b");if(!hit)await new Promise(ok=>setTimeout(ok,50));}if(!hit)throw 0;}}catch(e){failed++;}
   done++;if(st)st.textContent="حُفظ وتُحقق "+done+" من "+files.length+" ملفًا"+(failed?" ("+failed+" تعذر)":"")+"…";}};
  await Promise.all([worker(),worker(),worker(),worker()]);
  if(st)st.textContent=failed?("اكتمل جزئيًا: تعذر التحقق من "+failed+" من "+files.length+". أعد المحاولة متصلًا."):("اكتملت حزمة دون اتصال وتُحقق منها: "+files.length+" ملفًا محفوظة على جهازك.");
@@ -1297,6 +1297,9 @@ function examHome(){
   <button class="card mode-card" onclick="quiz('mini')">
    <span class="m-ico" aria-hidden="true">10</span>
    <span class="grow"><span class="card-title">محاكاة مصغرة متوازنة بالمعاملات</span><span class="card-sub">10 أسئلة: تخصص 5 · ديداكتيك 3 · علوم تربية 2 — 15 دقيقة</span></span></button>
+  <button class="card mode-card" onclick="confidenceStart()">
+   <span class="m-ico" aria-hidden="true">؟</span>
+   <span class="grow"><span class="card-title">تحدي الثقة</span><span class="card-sub">10 أسئلة: أجب وصرّح بثقتك، واكتشف ما تظن أنك تعرفه وأنت مخطئ</span></span></button>
   <button class="card mode-card" onclick="quiz('mistakes')">
    <span class="m-ico" aria-hidden="true">${Object.keys(state.mistakes).length}</span>
    <span class="grow"><span class="card-title">تدريب أخطائي</span><span class="card-sub">${Object.keys(state.mistakes).length} سؤالًا ينتظر الإصلاح من كل البنوك والمحاكيات</span></span></button>
@@ -1806,7 +1809,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261230a";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261230b";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
