@@ -6,7 +6,7 @@ Unicode True
   !define SRC "dist/win-unpacked"
 !endif
 Name "مُتقِن لمباراة التعليم"
-OutFile "dist/Mutqin-Setup-1.0.0.0.5-${ARCH}.exe"
+OutFile "dist/Mutqin-Setup-1.0.0.0.6-${ARCH}.exe"
 InstallDir "$LOCALAPPDATA\Programs\Mutqin"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -23,7 +23,7 @@ Section "Install"
   CreateShortcut "$SMPROGRAMS\مُتقِن لمباراة التعليم\إلغاء التثبيت.lnk" "$INSTDIR\Uninstall.exe"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "DisplayName" "مُتقِن لمباراة التعليم"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "DisplayVersion" "1.0.0.0.5"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "DisplayVersion" "1.0.0.0.6"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "Publisher" "Hamza"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "UninstallString" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mutqin" "DisplayIcon" "$INSTDIR\Mutqin.exe"

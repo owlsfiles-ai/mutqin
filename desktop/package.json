@@ -64,10 +64,10 @@
    ],
    "signAndEditExecutable": false
   },
-  "buildVersion": "1.0.0.0.5",
+  "buildVersion": "1.0.0.0.6",
   "buildNumber": "0",
   "extraMetadata": {
-   "displayVersion": "1.0.0.0.5",
+   "displayVersion": "1.0.0.0.6",
    "shortVersion": "1.0.0.0",
    "shortVersionWindows": "1.0.0.0"
   },

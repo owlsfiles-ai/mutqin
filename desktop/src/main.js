@@ -1,7 +1,7 @@
 // مُتقِن لمباراة التعليم — سطح المكتب. Electron 22 = آخر إصدار يدعم Windows 7/8/8.1.
 // أمان: محتوى محلي فقط، لا شبكة، لا nodeIntegration، sandbox، منع التنقل الخارجي.
 const { app, BrowserWindow, Menu, dialog, screen } = require('electron');
-const DISPLAY_VERSION = '1.0.0.0.5';
+const DISPLAY_VERSION = '1.0.0.0.6';
 const path = require('path');
 const fs = require('fs');
 

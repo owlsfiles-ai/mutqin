@@ -7,18 +7,18 @@
 
 ## ⬇️ التحميل
 
-**[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.4)**
+**[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.6)**
 
 | النسخة | التحميل المباشر | طريقة التثبيت |
 |---|---|---|
-| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4.apk) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
-| ويندوز محمولة 64-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
-| ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
-| ويندوز مثبت | [x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-x64.exe) · [ia32](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-Setup-1.0.0.0.4-ia32.exe) | شغّل المثبت واتبع الخطوات، وينشئ اختصارًا وأداة إلغاء تثبيت |
-| لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/Mutqin-1.0.0.0.4-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
-| كل المنصات | [حزمة المنصات ZIP](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mutqin-platforms-2026-12-28.zip) | حزمة جامعة للنسخ المتاحة |
-| كتاب الوافي | [Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/mubarat-education-book.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
-| التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.4/SHA256SUMS.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
+| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6.apk) · [AAB](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6.aab) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
+| ويندوز محمولة 64-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| ويندوز مثبت | [x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-Setup-1.0.0.0.6-x64.exe) · [ia32](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-Setup-1.0.0.0.6-ia32.exe) | شغّل المثبت واتبع الخطوات، وينشئ اختصارًا وأداة إلغاء تثبيت |
+| لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
+| كل المنصات | [حزمة المنصات ZIP](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/mutqin-platforms-1.0.0.0.6.zip) | حزمة جامعة للنسخ المتاحة |
+| كتاب الوافي | [Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/mubarat-education-book.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
+| التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/SHA256SUMS.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/owlsfiles-ai/mutqin/releases) | أحدث إصدار دائمًا في الأعلى |
 
 ملحوظة صدق: APK أندرويد موقّع توقيع إصدار حقيقيًا. مثبتات الحاسوب غير موقعة بعد، فقد يظهر تحذير نظام عند أول تشغيل. نسخة ماك الأصلية غير متاحة بعد وتُستخدم نسخة الويب على ماك وiOS من المتصفح مع التثبيت على الشاشة الرئيسية.
@@ -58,11 +58,11 @@
 - **1566 سؤالًا اختياريًا محقَّقًا** (منها تدريب مخصص للاشتغال على الوثائق) موزعة على الأقسام، بخمسة اختيارات وتصحيح وتعليل ومصدر، ومحاكاة شاملة مواءَمة على الأوزان الرسمية (30 تخصص / 18 ديداكتيك / 12 علوم تربية).
 - **20 موضوعًا مقاليًا** بشبكات تصحيح رسمية (2ن منهجي / 7ن معرفي / 1ن شكلي) ونماذج إجابة منظَّمة، و**15 دراسة حالة مهنية وديداكتيكية** بتحليل نموذجي ومعايير تقويم.
 - **174 درسًا معمَّقًا** (300–900 كلمة للدرس بمصادر مرجعية) في كل قسم، مكتوبة أصلية على محاور المباراة ومواصفاتها.
-- **12 خريطة تفاعلية** معاد رسمها من مصادر مفتوحة، للجغرافيا والتاريخ.
+- **49 شكلًا/خريطة تفاعلية** معاد رسمها من مصادر مفتوحة، للجغرافيا والتاريخ وعلوم التربية والديداكتيك.
 - **محاكاة المقابلة الشفوية والرائز المهني**: **45 وضعية شفوية** و**55 وضعية للرائز المهني**، مع خطط مقاطع دروس ومؤقتات رسمية.
 - **مساري**: تتبع التقدم والهدف اليومي ونقاط التحفيز، والتقدم محفوظ على الجهاز.
 - **إعدادات ⚙**: المظهر والخط وحجم القراءة والهدف وتصدير التقدم واستعادته.
-- **كتاب الوافي**: كتاب Word عربي من اليمين لليسار، نحو 161446 كلمة، بأقسام مستقلة تمامًا كالتطبيق، في مجلد [`book/`](book/).
+- **كتاب الوافي**: كتاب Word عربي من اليمين لليسار، نحو 178881 كلمة في 756 صفحة، بأقسام مستقلة تمامًا كالتطبيق، في مجلد [`book/`](book/).
 
 النقاط في هذه النسخة تحفيز فقط ولا تقفل التعلم أبدًا عند نفادها.
 

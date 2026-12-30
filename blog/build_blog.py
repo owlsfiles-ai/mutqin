@@ -145,7 +145,7 @@ def clean(body, root, title=''):
     body = body.replace('>إعدادات التلفاز<', '>افتح مجلد إعدادات التلفاز على GitHub<')
     body = body.replace('>مشروع Capacitor<', '>افتح مشروع Capacitor على GitHub<')
     # Direct release downloads: name the format and version; no invented sizes.
-    for old, new in [('>تحميل APK<', '>تنزيل APK للأندرويد (1.0.0.0.4)<'),
+    for old, new in [('>تحميل APK<', '>تنزيل APK للأندرويد (1.0.0.0.6)<'),
                      ('>مثبّت 64-bit<', '>تنزيل مثبّت ويندوز 64-bit EXE<'),
                      ('>مثبّت 32-bit<', '>تنزيل مثبّت ويندوز 32-bit EXE<'),
                      ('>محمولة 64-bit<', '>تنزيل ويندوز المحمولة 64-bit ZIP<'),
