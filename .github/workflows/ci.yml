@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Validate fact-check records and synchronized content
+        run: node scripts/validate_factcheck.mjs
+
       - name: Run repository validator
         run: node scripts/validate_repo.mjs
 
