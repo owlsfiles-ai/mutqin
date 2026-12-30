@@ -1,0 +1,47 @@
+name: SEO archive (sitemap + IndexNow)
+
+# Archives the whole site for search engines automatically:
+# every push to main that touches pages, every published release
+# (future versions), and a weekly refresh. New pages under web/ or
+# blog/ are discovered by tools/build_sitemap.py with no edits here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "web/**"
+      - "blog/**"
+      - "tools/build_sitemap.py"
+      - "tools/indexnow_submit.py"
+      - ".github/workflows/seo-indexnow.yml"
+  release:
+    types: [published]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild sitemaps from every public page
+        run: python3 tools/build_sitemap.py
+      - name: Wait for GitHub Pages to serve the site
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://owlsfiles-ai.github.io/mutqin/sitemap.xml)
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Pages sitemap not reachable yet; submitting anyway"
+      - name: Submit all URLs to IndexNow (Bing/Yandex/Naver/Seznam)
+        run: python3 tools/indexnow_submit.py
+      - name: Archive repository snapshot in Software Heritage
+        run: |
+          curl -s -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/owlsfiles-ai/mutqin/" || true
