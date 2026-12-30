@@ -3,8 +3,8 @@
    المُصدَّر بـ?v= يُخدَم من الكاش بمطابقة دقيقة للرابط الكامل،
    وغير المُصدَّر (HTML) من الشبكة أولًا مع إعادة تحقق، وكل حفظ
    خلفي محمي بـwaitUntil حتى لا يُقتل قبل أن يصل الكاش. */
-const C='mutqin-v16-20261229';
-const V='20261229w';
+const C='mutqin-v17-20261230';
+const V='20261230a';
 const SHELL_CRITICAL=['./index.html','./app.js?v='+V,'./style.css?v='+V,
  './platforms.css?v='+V,'./data.js?v='+V,'./tv-remote.js?v='+V];
 const SHELL_EXTRA=['./manifest.webmanifest',
@@ -38,13 +38,17 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(u.origin!==location.origin)return;
   const versioned=u.searchParams.has('v');
-  const isHtml=e.request.mode==='navigate'||/(\/|\/index\.html)$/.test(u.pathname);
+  const rootPath=new URL('./',self.location.href).pathname;
+  const isRootHtml=u.pathname===rootPath||u.pathname===rootPath+'index.html';
+  const isHtml=isRootHtml||e.request.mode==='navigate'||/\.html$/i.test(u.pathname);
   if(isHtml&&!versioned){
     /* الصفحة من الشبكة أولًا بإعادة تحقق؛ مهلة سخية ثم الكاش،
-       والحفظ الخلفي محمي حتى يكتمل ولو خُدم الكاش. */
-    const cached=caches.match('./index.html');
+       مع حفظ كل صفحة HTML تحت مفتاحها الخاص حتى لا تكتب
+       صفحات الأقسام (sections/*.html) فوق قشرة ./index.html. */
+    const cacheKey=isRootHtml?'./index.html':e.request;
+    const cached=caches.match(cacheKey);
     const net=fetch(e.request,{cache:'no-cache'}).then(async r=>{
-      if(r&&r.ok)await putBounded('./index.html',r.clone());
+      if(r&&r.ok)await putBounded(cacheKey,r.clone());
       return r;});
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
