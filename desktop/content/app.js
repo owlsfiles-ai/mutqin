@@ -24,6 +24,8 @@ if(typeof EXTRA_DEEP_LESSONS_GAP_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undef
 if(typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);
 if(typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);
 if(typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);
+if(typeof EXTRA_DEEP_LESSONS_DID_REB!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_DID_REB);
+if(typeof EXTRA_QUESTIONS_DID_REB!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_DID_REB);
 if(typeof EXTRA_DEEP_LESSONS_DID_PMA!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_DID_PMA);
 if(typeof EXTRA_QUESTIONS_DID_PMA!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_DID_PMA);
 if(typeof EXTRA_DEEP_LESSONS_REFORM!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_REFORM);
@@ -1096,7 +1098,10 @@ function examHome(){
  <p class="meta">${P.parts.map(([,t,w,n])=>`${t} ${w}% (${n} سؤالًا)`).join(" · ")}</p>
  <div class="row">${[0,1,2].map(v=>`<button class="btn ${v?"ghost":""}" onclick="quiz('paper','${k}:${v}')">نموذج ${"أبج"[v]}</button>`).join("")}</div>
  </section>`).join("")}
- <button class="card mode-card" onclick="quiz('mini')">
+ <button class="card mode-card" onclick="quiz('mixed')">
+   <span class="m-ico" aria-hidden="true">60</span>
+   <span class="grow"><span class="card-title">محاكاة شاملة بأوزان المباراة الرسمية</span><span class="card-sub">60 سؤالًا: تخصص 30 (معامل 20) · ديداكتيك 18 (معامل 12) · علوم تربية 12 (معامل 8) — 90 دقيقة</span></span></button>
+  <button class="card mode-card" onclick="quiz('mini')">
  <span class="m-ico" style="background:#7c4dbd"></span>
  <span><span class="card-title">محاكاة مصغرة متوازنة بالمعاملات</span><span class="card-sub">10 أسئلة: تخصص 5 · ديداكتيك 3 · علوم تربية 2 — 15 دقيقة</span></span></button>
  <button class="card mode-card" onclick="quiz('mistakes')">
@@ -1260,13 +1265,14 @@ function startQuizNow(kind,unit){
  else if(kind==="paper"){const[paper,v]=String(unit).split(":");qs=buildPaper(paper,+v||0);
  seconds=PAPERS[paper].mins*60;}
  else if(kind==="unit")qs=pick(QUESTIONS.filter(q=>q.unit===unit),12);
+ else if(kind==="mixed"){qs=shuffle([...bySub("spec-hist",12),...bySub("spec-geo",12),...bySub("spec-cit",6),...bySub("did-general",3),...bySub("did-hist",6),...bySub("did-geo",6),...bySub("did-cit",3),...bySub("psycho",5),...bySub("approaches",4),...bySub("socio",3)]);seconds=90*60;}
  else if(kind==="mini"){qs=shuffle([...bySub("spec-hist",2),...bySub("spec-geo",2),...bySub("spec-cit",1),
  ...bySub("did-hist",1),...bySub("did-geo",1),...bySub("did-general",1),
  ...bySub("psycho",1),...bySub("socio",1)]);seconds=15*60;}
  else if(kind==="diag")qs=shuffle([...bySub("spec-hist",3),...bySub("spec-geo",3),...bySub("spec-cit",2),
  ...bySub("did-general",1),...bySub("did-hist",1),...bySub("did-geo",1),...bySub("did-cit",1),
  ...bySub("psycho",2),...bySub("approaches",1),...bySub("socio",1)]);
- qs=(kind==="paper"||kind==="mini"||kind==="diag")
+ qs=(kind==="paper"||kind==="mixed"||kind==="mini"||kind==="diag")
  ?calibrateFifth(qs):qs.map(q=>withFifthOption(q));
  ensurePointsDay();
  quizCtx={kind,unit,from,qs,i:0,answers:[],sel:null,seconds,timer:null,combo:0,token:Date.now()+"-"+Math.random(),
