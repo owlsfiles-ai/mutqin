@@ -587,6 +587,7 @@ def page(title, desc, body, root='', slug='index', crumbs=None, kind='WebPage', 
 </div></header>
 <nav class="mainnav" aria-label="التنقل الرئيسي"><div class="wrap">
 <a href="{root}index.html"{cur('index')}>الرئيسية</a>{nav}
+<a href="{root}mubarat-education-morocco.html"{cur('mubarat-education-morocco')}>دليل المباراة</a>
 <a href="{root}platforms-download.html"{cur('platforms-download')}>التحميل</a>
 <a href="{root}../web/">نسخة الويب</a>
 <a href="{root}open-source.html"{cur('open-source')}>مفتوحة المصدر</a>
@@ -732,7 +733,7 @@ for slug, name, hdesc, light, dark in HUBS:
     cards = ''.join(lesson_card(s, ti, d, '../') for s, ti, d in rel)
     crumbs = [('الرئيسية', BASE), (f'قسم {name}', None)]
     body = ('<article class="page">' + crumb_html(crumbs, '../')
-            + f'<h1 class="page">قسم {name}</h1><p>{html.escape(hdesc)}</p>'
+            + f'<h1 class="page">{name} لمباراة التعليم بالمغرب</h1><p>{html.escape(hdesc)}</p>'
             + f'<p class="meta"><span class="chip" style="--accent:{light};--accent-dark:{dark}">{len(rel)} درسًا</span>'
             + f'<span>آخر تحديث: <time datetime="{TODAY}">{TODAY}</time></span></p>'
             + toc_html(toc) + body_src
@@ -746,10 +747,62 @@ for slug, name, hdesc, light, dark in HUBS:
             + '<button type="button" class="filter-btn" id="clearFilters">مسح البحث</button></div></div>'
             + '</article>')
     urls.append(write(f'hubs/{slug}.html',
-                      page(f'قسم {name}', f'دروس {name} لمباراة التعليم في مدونة مُتقِن والوافي: {hdesc}',
+                      page(f'{name} لمباراة التعليم بالمغرب', f'دروس {name} لمباراة التعليم بالمغرب تخصص الاجتماعيات في مدونة مُتقِن والوافي: {hdesc}',
                            body, '../', 'hubs/' + slug, crumbs, kind='CollectionPage')))
     search_index.append({"t": f'قسم {name}', "u": f'hubs/{slug}.html', "s": 'hub-' + slug,
                          "h": name, "x": plain_text(body_src) + ' ' + ' '.join(ti for _, ti, _ in rel)})
+
+
+# --- SEO guide landing page: head term "مباراة التعليم بالمغرب" ---
+_guide_faq = [
+    ("ما تخصص مُتقِن والوافي في مباراة التعليم؟",
+     "الاجتماعيات: التاريخ والمواطنة والجغرافيا وديداكتيكها، مع علوم التربية والمقابلة الشفوية، في 52 درسًا ونحو 1171 سؤالًا مصححًا وكتاب الوافي."),
+    ("هل مُتقِن تابع لوزارة التربية الوطنية؟",
+     "لا. مُتقِن والوافي مشروع مستقل لا يمثل وزارة التربية الوطنية ولا أي جهة حكومية، والمصدر الرسمي هو المرجع دائمًا عند أي تعارض."),
+    ("هل الدروس والتدريب مجانيان؟",
+     "نعم، الدروس ونسخة الويب وكتاب الوافي متاحة مجانًا ومفتوحة المصدر، دون اشتراك أو دورة مدفوعة."),
+    ("من أين أبدأ التحضير لمباراة التعليم؟",
+     "ابدأ بدليل المباراة ثم أول درس في كل قسم من الأقسام الخمسة، ودرّب نفسك بأسئلة نسخة الويب المصححة، وحاكِ المقابلة الشفوية قبل موعدها."),
+]
+_guide_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+    "mainEntity": [{"@type": "Question", "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _guide_faq]},
+    ensure_ascii=False)
+_guide_hubs = ''.join(
+    f'<li><a href="hubs/{slug}.html">{name} لمباراة التعليم بالمغرب</a> — {html.escape(hdesc)}</li>'
+    for slug, name, hdesc, *_ in HUBS)
+_guide_body = ('<article class="page">'
+    + crumb_html([('الرئيسية', BASE), ('دليل مباراة التعليم بالمغرب', None)], '')
+    + '<h1 class="page">دليل مباراة التعليم بالمغرب: الاجتماعيات وعلوم التربية والشفوي</h1>'
+    + f'<p class="meta"><span>آخر تحديث: <time datetime="{TODAY}">{TODAY}</time></span></p>'
+    + '<p>مُتقِن والوافي مشروع مستقل مجاني مفتوح المصدر للتحضير لمباراة التعليم بالمغرب '
+      'تخصص الاجتماعيات: 52 درسًا في التاريخ والمواطنة والجغرافيا وديداكتيكها وعلوم التربية '
+      'والمقابلة الشفوية، ونحو 1171 سؤالًا مصححًا وخرائط تفاعلية ومحاكاة شفوية في '
+      '<a href="../web/">نسخة الويب</a>، وكتاب الوافي قابلًا للتنزيل.</p>'
+    + '<h2 class="section-title">أقسام التحضير الخمسة</h2><ul>' + _guide_hubs + '</ul>'
+    + '<h2 class="section-title">كيف تتحضر بفعالية؟</h2>'
+      '<p>اقرأ درسًا من كل قسم بالتناوب، ثم درّب نفسك فورًا بأسئلة القسم نفسه في نسخة الويب '
+      'حتى تثبت المعلومة، وراجع أخطاءك من كتاب الوافي، وخصّص للمقابلة الشفوية محاكاة أسبوعية '
+      'بوضعيات حقيقية. الأقسام مستقلة تمامًا فلا يختلط التاريخ بالمواطنة ولا الجغرافيا بعلوم التربية.</p>'
+    + '<h2 class="section-title">المصادر الرسمية أولًا</h2>'
+      '<p>إعلانات مباراة التعليم وشروطها ومواعيدها تصدر عن الجهات الرسمية وحدها؛ تحقق دائمًا من '
+      '<a href="disclaimer-official-sources.html">صفحة المصادر الرسمية</a>، فمُتقِن لا يمثل '
+      'وزارة التربية الوطنية ولا أي أكاديمية جهوية.</p>'
+    + '<h2 class="section-title">أسئلة شائعة</h2>'
+    + ''.join(f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q, a in _guide_faq)
+    + '<div class="cta-row"><a class="cta" href="../web/">ابدأ التدريب في نسخة الويب</a>'
+      '<a class="cta ghost" href="platforms-download.html">تحميل التطبيق وكتاب الوافي</a></div>'
+    + '</article>')
+urls.append(write('mubarat-education-morocco.html',
+    page('دليل مباراة التعليم بالمغرب: الاجتماعيات وعلوم التربية والشفوي',
+         'دليل التحضير لمباراة التعليم بالمغرب تخصص الاجتماعيات: 52 درسًا في التاريخ والمواطنة والجغرافيا وعلوم التربية والشفوي، وأسئلة مصححة وكتاب الوافي مجانًا.',
+         _guide_body, '', 'mubarat-education-morocco',
+         [('الرئيسية', BASE), ('دليل مباراة التعليم بالمغرب', None)],
+         kind='WebPage',
+         extra_head=f'<script type="application/ld+json">{_guide_ld}</script>\n')))
+search_index.append({"t": "دليل مباراة التعليم بالمغرب", "u": "mubarat-education-morocco.html",
+                     "s": "mubarat-education-morocco", "h": "الدليل",
+                     "x": "مباراة التعليم بالمغرب الاجتماعيات علوم التربية الشفوي " + ' '.join(a for _, a in _guide_faq)})
 
 # --- home: hero, featured sections, featured lessons, grouped lessons ---
 hub_cards = ''
@@ -789,7 +842,8 @@ home = f"""<section class="hero">
 <div class="cta-row"><a class="cta" href="lessons/history-01-insan-majal-maghrib-qadim.html">ابدأ الدرس الأول</a>
 <a class="cta" href="{DOCX_URL}" download>{DOCX_LABEL}</a>
 <a class="cta ghost" href="../web/">افتح نسخة الويب</a>
-<a class="cta ghost" href="platforms-download.html">كل النسخ والتحميل</a></div>
+<a class="cta ghost" href="platforms-download.html">كل النسخ والتحميل</a>
+<a class="cta ghost" href="mubarat-education-morocco.html">دليل مباراة التعليم بالمغرب</a></div>
 </div></section>
 <h2 class="section-title" id="sections">الأقسام المميزة</h2>
 <div class="grid">{hub_cards}</div>
@@ -806,7 +860,7 @@ home = f"""<section class="hero">
 <div class="empty" id="emptyState" hidden><p>لا درس يطابق المرشحات الحالية.</p>
 <button type="button" class="filter-btn" id="clearFilters">مسح البحث والمرشحات</button></div>
 </div>"""
-write('index.html', page('مُتقِن والوافي',
+write('index.html', page('مباراة التعليم بالمغرب: دروس الاجتماعيات وعلوم التربية',
                          'مدونة مُتقِن والوافي لمباراة التعليم بالمغرب: 52 درسًا في التاريخ والمواطنة والجغرافيا وعلوم التربية والمقابلة، وكتاب الوافي.',
                          home, '', 'index', [('الرئيسية', None)], kind='Blog'))
 search_index.insert(0, {"t": "مُتقِن والوافي — الرئيسية", "u": "index.html", "s": "index",
@@ -838,7 +892,7 @@ locs = [BASE] + [BASE + u for u in urls[1:]]
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/sitemap/0.9">\n'
     + '\n'.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in locs)
     + '\n</urlset>\n', encoding='utf-8')
-(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
+(OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://owlsfiles-ai.github.io/mutqin/sitemap.xml\nSitemap: ' + BASE + 'sitemap.xml\n', encoding='utf-8')
 (OUT / 'site.webmanifest').write_text(json.dumps(
     {"name": "مُتقِن والوافي", "short_name": "مُتقِن", "description": "دروس مباراة التعليم بالمغرب وكتاب الوافي",
      "lang": "ar-MA", "dir": "rtl", "start_url": ".", "scope": ".", "display": "standalone",
