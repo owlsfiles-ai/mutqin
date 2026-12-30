@@ -1699,6 +1699,7 @@ function oral(){
    <p>اسحب وضعية عشوائية أو ادرس ورقة شفوي كاملة بسياق ودعامتين ومهام متدرجة.</p>
    <button class="btn primary-cta" onclick="drawOral()">اسحب وضعية عشوائية</button>
    <button class="btn ghost" id="oralPaperBtn" onclick="oralPaper()">محاكاة ورقة شفوي كاملة</button>
+   <button class="btn ghost" onclick="drawRaez()">سحب وضعية رائز مهني</button>
    <div id="oralBox"></div></section>
   <div>${last.length?`<section class="card"><h2>آخر تقييماتك الذاتية</h2>
    ${last.map(h=>`<div class="axis-row"><span>${h.d}</span><b>${Math.round(h.score/100*80)}/80</b></div>`).join("")}</section>`:""}
@@ -3030,4 +3031,14 @@ function openCases(trackFilter){
     <p class="meta">المصدر: ${esc(c.source)}</p>
    </details>
   </article>`).join("")}`;
+}
+
+function drawRaez(){
+ const s=ORAL_RAEZ[Math.floor(Math.random()*ORAL_RAEZ.length)];
+ $("#oralBox").innerHTML=`<div class="card" style="background:var(--mint);margin-top:14px">
+  <p class="q-kind">وضعية رائز مهني عشوائية (من ${ORAL_RAEZ.length} وضعية)</p>
+  <p><b>${esc(s)}</b></p>
+  <p class="meta">حلّل الوضعية في 3 خطوات: (1) التشخيص المهني والقانوني، (2) التدخل الفوري المتوازن، (3) الإجراء الوقائي والتربوي المستدام.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" onclick="drawRaez()">وضعية أخرى</button></div>
+ </div>`;
 }

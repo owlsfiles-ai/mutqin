@@ -2511,3 +2511,13 @@ function openCases(trackFilter){
    </details>
   </article>`).join("")}`;
 }
+
+function drawRaez(){
+ const s=ORAL_RAEZ[Math.floor(Math.random()*ORAL_RAEZ.length)];
+ $("#oralBox").innerHTML=`<div class="card" style="background:var(--mint);margin-top:14px">
+  <p class="q-kind">وضعية رائز مهني عشوائية (من ${ORAL_RAEZ.length} وضعية)</p>
+  <p><b>${esc(s)}</b></p>
+  <p class="meta">حلّل الوضعية في 3 خطوات: (1) التشخيص المهني والقانوني، (2) التدخل الفوري المتوازن، (3) الإجراء الوقائي والتربوي المستدام.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" onclick="drawRaez()">وضعية أخرى</button></div>
+ </div>`;
+}

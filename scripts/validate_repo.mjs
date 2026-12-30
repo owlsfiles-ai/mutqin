@@ -240,6 +240,13 @@ for (const c of cases) {
     fail(`Invalid case study: ${c && c.id}`);
 }
 
+
+// Validate ORAL_SITUATIONS and ORAL_RAEZ counts
+const oralSits = getVar("ORAL_SITUATIONS") || [];
+const oralRaez = getVar("ORAL_RAEZ") || [];
+if (oralSits.length < 37) fail(`Expected >=37 ORAL_SITUATIONS, got ${oralSits.length}`);
+if (oralRaez.length < 55) fail(`Expected >=55 ORAL_RAEZ, got ${oralRaez.length}`);
+
 if (errors.length) {
   console.error("Errors:", errors.length);
   for (const e of errors) console.error("  ERROR:", e);
