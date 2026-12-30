@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Comprehensive repository validator for Mutqin wal-Wafi.
- * Checks: JS syntax, 1171-question bank integrity, book/map shards & plates,
+ * Checks: JS syntax, 1566-question bank integrity, book/map shards & plates,
  * PWA manifests, sitemaps, HTML RTL/a11y/security, version sync, and Capacitor webDir.
  */
 import fs from "node:fs";

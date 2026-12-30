@@ -1701,7 +1701,7 @@ function library(){
  <div class="filter-row" role="group" aria-label="تصفية المكتبة">${subjects.map(s=>`<button class="filter-chip ${libraryFilter===s?"sel":""}" data-library-filter="${s}" aria-pressed="${libraryFilter===s}" onclick="librarySetFilter('${s}')">${s}</button>`).join("")}</div></div>
  <div id="libraryResults">${libraryResultsHtml()}</div>
  <section class="card library-book"><h2>الكتاب الوافي — داخل التطبيق</h2>
- <p class="reading">577 صفحة مقسمة إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف.</p>
+ <p class="reading">756 صفحة مقسمة إلى ${BOOK.length} أقسام و${chapters} فصلًا، تقرأها هنا مباشرة دون اتصال، بفهرس وبحث وعلامات واستئناف.</p>
  ${state.bookPos?`<button class="btn gold" onclick="openChapter(${state.bookPos[0]},${state.bookPos[1]})">استأنف القراءة: ${esc(BOOK[state.bookPos[0]].chapters[state.bookPos[1]].t)}</button>`:""}
  <div class="word-card">
  <div><h3>نسخة Word للكتاب</h3>
