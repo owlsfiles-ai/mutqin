@@ -590,9 +590,10 @@ $("#settingsPill").onclick=()=>sheet("info","الإعدادات",
  "تم",closeSheet);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._installPrompt=e;});
 window.addEventListener("appinstalled",()=>{window._installPrompt=null;toast("ثُبّت مُتقِن على جهازك");});
+const MAP_SHARDS=25; /* عدد ملفات maps-map-N.js: خريطة لكل مدخل في MAPS */
 async function downloadOfflinePack(){
  const btn=document.querySelector("#offlinePackBtn"),st=document.querySelector("#offlinePackStatus");
- const files=[...new Set([...CONTENT_GROUPS.questions,...CONTENT_GROUPS.library,...CONTENT_GROUPS.maps,...Array.from({length:12},(_,i)=>"maps-map-"+i+".js"),"book-index.js",...Array.from({length:9},(_,i)=>"book-part-"+i+".js")])];
+ const files=[...new Set([...CONTENT_GROUPS.questions,...CONTENT_GROUPS.library,...CONTENT_GROUPS.maps,...Array.from({length:MAP_SHARDS},(_,i)=>"maps-map-"+i+".js"),"book-index.js",...Array.from({length:9},(_,i)=>"book-part-"+i+".js")])];
  if(btn)btn.disabled=true;let done=0,failed=0;
  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
  let cursor=0;
@@ -2224,10 +2225,10 @@ function mapCard(m,i){
   placed.push({x:r.x,y:best,w:wEst});return best;});
  const regionLayer=m.regions.map((r,j)=>{
   const fill=MAP_COLORS[j%MAP_COLORS.length];
-  return r.path?`<path class="map-region" data-map="${i}" data-region="${j}" d="${r.path}" fill="${fill}" aria-hidden="true" onclick="mapInfo(${i},${j})"></path>`:"";}).join("");
+  return r.path?`<path class="map-region" data-map="${i}" data-region="${j}" d="${r.path}" fill="${m.overlay?"transparent":fill}" aria-hidden="true" onclick="mapInfo(${i},${j})"></path>`:"";}).join("");
  const dotLayer=m.regions.map((r,j)=>{
   const fill=MAP_COLORS[j%MAP_COLORS.length];
-  return `<circle class="map-region map-dot" data-map="${i}" data-region="${j}" cx="${r.x}" cy="${r.y}" r="${Math.max(r.r||16,24)}" fill="${fill}" fill-opacity="${r.path?.25:.9}" tabindex="${j===0?0:-1}" role="button" aria-label="${esc(r.name)}" onclick="mapInfo(${i},${j})" onkeydown="mapKey(event,${i},${j})"><title>${esc(r.name)}</title></circle>`;}).join("");
+  return `<circle class="map-region map-dot" data-map="${i}" data-region="${j}" cx="${r.x}" cy="${r.y}" r="${Math.max(r.r||16,24)}" fill="${fill}" fill-opacity="${m.overlay?0:(r.path?.25:.9)}" tabindex="${j===0?0:-1}" role="button" aria-label="${esc(r.name)}" onclick="mapInfo(${i},${j})" onkeydown="mapKey(event,${i},${j})"><title>${esc(r.name)}</title></circle>`;}).join("");
  const numLayer=m.regions.map((r,j)=>
   `<text class="map-num" aria-hidden="true" data-region="${j}" x="${r.x}" y="${r.y+labelSize*.36}" text-anchor="middle" font-size="${labelSize}">${j+1}</text>`).join("");
  const labelLayer=m.regions.map((r,j)=>{
@@ -2238,6 +2239,7 @@ function mapCard(m,i){
   const ly=Math.max(parts[1]+labelSize,Math.min(parts[1]+parts[3]-8,labelPos[j]));
   const tspans=lines.map((t,k)=>`<tspan x="${lx}" dy="${k?labelSize*1.08:0}"${k?' class="map-label-sub"':''}>${esc(t)}</tspan>`).join("");
   return `<text class="map-label" aria-hidden="true" data-region="${j}" x="${lx}" y="${ly}" text-anchor="middle" font-size="${labelSize}">${tspans}</text>`;}).join("");
+ const leaderLayer=(m.leaders||[]).map(a=>`<line class="map-leader" x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}"/>`).join("");
  const arrowLayer=(m.arrows||[]).map(a=>`<line class="map-arrow" x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" marker-end="url(#mapArrow${i})"/>`).join("");
  const extraLayer=(m.extraLabels||[]).map(t=>`<text class="map-sea-label" x="${t.x}" y="${t.y}" text-anchor="middle" font-size="${labelSize*.85}">${esc(t.text)}</text>`).join("");
  return `<section class="card map-card" id="mapCard${i}" data-map-id="${esc(m.id||i)}" aria-labelledby="mapTitle${i}">
@@ -2247,15 +2249,16 @@ function mapCard(m,i){
    <button class="btn ghost" data-map-labels-btn="${i}" aria-pressed="${showLabels}" onclick="toggleMapLabels(${i})">${showLabels?"إخفاء التسميات":"إظهار التسميات"}</button>
    <button class="btn gold" onclick="startMapTest(${i})">اختبار الموقع</button><button class="btn ghost" data-full-btn="mapCard${i}" aria-pressed="false" onclick="fullEl('mapCard${i}')">ملء الشاشة</button><button class="btn blue" aria-label="تنزيل ${esc(m.title)} صورة بالأسماء" data-map-download="${i}" onclick="downloadMap(${i},true)">تنزيل بالأسماء</button><button class="btn ghost" aria-label="تنزيل ${esc(m.title)} صورة دون أسماء للاختبار الذاتي" data-map-download="${i}" onclick="downloadMap(${i},false)">تنزيل دون أسماء</button>${isAndroidApp?`<button class="btn ghost" aria-label="مشاركة ${esc(m.title)} صورة بالأسماء" data-map-share="${i}" onclick="shareMap(${i},true)">مشاركة بالأسماء</button><button class="btn ghost" aria-label="مشاركة ${esc(m.title)} صورة دون أسماء" data-map-share="${i}" onclick="shareMap(${i},false)">مشاركة دون أسماء</button>`:""}</div>
   <div id="mapTest${i}" aria-live="polite"></div>${m.image?`<details class="map-ref"><summary>الخريطة المرجعية المطبوعة (مفتاح ومقياس وشمال)</summary><figure class="map-figure pinch-surface" data-pinch><img class="plate-img pinch-target" style="object-fit:contain" src="${m.image}" alt="خريطة: ${esc(m.title)}" loading="lazy"><figcaption class="meta">${esc(m.source||"")}</figcaption></figure></details>`:""}
-  <div class="map-wrap pinch-surface" data-pinch><svg class="map-svg pinch-target" id="mapSvg${i}" viewBox="${parts.join(" ")}" role="group" aria-label="${esc(m.title)}" onclick="mapTap(event,${i})">
+  <div class="map-wrap pinch-surface" data-pinch><svg class="map-svg pinch-target${m.overlay?" map-overlay":""}" id="mapSvg${i}" viewBox="${parts.join(" ")}" role="group" aria-label="${esc(m.title)}" onclick="mapTap(event,${i})">
    <rect class="${m.diagram?"map-diagram-bg":"map-sea"}" x="${parts[0]}" y="${parts[1]}" width="${parts[2]}" height="${parts[3]}"/>${m.arrows?`<defs><marker id="mapArrow${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#075c40"/></marker></defs>`:""}
    ${m.clipBase&&m.basePath?`<defs><clipPath id="mapClip${i}"><path d="${m.basePath}"/></clipPath></defs>`:""}
    <g class="map-zoom-g">
+   ${m.backdrop?`<image class="map-backdrop" href="${m.backdrop}" x="${parts[0]}" y="${parts[1]}" width="${parts[2]}" height="${parts[3]}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"/>`:""}
    ${m.basePath?`<path class="map-base" d="${m.basePath}" stroke="#5a5446" stroke-width="1.6" aria-hidden="true"/>`:""}
    <g class="map-layer-regions" ${m.clipBase?`clip-path="url(#mapClip${i})"`:""}>${regionLayer}</g>
    <g class="map-layer-dots">${dotLayer}</g>
-   <g class="map-layer-nums" aria-hidden="true">${numLayer}</g>
-   <g class="map-layer-arrows" aria-hidden="true">${arrowLayer}</g><g class="map-layer-extra" aria-hidden="true" ${showLabels?"":'style="display:none"'}>${extraLayer}</g><g class="map-layer-labels" aria-hidden="true" ${showLabels?"":'style="display:none"'}>${labelLayer}</g>
+   <g class="map-layer-nums" aria-hidden="true" ${m.overlay?'style="display:none"':""}>${numLayer}</g>
+   <g class="map-layer-leaders" aria-hidden="true" ${showLabels?"":'style="display:none"'}>${leaderLayer}</g><g class="map-layer-arrows" aria-hidden="true">${arrowLayer}</g><g class="map-layer-extra" aria-hidden="true" ${showLabels?"":'style="display:none"'}>${extraLayer}</g><g class="map-layer-labels" aria-hidden="true" ${showLabels?"":'style="display:none"'}>${labelLayer}</g>
    </g>
    ${m.schematic?"":`<g class="map-layer-compass" aria-hidden="true"><circle cx="${parts[0]+44}" cy="${parts[1]+44}" r="30" fill="rgba(255,255,255,.88)" stroke="#5a5446"/>
     <path d="M${parts[0]+44} ${parts[1]+24} l9 26 l-9 -7 l-9 7 z" fill="#075c40"/>

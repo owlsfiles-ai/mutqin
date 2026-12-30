@@ -560,3 +560,11 @@ body.dark .map-arrow{stroke:#7fc8a9}
 /* الخطوط الوليدة: صنف اختياري للعرض الكبير فقط، لا خط افتراضي (سجل الاعتماد 2026-12-29) */
 @font-face{font-family:"Hurra Maghrebi Display";src:url(https://raw.githubusercontent.com/owlsfiles-ai/hurra-mit-styles-fonts/main/fonts/woff2/HurraMIT-MaghrebiMabsutArid.woff2) format("woff2");font-display:swap}
 .hurra-display{font-family:"Hurra Maghrebi Display","Noto Kufi Arabic","Noto Naskh Arabic",sans-serif}
+/* خرائط الدفعة الجديدة: خلفية الرسم التعليمي ومناطق شفافة قابلة للنقر */
+.map-svg.map-overlay .map-region{stroke:transparent}
+.map-svg.map-overlay .map-region:hover,.map-svg.map-overlay .map-region:focus-visible,.map-svg.map-overlay .map-region.selected{stroke:var(--copper);stroke-width:5}
+.map-svg.map-overlay .map-dot{stroke:transparent}
+.map-svg.map-overlay .map-dot:focus-visible{stroke:var(--copper)}
+
+.map-leader{stroke:#3b2a1a;stroke-width:2;stroke-linecap:round;opacity:.8}
+body.dark .map-leader{stroke:#e8dcc0}
