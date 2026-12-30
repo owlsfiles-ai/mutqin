@@ -1,0 +1,259 @@
+/* مُتقِن سطح المكتب: شريط جانبي، شاشة كبيرة، طباعة، تباين قسري، تركيز واضح */
+@media (min-width:900px){
+  body{background:#e9f2ec}
+  #phone{max-width:none;margin:0;border-radius:0;min-height:100vh;padding-bottom:24px;
+    padding-inline-start:212px;box-shadow:none}
+  #hud{position:sticky;top:0;z-index:25;max-width:1180px;margin-inline:auto;width:100%}
+  #app{max-width:1180px;margin-inline:auto;width:100%;padding-inline:20px}
+  #bottomNav{top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;transform:none;
+    width:196px;max-width:196px;flex-direction:column;align-items:stretch;gap:6px;
+    padding:84px 14px 18px;border-top:0;border-inline-end:2px solid var(--line);background:#fff}
+  body.dark #bottomNav{background:#0a0a0a}
+  #bottomNav::before{content:"مُتقِن\A لمباراة التعليم";white-space:pre-line;position:absolute;top:18px;
+    inset-inline:16px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:800;
+    font-size:19px;line-height:1.5;color:var(--green)}
+  #bottomNav button{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;
+    font-size:15.5px;padding:12px 14px;border-radius:14px;text-align:start}
+  #bottomNav button:hover{background:var(--mint)}
+  .sheet{max-width:680px;border-radius:22px 22px 0 0}
+  .library-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card,.list-card{max-width:100%}
+  p,li{max-width:78ch}
+}
+@media (min-width:1500px){#app{max-width:1280px}}
+:focus-visible{outline:3px solid var(--gold,#b8860b);outline-offset:2px}
+@media (forced-colors:active){
+  #bottomNav,.card,.btn,.hud-pill{border:1px solid ButtonText}
+  #bottomNav button.active{outline:2px solid Highlight}
+  *{box-shadow:none!important}
+}
+@media print{
+  #bottomNav,#hud,.btn,button,.toast,#sheetRoot{display:none!important}
+  #phone{padding:0!important;max-width:none;background:#fff}
+  body{background:#fff;color:#000}
+  .card,.list-card{break-inside:avoid;border:1px solid #999}
+  a{color:#000;text-decoration:none}
+  @page{size:A4;margin:16mm}
+}
+
+/* إصلاحات 1.0.0.0.1 */
+@font-face{font-family:"Noto Kufi Arabic";src:url("fonts/NotoKufiArabic-Bold.ttf");font-weight:700}
+body{font-family:"Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;font-synthesis:none}
+h1,h2,h3,.btn{font-family:"Noto Kufi Arabic",Tahoma,"DejaVu Sans",sans-serif}
+/* المكتبة ملء الشاشة: خط أكبر وعمود مقروء متمركز لا منزوٍ يمينًا */
+.deep-unit:fullscreen{width:100vw;height:100dvh;overflow:auto;padding:28px clamp(20px,6vw,90px);
+  font-size:19px;line-height:2;background:var(--bg,#fff)}
+.deep-unit:fullscreen p,.deep-unit:fullscreen li{max-width:74ch;margin-inline:auto}
+.deep-unit:fullscreen h2,.deep-unit:fullscreen h3,.deep-unit:fullscreen .q-kind{max-width:74ch;margin-inline:auto}
+/* اللوحات والكتاب: تمرير فعلي لرؤية الوسط والأسفل */
+.viewer-book .viewer-body,.viewer-plate .viewer-body{overflow:auto!important}
+.viewer-book .viewer-pinch,.viewer-plate .viewer-pinch{position:relative!important;inset:auto!important;
+  overflow:visible!important;display:block!important;min-height:100%}
+.viewer-book .viewer-pinch img,.viewer-plate .viewer-pinch img{width:100%!important;height:auto!important;
+  object-fit:contain;display:block;margin-inline:auto}
+.viewer-body{scrollbar-width:auto}
+/* الخرائط: تسميات مقروءة لا عملاقة، ومتجه حاد عند التكبير */
+
+.map-svg{will-change:auto}
+.map-card:fullscreen,.map-card.fs-active{overflow:auto;background:var(--bg,#fff);padding:16px}
+.map-card:fullscreen .map-wrap{max-height:calc(100dvh - 220px)}
+.map-card:fullscreen .map-svg{width:100%;height:auto;max-height:calc(100dvh - 220px)}
+.map-ref img{width:100%;height:auto}
+#app:fullscreen{width:100vw;height:100dvh;overflow:auto;padding:28px clamp(20px,6vw,90px);
+  font-size:19px;line-height:2;background:var(--bg,#fff);max-width:none}
+#app:fullscreen .deep-unit{max-width:980px;margin-inline:auto;font-size:19px}
+#app:fullscreen p,#app:fullscreen li{max-width:74ch;margin-inline:auto}
+#app.fs-fallback{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg,#fff);padding:24px}
+#settingsPill{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.sheet-topbar{position:sticky;top:-20px;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:10px 0;margin:-6px 0 8px;background:inherit;border-bottom:1px solid var(--line,#ddd)}
+.sheet-topbar-title{flex:1;font-weight:800;font-size:18px}
+.sheet-close{flex:none;min-height:40px;padding:6px 14px}
+#sheetRoot:has(.sheet)::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39}
+.sheet{z-index:40}
+body.desk-focus #bottomNav,body.desk-focus #hud{display:none!important}
+body.desk-focus #phone{padding-inline-start:0!important}
+
+.map-card:fullscreen,.map-card.fs-fallback{display:block!important;overflow:auto}
+.map-card:fullscreen .map-wrap,.map-card.fs-fallback .map-wrap{flex:none!important;max-height:none!important}
+.map-card:fullscreen .map-svg,.map-card.fs-fallback .map-svg{width:min(100%,calc((100dvh - 240px)*1000/750));height:auto;max-height:none;margin-inline:auto}
+.map-label{stroke-width:.18em}
+
+/* 1.0.0.0.2: شريط كتاب علوي واحد كقارئ PDF، إعدادات صفحة */
+.book-sheet{display:none!important}
+.viewer-bar{position:relative;flex-wrap:wrap}
+.book-topbar{display:flex;align-items:center;gap:8px;flex:1 1 auto;flex-wrap:wrap;min-width:0}
+.book-topbar .book-arrow{font-size:16px;min-height:44px;padding:8px 14px}
+.book-topbar .book-arrow span{font-size:22px;line-height:1}
+.book-topbar .book-arrow:disabled{opacity:.4;cursor:default}
+.book-pagebox{display:inline-flex;align-items:center;gap:6px;font-weight:800;white-space:nowrap}
+.book-pagebox input{width:76px;min-height:44px;text-align:center;font:inherit;font-weight:800;
+  border:1px solid #555;border-radius:10px;background:#1e1e1e;color:#fff;padding:6px}
+.book-searchbox{flex:1 1 180px;min-width:140px}
+.book-searchbox input{width:100%;min-height:44px;font:inherit;border:1px solid #555;border-radius:10px;
+  background:#1e1e1e;color:#fff;padding:8px 12px;box-sizing:border-box}
+.book-results{flex:none;max-height:42dvh;overflow:auto;
+  background:rgba(17,17,17,.97);border-bottom:2px solid #444;padding:0 12px}
+.book-results:empty{display:none}
+.book-results .card{margin:8px 0}
+.settings-group.card{margin:14px 0}
+@media (max-width:760px){.book-searchbox{flex-basis:100%;order:5}.viewer-bar h2{flex-basis:100%}}
+
+/* ===== 1.0.0.0.3: تدقيق مطلق من صور حمزة ولقطات Electron ===== */
+html,body{overflow-x:clip}
+#phone,#app,#hud{min-width:0;max-width:100%}
+#app img{max-width:100%}
+.card,.list-card,.mode-card,.continue-card,.today,.axis-row,.row,.row-flex,.settings-row{min-width:0}
+.card h1,.card h2,.card h3,.card-title,.card-sub{overflow-wrap:anywhere}
+.continue-card>span,.today>div,.row>*,.axis-row>*{min-width:0}
+.btn{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+@media (min-width:860px){
+  body{background:#e9f2ec}
+  #phone{max-width:none;margin:0;border-radius:0;min-height:100vh;padding-bottom:24px;
+    padding-inline-start:204px;box-shadow:none}
+  #hud{position:sticky;top:0;z-index:25;max-width:1180px;margin-inline:auto;width:100%;
+    padding:12px 16px;gap:10px}
+  #app{max-width:1180px;margin-inline:auto;width:100%;padding-inline:20px}
+  #bottomNav{top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;transform:none;
+    width:188px;max-width:188px;flex-direction:column;align-items:stretch;gap:6px;
+    padding:84px 14px 18px;border-top:0;border-inline-end:2px solid var(--line);background:#fff}
+  body.dark #bottomNav{background:#0a0a0a}
+  #bottomNav::before{content:"مُتقِن\A لمباراة التعليم";white-space:pre-line;position:absolute;top:18px;
+    inset-inline:16px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:800;
+    font-size:19px;line-height:1.5;color:var(--green)}
+  #bottomNav button{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;
+    font-size:15.5px;padding:12px 14px;border-radius:14px;text-align:start;min-height:48px}
+  #bottomNav button svg{width:22px;height:22px;flex:none}
+  #bottomNav button:hover{background:var(--mint)}
+  .library-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+}
+#hud .hud-pill{flex:1 1 0;min-width:0;justify-content:center;padding-inline:12px}
+#hud #settingsPill{flex:0 1 auto;min-width:112px}
+#hud .hud-pill svg{flex:none}
+
+/* الإعدادات: حشوة داخلية حقيقية، لا تماس مع إطار البطاقة أو الفواصل */
+.settings-group.card{padding:22px 24px;margin:16px 0;overflow:hidden}
+.settings-group.card h2{margin:0 0 14px;padding-inline:2px}
+.settings-group.card p{margin:16px 2px 8px}
+.settings-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.settings-row>.btn,.settings-row>input{flex:1 1 140px;width:auto;min-width:0;margin:0;
+  padding:12px 16px}
+.settings-row>.date-input{min-height:52px}
+.book-search{display:block;margin:14px 0}
+.book-search input{width:100%;min-height:52px;padding:10px 14px;box-sizing:border-box}
+.hero{padding-inline:12px}
+
+/* الحوارات: نافذة وسطية محتواة، إغلاق بعرضه الطبيعي، تمرير داخلي واحد */
+.sheet{position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);
+  width:min(780px,calc(100vw - 32px));max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px);z-index:60;padding:0;border:2px solid var(--line);
+  border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+  animation:deskSheetIn .18s ease;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+@keyframes deskSheetIn{from{transform:translate(-50%,-48%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+.sheet>h3{display:none}
+.sheet>div:not(.sheet-topbar){overflow-y:auto;overflow-x:hidden;padding:20px 24px 8px;min-height:0}
+.sheet #sheetBtn{flex:none;width:auto;margin:12px 24px 20px}
+.sheet-topbar{position:static;flex:none;display:flex;align-items:center;gap:14px;
+  padding:14px 18px;margin:0;background:inherit;border-bottom:1px solid var(--line,#ddd)}
+.sheet-topbar-title{flex:1 1 auto;min-width:0;font-weight:800;font-size:20px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-close{flex:0 0 auto;width:auto;min-width:112px;min-height:48px;padding:8px 16px;margin:0}
+.sheet p,.sheet li{max-width:none}
+.axis-row{gap:14px}
+.axis-row>*{min-width:0;overflow-wrap:anywhere}
+.toast{inset-inline:auto;left:50%;transform:translateX(-50%);width:min(640px,calc(100vw - 32px))}
+
+/* نقاط التعلم: لوحة منظمة لا قائمة بدائية */
+.points-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:4px 0 16px}
+.points-stat{border:2px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--surface2,#eef6f0)}
+.points-stat b{display:block;font-size:28px;line-height:1.2;color:var(--green-dark)}
+.points-stat span{color:var(--muted);font-weight:700}
+.points-progress{height:14px;border-radius:999px;background:#e3ece5;overflow:hidden;margin:8px 0 4px}
+.points-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:999px}
+.points-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:12px 0}
+.points-method{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.points-method h4{margin:0 0 6px;font-size:17px}
+.points-method p{margin:0;color:var(--muted)}
+.points-actions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.points-actions .btn{flex:1 1 200px;width:auto;margin:0}
+.ledger{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.ledger-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:11px 16px;border-top:1px solid var(--line)}
+.ledger-row:first-child{border-top:0}
+.ledger-row small{display:block;color:var(--muted)}
+.ledger-delta{font-weight:900;white-space:nowrap}
+.ledger-delta.in{color:#0d6b38}.ledger-delta.out{color:#b4232a}
+body.dark .points-stat,body.dark .points-method,body.dark .ledger{background:#111;border-color:#333}
+body.dark .points-stat b{color:#8fe3c0}
+
+/* العارض: مسرح تمرير مستقل وشريط مهام ثابت لا يحجب الصورة */
+.viewer{display:flex;flex-direction:column}
+.viewer-bar{flex:none;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.viewer-bar h2{flex:1 1 180px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-bar button{flex:none;min-height:48px;padding:8px 14px;margin:0}
+#viewerClose{margin-inline-start:2px}
+.viewer-zoombar{display:flex;align-items:center;gap:6px;flex:none}
+.viewer-zoombar button{min-width:48px;padding-inline:10px}
+.viewer-zoombar .zoom-pct{min-width:64px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.viewer-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden!important;padding:0}
+.desk-stage{flex:1;min-height:0;overflow:auto;position:relative;background:#111;
+  overscroll-behavior:contain;scrollbar-gutter:stable}
+.desk-stage-inner{min-width:100%;min-height:100%;display:grid;place-items:center;padding:14px}
+.desk-stage img{display:block;max-width:none!important;width:auto;height:auto;object-fit:contain;
+  background:#fff;border-radius:8px;box-shadow:0 10px 36px rgba(0,0,0,.45);
+  user-select:none;-webkit-user-drag:none;cursor:grab;touch-action:none}
+.desk-stage.dragging img{cursor:grabbing}
+.viewer .pinch-zoom,.viewer .pinch-reset{display:none!important}
+.viewer-controls{position:static!important;flex:none;inset:auto!important;margin:0!important;
+  max-height:min(38dvh,340px);overflow-y:auto;overflow-x:hidden;padding:12px 18px 16px;
+  border-radius:0;border-top:2px solid #444;background:rgba(17,17,17,.97)!important}
+.viewer-controls summary{min-height:48px;display:flex;align-items:center;font-weight:900;cursor:pointer}
+.viewer-controls .chk{display:block;padding:8px 4px}
+.viewer-controls .btn{width:auto;display:inline-block;margin:8px 6px 0 0}
+.book-topbar{gap:8px}
+.book-topbar .book-arrow,.book-pagebox input,.book-searchbox input{min-height:48px}
+.book-results{flex:none;max-height:38dvh;overflow:auto}
+
+/* خرائط ومكتبة وبحث: لا فيض ولا أزرار لاصقة بالحواف */
+.map-card{overflow:hidden;padding:20px 22px}
+.map-wrap{overflow:hidden;max-width:100%}
+.map-svg{max-width:100%;height:auto}
+.map-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.map-tools .btn{flex:1 1 150px;width:auto;margin:0}
+.map-tools .pinch-hint{flex:1 1 260px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend-btn{min-height:44px}
+.searchbar,.filter-row{padding-inline:2px}
+.filter-chip{min-height:44px;margin:3px}
+.list-card,.plate-card{min-width:0;overflow:hidden}
+.opt,.tf,.match-item{min-height:52px;overflow-wrap:anywhere}
+input,textarea,select{max-width:100%;min-width:0}
+@media (max-width:980px){
+  .viewer-bar h2{flex-basis:100%;order:-1}
+  .book-searchbox{flex:1 1 100%;order:5}
+  .sheet>div:not(.sheet-topbar){padding-inline:18px}
+  .sheet #sheetBtn{margin-inline:18px}
+}
+@media print{
+  #viewer,.sheet,#sheetRoot,.toast{display:none!important}
+}
+
+/* ضغط شريط العارض عند النوافذ الضيقة + إحصاءات نقاط بلا بطاقة يتيمة */
+.points-hero{grid-template-columns:repeat(5,minmax(0,1fr))}
+.points-stat{padding:12px 10px}
+.points-stat b{font-size:24px}
+@media (max-width:640px){.points-hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .viewer .pinch-hint{display:none!important}
+  .viewer-bar{gap:6px;padding:8px 10px}
+  .viewer-bar h2{flex:1 1 140px;font-size:15px}
+  .viewer-bar button{min-height:42px;padding:6px 10px;font-size:14px}
+  .viewer-zoombar{gap:4px;flex-wrap:wrap}
+  .viewer-zoombar button{min-width:42px}
+  .viewer-zoombar .zoom-pct{min-width:52px}
+  .book-topbar{gap:6px}
+  .book-topbar .book-arrow,.book-pagebox input,.book-searchbox input{min-height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet{animation:none}
+}

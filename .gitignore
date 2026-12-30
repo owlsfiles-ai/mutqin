@@ -1,8 +1,16 @@
 node_modules/
 *.keystore
+*.jks
+keystore.properties
 local.properties
 __pycache__/
 *.pyc
 *.pyo
 .DS_Store
 Thumbs.db
+android/android/assets/
+android/android/build/
+desktop/dist/
+desktop/node_modules/
+*.apk
+*.aab

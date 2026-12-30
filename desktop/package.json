@@ -1,0 +1,124 @@
+{
+ "author": {
+  "name": "Hamza",
+  "email": "hamzaadsyi@gmail.com"
+ },
+ "build": {
+  "appId": "ma.mutqin.desktop",
+  "asar": true,
+  "copyright": "Copyright © Hamza",
+  "deb": {
+   "depends": [
+    "libgtk-3-0",
+    "libnotify4",
+    "libnss3",
+    "libxss1",
+    "libxtst6",
+    "xdg-utils",
+    "libatspi2.0-0",
+    "libuuid1",
+    "libsecret-1-0"
+   ]
+  },
+  "files": [
+   "src/main.js",
+   "content/**",
+   "package.json",
+   "LICENSE",
+   "NOTICE.md"
+  ],
+  "linux": {
+   "artifactName": "Mutqin-${buildVersion}-${arch}.${ext}",
+   "category": "Education",
+   "icon": "build/icons",
+   "synopsis": "تحضير اجتماعيات مباراة التعليم دون اتصال",
+   "target": [
+    "AppImage",
+    "tar.gz",
+    "deb",
+    "rpm"
+   ]
+  },
+  "nsis": {
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "installerLanguages": [
+    "ar_SA",
+    "en_US"
+   ],
+   "language": "1025",
+   "oneClick": false,
+   "perMachine": false,
+   "shortcutName": "مُتقِن لمباراة التعليم",
+   "artifactName": "Mutqin-Setup-${buildVersion}-${arch}.${ext}"
+  },
+  "productName": "Mutqin",
+  "win": {
+   "artifactName": "Mutqin-${buildVersion}-win-${arch}.${ext}",
+   "icon": "build/icon.ico",
+   "target": [
+    "nsis",
+    "portable",
+    "zip"
+   ],
+   "signAndEditExecutable": false
+  },
+  "buildVersion": "1.0.0.0.5",
+  "buildNumber": "0",
+  "extraMetadata": {
+   "displayVersion": "1.0.0.0.5",
+   "shortVersion": "1.0.0.0",
+   "shortVersionWindows": "1.0.0.0"
+  },
+  "portable": {
+   "artifactName": "Mutqin-Portable-${buildVersion}-${arch}.${ext}"
+  },
+  "mac": {
+   "target": [
+    {
+     "target": "dmg",
+     "arch": [
+      "x64",
+      "arm64"
+     ]
+    },
+    {
+     "target": "zip",
+     "arch": [
+      "x64",
+      "arm64"
+     ]
+    }
+   ],
+   "category": "public.app-category.education",
+   "icon": "build/icon.icns",
+   "artifactName": "Mutqin-${buildVersion}-mac-${arch}.${ext}",
+   "hardenedRuntime": false,
+   "gatekeeperAssess": false
+  },
+  "compression": "normal",
+  "electronLanguages": [
+   "ar",
+   "en-US"
+  ]
+ },
+ "description": "مُتقِن لمباراة التعليم — نسخة سطح المكتب لويندوز 7 فأعلى ولينكس، تعمل دون اتصال",
+ "devDependencies": {
+  "electron": "22.3.27",
+  "electron-builder": "24.13.3"
+ },
+ "license": "GPL-3.0-or-later",
+ "main": "src/main.js",
+ "name": "mutqin-desktop",
+ "scripts": {
+  "dist:linux": "electron-builder --linux AppImage deb rpm tar.gz --x64",
+  "dist:win": "electron-builder --win nsis portable zip --x64 --ia32",
+  "start": "electron .",
+  "sync": "python3 tools/sync-content.py",
+  "test": "node tools/test-desktop.js",
+  "dist:mac": "electron-builder --mac dmg zip --x64 --arm64"
+ },
+ "version": "1.0.0",
+ "homepage": "https://github.com/owlsfiles-ai"
+}
