@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), c = path.join(root, 'content');
 let fail = 0; const ok = (n, v) => { console.log((v ? 'PASS' : 'FAIL') + ' ' + n); if (!v) fail++; };
 ok('index + desktop css/js injected', fs.readFileSync(path.join(c, 'index.html'), 'utf8').includes('desktop.css'));
-ok('594 book pages webp', fs.readdirSync(path.join(c, 'book-pages')).filter(f => f.endsWith('.webp')).length === 594);
+ok('756 book pages webp', fs.readdirSync(path.join(c, 'book-pages')).filter(f => f.endsWith('.webp')).length === 756);
 for (const f of ['app.js','data.js','bank360.js','lessons-deep.js','lessons-extra.js','questions-hist2.js','questions-geo2.js','boards-data.js','book-data.js','maps-data.js','style.css'])
   ok('exists ' + f, fs.existsSync(path.join(c, f)));
 const dj = fs.readFileSync(path.join(c, 'desktop.js'), 'utf8');
