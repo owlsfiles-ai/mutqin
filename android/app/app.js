@@ -24,6 +24,8 @@ if(typeof EXTRA_DEEP_LESSONS_GAP_EDU!=="undefined"&&typeof DEEP_LESSONS!=="undef
 if(typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);
 if(typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);
 if(typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);
+if(typeof EXTRA_DEEP_LESSONS_DID_PMA!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_DID_PMA);
+if(typeof EXTRA_QUESTIONS_DID_PMA!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_DID_PMA);
 if(typeof EXTRA_DEEP_LESSONS_REFORM!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_REFORM);
 if(typeof EXTRA_QUESTIONS_REFORM!=="undefined"&&typeof QUESTIONS!=="undefined")QUESTIONS.push(...EXTRA_QUESTIONS_REFORM);
 if(typeof EXTRA_DEEP_LESSONS_WORLD_GEO!=="undefined"&&typeof DEEP_LESSONS!=="undefined")DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_WORLD_GEO);
