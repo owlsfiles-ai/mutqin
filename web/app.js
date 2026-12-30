@@ -33,6 +33,8 @@ function mergeExtraContent(){
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_EDU")&&typeof EXTRA_QUESTIONS_GAP_EDU!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_EDU");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_EDU);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_GAP_SPEC")&&typeof EXTRA_DEEP_LESSONS_GAP_SPEC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_GAP_SPEC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_GAP_SPEC);}
  if(!_mergedExtras.has("EXTRA_QUESTIONS_GAP_SPEC")&&typeof EXTRA_QUESTIONS_GAP_SPEC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_GAP_SPEC");QUESTIONS.push(...EXTRA_QUESTIONS_GAP_SPEC);}
+ if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_ISLAMIC")&&typeof EXTRA_DEEP_LESSONS_ISLAMIC!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_ISLAMIC");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_ISLAMIC);}
+ if(!_mergedExtras.has("EXTRA_QUESTIONS_ISLAMIC")&&typeof EXTRA_QUESTIONS_ISLAMIC!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_ISLAMIC");QUESTIONS.push(...EXTRA_QUESTIONS_ISLAMIC);}
  if(!_mergedExtras.has("EXTRA_DEEP_LESSONS_ARCH")&&typeof EXTRA_DEEP_LESSONS_ARCH!=="undefined"&&typeof DEEP_LESSONS!=="undefined"){_mergedExtras.add("EXTRA_DEEP_LESSONS_ARCH");DEEP_LESSONS.push(...EXTRA_DEEP_LESSONS_ARCH);}
  if(!_mergedExtras.has("EXTRA_QUESTIONS_ARCH")&&typeof EXTRA_QUESTIONS_ARCH!=="undefined"){_mergedExtras.add("EXTRA_QUESTIONS_ARCH");QUESTIONS.push(...EXTRA_QUESTIONS_ARCH);}
  if(!_mergedExtras.has("EXTRA_MAPS")&&typeof EXTRA_MAPS!=="undefined"&&typeof MAPS!=="undefined"&&!MAPS._extraMerged){_mergedExtras.add("EXTRA_MAPS");mergeMapsData();}
@@ -53,8 +55,8 @@ function mergeMapsData(){
   MAPS.push(m);});
  MAPS._extraMerged=true;}
 const CONTENT_GROUPS={
- questions:["bank360.js","questions-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","questions-arch.js"],
- library:["lessons-deep.js","lessons-extra-deep.js","maps-index.js","questions-arch.js"],
+ questions:["bank360.js","questions-extra.js","questions-hist2.js","questions-geo2.js","questions-did2.js","questions-wa-edu.js","questions-wa-spec.js","questions-wa-audio.js","questions-gap-did.js","questions-gap-edu.js","questions-gap-spec.js","questions-islamic.js","questions-arch.js"],
+ library:["lessons-deep.js","lessons-extra-deep.js","maps-index.js","questions-islamic.js","questions-arch.js"],
  maps:["maps-index.js"]};
 const _readyGroups=new Set();
 function ensureContent(cb,group){group=group||"questions";

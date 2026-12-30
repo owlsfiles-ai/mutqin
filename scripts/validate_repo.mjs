@@ -63,6 +63,7 @@ const qFiles = [
   ["questions-gap-did.js", "EXTRA_QUESTIONS_GAP_DID"],
   ["questions-gap-edu.js", "EXTRA_QUESTIONS_GAP_EDU"],
   ["questions-gap-spec.js", "EXTRA_QUESTIONS_GAP_SPEC"],
+  ["questions-islamic.js", "EXTRA_QUESTIONS_ISLAMIC"],
   ["questions-arch.js", "EXTRA_QUESTIONS_ARCH"],
 ];
 
