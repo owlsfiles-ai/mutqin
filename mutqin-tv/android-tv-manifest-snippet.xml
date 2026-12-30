@@ -1,5 +1,10 @@
-<!-- Android TV / Google TV: أضف إلى AndroidManifest -->
+<!-- Android TV / Google TV — مُتقِن 1.0.0.0.6 (versionCode 37)
+     منذ إصدار 1.0.0.0.6 صار هذا الإعلان مدمجًا فعلًا في
+     android/android/AndroidManifest.xml وAndroidManifest-gradle.xml
+     مع بانر تلفاز، فلا حاجة لإضافته يدويًا. يُبقى هنا مرجعًا.
+     المحتوى داخل APK: 1566 سؤالًا، 174 درسًا، الوافي 756 صفحة، 49 شكلًا/خريطة. -->
 <uses-feature android:name="android.software.leanback" android:required="false"/>
 <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
 <!-- في activity الرئيسي: -->
 <!-- <category android:name="android.intent.category.LEANBACK_LAUNCHER"/> -->
+<!-- وفي application: android:banner="@drawable/banner" -->

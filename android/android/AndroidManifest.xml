@@ -2,11 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ma.mubarati.app" android:versionCode="37" android:versionName="1.0.0.0.6">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
 
-    <application android:supportsRtl="true" android:enableOnBackInvokedCallback="true" android:allowBackup="false" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:label="مُتقِن لمباراة التعليم - الاجتماعيات- التاريخ والجغرافيا والديداكتيك وعلوم التربية" android:theme="@android:style/Theme.Holo.Light.NoActionBar">
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+
+    <application android:banner="@drawable/banner" android:supportsRtl="true" android:enableOnBackInvokedCallback="true" android:allowBackup="false" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:label="مُتقِن لمباراة التعليم - الاجتماعيات- التاريخ والجغرافيا والديداكتيك وعلوم التربية" android:theme="@android:style/Theme.Holo.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode|fontScale|density">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
             </intent-filter>
         </activity>
     <provider android:name=".ShareProvider" android:authorities="ma.mubarati.app.share" android:exported="false" android:grantUriPermissions="true"/>
