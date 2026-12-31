@@ -18,7 +18,7 @@
 | ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
 | لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
 | ماك | [ZIP ‏x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-mac-x64.zip) | فك الضغط وشغّل التطبيق؛ غير موقّع ولم يُختبر على ماك حقيقي بعد |
-| كتاب الوافي | [Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/-.-.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
+| كتاب الوافي | [Word — AlWafi-Mutqin-1.0.0.0.8.docx](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/AlWafi-Mutqin-1.0.0.0.8.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
 | التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/SHA256SUMS-1.0.0.0.8.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/owlsfiles-ai/mutqin/releases) | أحدث إصدار دائمًا في الأعلى |
 
