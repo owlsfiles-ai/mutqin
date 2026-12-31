@@ -582,3 +582,6 @@ h1,h2,h3,.btn,#bottomNav,#hud,.q-kind,.opt,.tf,.match-item,.lesson-row{-webkit-u
 .paper-parts li span:last-child,.goal-count{unicode-bidi:isolate;direction:ltr}
 .match-item,.opt{unicode-bidi:plaintext}
 .chev{display:inline-block;transform:scaleX(-1)}
+
+.toast{z-index:55}
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}

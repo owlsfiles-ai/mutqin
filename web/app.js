@@ -478,7 +478,7 @@ function show(v,route){stopSpeak();window._resultScreen=false;
  const _group=v==="library"?"library":v==="maps"?"maps":"questions";
  if(["exam","library","maps","diagnostic"].includes(v)&&!_readyGroups.has(_group)){
   if(_histReady&&!restoringNav&&v!==view)histPush(v);
-  view=v;document.body.dataset.view=v;document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));contentLoading(v==="library"?"المكتبة":v==="maps"?"الخرائط":"التدريب");
+  view=v;document.body.dataset.view=v;document.querySelectorAll("#bottomNav button").forEach(b=>{b.classList.toggle("active",b.dataset.view===v);if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});contentLoading(v==="library"?"المكتبة":v==="maps"?"الخرائط":"التدريب");
   ensureContent(ok=>{if(view!==v)return;
    if(!ok)return lazyFail("المحتوى","show('"+v+"')");
    restoringNav=true;try{show(v,r);}finally{restoringNav=false;}},_group);return;}
@@ -1312,7 +1312,7 @@ function examHome(){
   <div class="papers-grid">${Object.entries(PAPERS).map(([k,P])=>`<section class="card paper-card">
     <p class="q-kind paper-${k}">معامل ${P.coef} · ${P.mins/60} ساعات · 60 سؤالًا</p>
     <h3>${P.t}</h3>
-    <ul class="paper-parts">${P.parts.map(([,t,w,n])=>`<li><span>${t}</span><b>${w}% · ${n}</b></li>`).join("")}</ul>
+    <ul class="paper-parts">${P.parts.map(([,t,w,n])=>`<li><span>${t}</span><b><bdi>${n}</bdi> · <bdi>${w}%</bdi></b></li>`).join("")}</ul>
     <div class="row">${[0,1,2].map(v=>`<button class="btn ${v?"ghost":""}" onclick="quiz('paper','${k}:${v}')">نموذج ${"أبج"[v]}</button>`).join("")}</div>
    </section>`).join("")}</div>
   <h2 class="section-title">تدريب موجه قصير</h2>
