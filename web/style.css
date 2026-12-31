@@ -552,3 +552,17 @@ body:not(.dark) #sideNav{background:#fff}
 
 .map-leader{stroke:#3b2a1a;stroke-width:2;stroke-linecap:round;opacity:.8}
 body.dark .map-leader{stroke:#e8dcc0}
+
+/* إصلاحات فيديوهات حمزة 2026-12-31 */
+body:not([data-view="home"]) .site-footer,body:not([data-view="home"]) .download-line{display:none!important}
+#sheetRoot:not(:empty)::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:59}
+.sheet{z-index:60;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);padding-top:28px}
+.toast{bottom:auto;top:calc(84px + env(safe-area-inset-top))}
+.lesson-top{position:sticky;top:64px;z-index:25;background:var(--paper);padding:8px 0}
+body.dark .lesson-top{background:#000}
+h1,h2,h3,.btn,#bottomNav,#hud,.q-kind,.opt,.tf,.match-item,.lesson-row{-webkit-user-select:none;user-select:none}
+.teach,.reading,.book-page,.speech{-webkit-user-select:text;user-select:text}
+.num,.pct,bdi{unicode-bidi:isolate}
+.paper-parts li span:last-child,.goal-count{unicode-bidi:isolate;direction:ltr}
+.match-item,.opt{unicode-bidi:plaintext}
+.chev{display:inline-block;transform:scaleX(-1)}

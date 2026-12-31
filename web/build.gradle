@@ -3,8 +3,8 @@ def ksProps=new Properties(); def ksFile=rootProject.file('keystore.properties')
 if(ksFile.exists()) ksFile.withInputStream{ksProps.load(it)}
 android{
  namespace 'ma.mubarati.app'; compileSdk 36
- // حدّث versionCode (+1 على الأقل عن آخر رفع في Play Console) وversionName قبل بناء إصدار 1.0.0.0.6
- defaultConfig{applicationId 'ma.mubarati.app'; minSdk 24; targetSdk 36; versionCode 37; versionName '1.0.0.0.6'}
+ // حدّث versionCode (+1 على الأقل عن آخر رفع في Play Console) وversionName قبل بناء إصدار 1.0.0.0.7
+ defaultConfig{applicationId 'ma.mubarati.app'; minSdk 24; targetSdk 36; versionCode 38; versionName '1.0.0.0.7'}
 
  signingConfigs{release{if(ksFile.exists()){storeFile file(ksProps['storeFile']); storePassword ksProps['storePassword']; keyAlias ksProps['keyAlias']; keyPassword ksProps['keyPassword']}}}
  buildTypes{debug{debuggable true} release{debuggable false; signingConfig signingConfigs.release; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),'proguard-rules.pro'}}

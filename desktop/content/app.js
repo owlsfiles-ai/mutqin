@@ -404,7 +404,7 @@ function pushNav(label,restore){if(restoringNav)return;
 function show(v){window._resultScreen=false;
  if(typeof quizCtx!=="undefined"&&quizCtx&&quizCtx.timer){clearInterval(quizCtx.timer);quizCtx.timer=null;saveQuizSession();}
  if(typeof oralTimer!=="undefined"&&oralTimer){clearInterval(oralTimer);oralTimer=null;}
- view=v;if(v!=="diagnostic")window._activeSession=null;
+ view=v;document.body.dataset.view=v;if(v!=="diagnostic")window._activeSession=null;
  navStack.length=0;closeSheet();applySettings();
  document.querySelectorAll("#bottomNav button").forEach(b=>{const on=b.dataset.view===v||(v==="diagnostic"&&b.dataset.view==="exam");
  b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -896,7 +896,7 @@ function renderQuestion(rawQ,asTF){
  <button class="btn" id="checkBtn" disabled style="margin-top:16px" onclick="checkTF()">تحقق</button>`);
  focusHeading();
  }else{
- lessonShell(`<p class="q-kind">اختر الجواب الصحيح · ${esc(q.part||q.axis||"")}</p>
+ lessonShell(`<p class="q-kind">${c.steps[c.i]&&c.steps[c.i].retry?"إعادة تثبيت — ":""}اختر الجواب الصحيح · ${esc(q.part||q.axis||"")}</p>
  ${q.doc?`<p class="meta"> ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
  <div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickOpt(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
  <button class="btn ghost" id="hintBtn" style="margin-top:8px" onclick="hintOpt()"> تلميح: احذف بديلًا خاطئًا</button>

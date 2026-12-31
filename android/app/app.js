@@ -406,7 +406,7 @@ function pushNav(label,restore){if(restoringNav)return;
 function show(v){stopSpeak();window._resultScreen=false;
  if(typeof quizCtx!=="undefined"&&quizCtx&&quizCtx.timer){clearInterval(quizCtx.timer);quizCtx.timer=null;saveQuizSession();}
  if(typeof oralTimer!=="undefined"&&oralTimer){clearInterval(oralTimer);oralTimer=null;}
- view=v;if(v!=="diagnostic")window._activeSession=null;
+ view=v;document.body.dataset.view=v;if(v!=="diagnostic")window._activeSession=null;
  navStack.length=0;closeSheet();applySettings();
  document.querySelectorAll("#bottomNav button").forEach(b=>{const on=b.dataset.view===v||(v==="diagnostic"&&b.dataset.view==="exam");
   b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -928,7 +928,7 @@ function renderQuestion(rawQ,asTF){
    <button class="btn" id="checkBtn" disabled style="margin-top:16px" onclick="checkTF()">تحقق</button>`);
   focusHeading();autoVoice(q,questionText(q.q,[claim,"صواب","خطأ"]),claimOrig,"lesson");
  }else{
-  lessonShell(`<p class="q-kind">اختر الجواب الصحيح · ${esc(q.part||q.axis||"")}</p>
+  lessonShell(`<p class="q-kind">${c.steps[c.i]&&c.steps[c.i].retry?"إعادة تثبيت — ":""}اختر الجواب الصحيح · ${esc(q.part||q.axis||"")}</p>
    ${q.doc?`<p class="meta">📄 ${esc(q.doc)}</p>`:""}<h2 class="q-text">${esc(q.q)}</h2>
    ${ttsRow(q.q,q.opts,q)}<div role="radiogroup" aria-label="خيارات الإجابة">${q.opts.map((o,i,arr)=>`<button class="opt" role="radio" aria-checked="false" aria-posinset="${i+1}" aria-setsize="${arr.length}" onkeydown="radioKeys(event)" onclick="pickOpt(${i},this)"><span class="letter">${"أبجده"[i]}</span>${esc(o)}</button>`).join("")}</div>
    <button class="btn ghost" id="hintBtn" style="margin-top:8px" onclick="hintOpt()">💡 تلميح: احذف بديلًا خاطئًا</button>
@@ -2293,7 +2293,8 @@ function answerMapTest(j){
 let ttsText="";
 const isAndroidApp=/Android/.test(navigator.userAgent)&&location.protocol==="file:";
 const VOICE_RATES=[0.25,0.5,0.75,1,1.25,1.5,1.75,2];
-function questionText(q,opts){return q+". الأجوبة المقترحة: "+opts.map((o,i)=>"أبجده"[i]+"، "+o).join(". ")+".";}
+function questionText(q,opts){const L=["ألف","باء","جيم","دال","هاء"];return q+". الأجوبة المقترحة: "+opts.map((o,i)=>L[i]+"، "+o).join(". ")+".";}
+function speakFix(t){return String(t||"").replace(/إليتش/g,"إيليتش").replace(/برونر/g,"برونر").replace(/(\d+)\s*هـ/g,"$1 هجرية").replace(/(\d+)\s*م(?=[\s،.؟:؛)]|$)/g,"$1 ميلادية").replace(/«/g,"").replace(/»/g,"");}
 function voiceSegments(t){
  const parts=String(t||"").split(/(?<=[.؟!؛])\s+/).filter(Boolean);
  const segs=[];
@@ -2352,7 +2353,7 @@ function speakText(t,context){
  if(!voiceEnabled(context))return;
  ttsText=t;stopSpeak(true);
  if(!String(t||"").trim())return;
- voiceCtx={segs:voiceSegments(t),i:0,offset:0,paused:false,
+ voiceCtx={segs:voiceSegments(speakFix(t)),i:0,offset:0,paused:false,
   token:++speakToken,context,uttSeq:0};
  syncVoiceButtons();speakSegment();}
 function toggleVoicePause(){
