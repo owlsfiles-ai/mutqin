@@ -598,8 +598,8 @@ async function downloadOfflinePack(){
  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
  let cursor=0;
  const worker=async()=>{while(cursor<files.length){const f=files[cursor++];
-  try{const r=await fetch(f+"?v=20261230b");if(!r.ok)throw 0;await r.arrayBuffer();
-   if(window.caches){let hit=null;for(let t=0;t<6&&!hit;t++){hit=await caches.match(f+"?v=20261230b");if(!hit)await new Promise(ok=>setTimeout(ok,50));}if(!hit)throw 0;}}catch(e){failed++;}
+  try{const r=await fetch(f+"?v=20261231b");if(!r.ok)throw 0;await r.arrayBuffer();
+   if(window.caches){let hit=null;for(let t=0;t<6&&!hit;t++){hit=await caches.match(f+"?v=20261231b");if(!hit)await new Promise(ok=>setTimeout(ok,50));}if(!hit)throw 0;}}catch(e){failed++;}
   done++;if(st)st.textContent="حُفظ وتُحقق "+done+" من "+files.length+" ملفًا"+(failed?" ("+failed+" تعذر)":"")+"…";}};
  await Promise.all([worker(),worker(),worker(),worker()]);
  if(st)st.textContent=failed?("اكتمل جزئيًا: تعذر التحقق من "+failed+" من "+files.length+". أعد المحاولة متصلًا."):("اكتملت حزمة دون اتصال وتُحقق منها: "+files.length+" ملفًا محفوظة على جهازك.");
@@ -1847,7 +1847,7 @@ function loadScriptOnce(src,cb){
  if(_loadedScripts[src])return cb(true);
  if(_loadingScripts[src]){_loadingScripts[src].push(cb);return;}
  _loadingScripts[src]=[cb];
- const sc=document.createElement("script");sc.src=src+"?v=20261230b";sc.async=true;
+ const sc=document.createElement("script");sc.src=src+"?v=20261231b";sc.async=true;
  let settled=false;
  const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);
   const q=_loadingScripts[src]||[];delete _loadingScripts[src];
