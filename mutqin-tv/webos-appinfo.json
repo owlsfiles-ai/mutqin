@@ -1,9 +1,9 @@
 {
  "id": "ma.mubarati.tv",
- "version": "1.0.6",
+ "version": "1.0.8",
  "type": "web",
  "main": "index.html",
- "title": "مُتقِن 1.0.0.0.6",
+ "title": "مُتقِن 1.0.0.0.8",
  "icon": "library/app-icon-512.png",
  "resolution": "1920x1080"
 }

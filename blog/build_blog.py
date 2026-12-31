@@ -145,7 +145,7 @@ def clean(body, root, title=''):
     body = body.replace('>إعدادات التلفاز<', '>افتح مجلد إعدادات التلفاز على GitHub<')
     body = body.replace('>مشروع Capacitor<', '>افتح مشروع Capacitor على GitHub<')
     # Direct release downloads: name the format and version; no invented sizes.
-    for old, new in [('>تحميل APK<', '>تنزيل APK للأندرويد (1.0.0.0.6)<'),
+    for old, new in [('>تحميل APK<', '>تنزيل APK للأندرويد (1.0.0.0.8)<'),
                      ('>مثبّت 64-bit<', '>تنزيل مثبّت ويندوز 64-bit EXE<'),
                      ('>مثبّت 32-bit<', '>تنزيل مثبّت ويندوز 32-bit EXE<'),
                      ('>محمولة 64-bit<', '>تنزيل ويندوز المحمولة 64-bit ZIP<'),
@@ -599,6 +599,7 @@ def page(title, desc, body, root='', slug='index', crumbs=None, kind='WebPage', 
 <a href="{root}privacy.html">سياسة الخصوصية</a> · <a href="{root}terms.html">سياسات الاستخدام</a> ·
 <a href="{root}disclaimer-official-sources.html">المصادر الرسمية</a> ·
 <a href="{DOCX_URL}" download>{DOCX_LABEL}</a></p>
+<p class="mutqin-version">مُتقِن لمباراة التعليم — الإصدار <bdi>1.0.0.0.8</bdi></p>
 <p>المصدر الرسمي هو المرجع دائمًا عند أي تعارض. آخر تحديث:
 <time datetime="{TODAY}">{TODAY}</time>.</p></div></footer>
 <script src="{root}assets/blog.js?v={JS_V}" defer></script></body></html>"""

@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" id="ma.mubarati.tv" version="1.0.6"><name>Mutqin</name><description>Mutqin 1.0.0.0.6: 1566 questions, 174 lessons, Al-Wafi book 756 pages, 49 figures/maps. Structure only, not a built .wgt package.</description><content src="index.html"/><feature name="http://tizen.org/feature/screen.size.normal.1920.1080"/></widget>
+<widget xmlns="http://www.w3.org/ns/widgets" id="ma.mubarati.tv" version="1.0.8"><name>Mutqin</name><description>Mutqin 1.0.0.0.8: 1566 questions, 174 lessons, Al-Wafi book 756 pages, 49 figures/maps. Structure only, not a built .wgt package.</description><content src="index.html"/><feature name="http://tizen.org/feature/screen.size.normal.1920.1080"/></widget>

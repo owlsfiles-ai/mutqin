@@ -7,21 +7,20 @@
 
 ## ⬇️ التحميل
 
-**[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.6)**
+**[⬇️ تحميل مُتقِن والوافي من إصدارات GitHub](https://github.com/owlsfiles-ai/mutqin/releases/tag/v1.0.0.0.8)**
 
 | النسخة | التحميل المباشر | طريقة التثبيت |
 |---|---|---|
-| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6.apk) · [AAB](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6.aab) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
-| ويندوز محمولة 64-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
-| ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
-| ويندوز مثبت | [x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-Setup-1.0.0.0.6-x64.exe) · [ia32](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-Setup-1.0.0.0.6-ia32.exe) | شغّل المثبت واتبع الخطوات، وينشئ اختصارًا وأداة إلغاء تثبيت |
-| لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/Mutqin-1.0.0.0.6-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
-| كل المنصات | [حزمة المنصات ZIP](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/mutqin-platforms-1.0.0.0.6.zip) | حزمة جامعة للنسخ المتاحة |
-| كتاب الوافي | [Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/mubarat-education-book.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
-| التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.6/SHA256SUMS.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
+| أندرويد | [APK](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8.apk) · [AAB](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8.aab) | نزّل الملف وافتحه على الهاتف ووافق على التثبيت |
+| ويندوز محمولة 64-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-win-x64.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| ويندوز محمولة 32-bit | [ZIP بلا تثبيت](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-win-ia32.zip) | فك الضغط وشغّل التطبيق مباشرة |
+| لينكس | [AppImage](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-x86_64.AppImage) · [deb](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-amd64.deb) | AppImage: امنحه صلاحية التنفيذ وشغّله. deb: ثبّته بمدير الحزم |
+| ماك | [ZIP ‏x64](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/Mutqin-1.0.0.0.8-mac-x64.zip) | فك الضغط وشغّل التطبيق؛ غير موقّع ولم يُختبر على ماك حقيقي بعد |
+| كتاب الوافي | [Word](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/-.-.docx) | افتحه في Word أو LibreOffice، عربي من اليمين لليسار |
+| التحقق | [بصمات SHA-256](https://github.com/owlsfiles-ai/mutqin/releases/download/v1.0.0.0.8/SHA256SUMS-1.0.0.0.8.txt) | قارن بصمة الملف المنزّل بالبصمة المنشورة |
 | كل الإصدارات | [صفحة الإصدارات](https://github.com/owlsfiles-ai/mutqin/releases) | أحدث إصدار دائمًا في الأعلى |
 
-ملحوظة صدق: APK أندرويد موقّع توقيع إصدار حقيقيًا. مثبتات الحاسوب غير موقعة بعد، فقد يظهر تحذير نظام عند أول تشغيل. نسخة ماك الأصلية غير متاحة بعد وتُستخدم نسخة الويب على ماك وiOS من المتصفح مع التثبيت على الشاشة الرئيسية.
+ملحوظة صدق: APK أندرويد موقّع توقيع إصدار حقيقيًا. حزم الحاسوب غير موقعة بعد، وويندوز مضغوط ZIP بلا مثبت في هذا الإصدار، فقد يظهر تحذير نظام عند أول تشغيل. وتُستخدم نسخة الويب على iOS من المتصفح مع التثبيت على الشاشة الرئيسية.
 
 ## الشفرات المصدرية لجميع النسخ
 
