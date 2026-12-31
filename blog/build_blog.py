@@ -599,7 +599,7 @@ def page(title, desc, body, root='', slug='index', crumbs=None, kind='WebPage', 
 <a href="{root}privacy.html">سياسة الخصوصية</a> · <a href="{root}terms.html">سياسات الاستخدام</a> ·
 <a href="{root}disclaimer-official-sources.html">المصادر الرسمية</a> ·
 <a href="{DOCX_URL}" download>{DOCX_LABEL}</a></p>
-<p class="mutqin-version">مُتقِن لمباراة التعليم — الإصدار <bdi>1.0.0.0.8</bdi></p>
+<p class="mutqin-channels">قنوات مُتقِن والوافي: <a href="https://www.youtube.com/@MutqinAlWafi" rel="noopener">يوتيوب @MutqinAlWafi</a> · <a href="https://whatsapp.com/channel/0029VbEkuuv4tRrxReTEiR3M" rel="noopener">قناة واتساب</a></p><p class="mutqin-version">مُتقِن لمباراة التعليم — الإصدار <bdi>1.0.0.0.8</bdi></p>
 <p>المصدر الرسمي هو المرجع دائمًا عند أي تعارض. آخر تحديث:
 <time datetime="{TODAY}">{TODAY}</time>.</p></div></footer>
 <script src="{root}assets/blog.js?v={JS_V}" defer></script></body></html>"""

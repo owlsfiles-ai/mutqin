@@ -4,6 +4,8 @@
 
 **المدونة الأساسية:** https://owlsfiles-ai.github.io/mutqin/blog/  
 **نسخة الويب:** https://owlsfiles-ai.github.io/mutqin/web/
+**قناة يوتيوب «مُتقِن والوافي»:** https://www.youtube.com/@MutqinAlWafi  
+**قناة واتساب:** https://whatsapp.com/channel/0029VbEkuuv4tRrxReTEiR3M
 
 ## ⬇️ التحميل
 
